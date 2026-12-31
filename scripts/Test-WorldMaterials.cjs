@@ -17,3 +17,42 @@ function runTests(api){
  return n;
 }
 console.log("Material assertions:",runTests(WorldMaterials(catalog)));
+
+function runExtensionTests(WorldMaterials,catalog,legacy){
+    let n=0;
+    const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error("Expected "+JSON.stringify(b)+" got "+JSON.stringify(a));n++};
+    const reject=fn=>{let failed=false;try{fn()}catch(e){failed=true}eq(failed,true)};
+    const copy=()=>JSON.parse(JSON.stringify(catalog));
+    const api=WorldMaterials(catalog);
+    const oak=api.harvest("gaia/tree/oak",2,"oak:1"),pine=api.harvest("gaia/tree/pine",4,"pine:1");
+    eq(api.inspect(oak).moisture,15);eq(api.inspect(pine).moisture,25);
+    eq(api.inspect(api.batch("ingot",[{material:"iron",origin:"iron:1",quality:80,grams:1000}])).moisture,0);
+    const newer=copy();
+    newer.propertyDefinitions.arcane_conductivity={min:0,max:100,default:7,unit:"score",aggregation:"massWeighted"};
+    newer.materials.oak.properties.arcane_conductivity=60;
+    const extended=WorldMaterials(newer);
+    eq(extended.inspect(oak).arcane_conductivity,60);eq(extended.inspect(pine).arcane_conductivity,7);
+    eq(extended.inspect(oak).strength,85);eq(extended.inspect(extended.craft("saw_plank",[oak]).output).arcane_conductivity,60);
+    eq(WorldMaterials(legacy).inspect(oak).strength,85);
+    const constrained=copy();constrained.recipes.saw_plank.inputs[0].requirements={strength:{min:70},moisture:{max:20}};
+    const constrainedAPI=WorldMaterials(constrained);
+    eq(constrainedAPI.craft("saw_plank",[oak]).output.grams,1700);reject(()=>constrainedAPI.craft("saw_plank",[pine]));
+    eq(constrainedAPI.recipesFor(pine),[]);eq(constrainedAPI.recipesFor(oak)[0].enough,true);
+    for(const mutate of [
+        c=>c.materials.oak.properties.moisture=101,
+        c=>c.materials.oak.properties.nonexistent=3,
+        c=>c.propertyDefinitions.quality={min:0,max:100,default:0,unit:"score",aggregation:"massWeighted"},
+        c=>c.propertyDefinitions.moisture.default=200,
+        c=>c.propertyDefinitions.moisture.aggregation="random",
+        c=>c.recipes.saw_plank.inputs[0].requirements={missing:{min:1}},
+        c=>c.recipes.saw_plank.inputs[0].requirements={strength:{min:90,max:10}},
+        c=>c.materials.oak.properties.hardness=75]){
+        const bad=copy();mutate(bad);reject(()=>WorldMaterials(bad));
+    }
+    return n;
+}
+const legacyCatalog=JSON.parse(JSON.stringify(catalog));
+delete legacyCatalog.propertyDefinitions;
+for(const m of Object.values(legacyCatalog.materials))delete m.properties;
+console.log("Material extension assertions:",runExtensionTests(WorldMaterials,catalog,legacyCatalog));
+console.log("Legacy material assertions:",runTests(WorldMaterials(legacyCatalog)));

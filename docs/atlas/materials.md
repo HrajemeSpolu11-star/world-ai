@@ -14,3 +14,9 @@ R28 ResourceGatherer.PerformGather credits generic carrying and CommitResources 
 825 offline assertions executed on exact helper and catalog in JavaScript: mass conservation, source persistence, compatible recipes, rejection of invalid input, 200 deterministic splits and composition preservation. Not an R28 runtime test. No engine build or release.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Extensible material properties / Rozšiřitelné vlastnosti bez změny výpočtů
+Added optional schema-1 property registry (typed integer range, default, unit and deterministic mass-weighted aggregation); legacy hardness/strength/flexibility fields continue to work. New material properties use a separate bag; missing values use registry defaults. Existing material batches remain compatible because composition references material IDs. Recipes can optionally specify min/max property requirements for the actual consumed mass; old recipes unchanged. Demonstration moisture property (provisional percentages); future properties may be registered without changing the helper when the same supported aggregation applies. New semantics such as flammability events, temperature simulation or elemental damage still require dedicated consumers. Catalog version pinning/migration for real saves remains necessary. 825 original assertions on extended catalog, 825 on legacy catalog, 20 extension assertions passed. Pure domain helper only; not live inventory or crafting. / Nové vlastnosti lze přidávat do datového registru s rozsahem, jednotkou, výchozí hodnotou a pravidlem skládání. Stávající materiály a recepty zůstávají kompatibilní. Nová herní mechanika vyžaduje samostatný modul, ne přepis jádra.
+
+— ChatGPT (OpenAI), 2026-12-31

@@ -9,7 +9,10 @@
       ],
       "hardness": 75,
       "strength": 85,
-      "flexibility": 35
+      "flexibility": 35,
+      "properties": {
+        "moisture": 15
+      }
     },
     "pine": {
       "label": "Pine wood",
@@ -19,7 +22,10 @@
       ],
       "hardness": 40,
       "strength": 55,
-      "flexibility": 70
+      "flexibility": 70,
+      "properties": {
+        "moisture": 25
+      }
     },
     "apple": {
       "label": "Apple fruit",
@@ -29,7 +35,10 @@
       ],
       "hardness": 5,
       "strength": 5,
-      "flexibility": 5
+      "flexibility": 5,
+      "properties": {
+        "moisture": 80
+      }
     },
     "iron": {
       "label": "Iron",
@@ -132,6 +141,36 @@
       ],
       "output": "juice",
       "yieldPermille": 700
+    }
+  },
+  "propertyDefinitions": {
+    "hardness": {
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "score",
+      "aggregation": "massWeighted"
+    },
+    "strength": {
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "score",
+      "aggregation": "massWeighted"
+    },
+    "flexibility": {
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "score",
+      "aggregation": "massWeighted"
+    },
+    "moisture": {
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "percent",
+      "aggregation": "massWeighted"
     }
   }
 }
