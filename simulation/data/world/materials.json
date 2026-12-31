@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "materials": {
+    "oak": {
+      "label": "Oak wood",
+      "gramsPerResource": 1000,
+      "tags": [
+        "wood"
+      ],
+      "hardness": 75,
+      "strength": 85,
+      "flexibility": 35
+    },
+    "pine": {
+      "label": "Pine wood",
+      "gramsPerResource": 600,
+      "tags": [
+        "wood"
+      ],
+      "hardness": 40,
+      "strength": 55,
+      "flexibility": 70
+    },
+    "apple": {
+      "label": "Apple fruit",
+      "gramsPerResource": 250,
+      "tags": [
+        "food"
+      ],
+      "hardness": 5,
+      "strength": 5,
+      "flexibility": 5
+    },
+    "iron": {
+      "label": "Iron",
+      "gramsPerResource": 1000,
+      "tags": [
+        "metal"
+      ],
+      "hardness": 85,
+      "strength": 90,
+      "flexibility": 20
+    }
+  },
+  "sources": {
+    "gaia/tree/oak": {
+      "material": "oak",
+      "form": "log",
+      "quality": 60
+    },
+    "gaia/tree/world_oak_dense": {
+      "material": "oak",
+      "form": "log",
+      "quality": 75
+    },
+    "gaia/tree/pine": {
+      "material": "pine",
+      "form": "log",
+      "quality": 60
+    },
+    "gaia/tree/world_pine_light": {
+      "material": "pine",
+      "form": "log",
+      "quality": 65
+    },
+    "gaia/fruit/apple": {
+      "material": "apple",
+      "form": "fruit",
+      "quality": 60
+    },
+    "gaia/fruit/world_apple_fertile": {
+      "material": "apple",
+      "form": "fruit",
+      "quality": 75
+    }
+  },
+  "forms": [
+    "log",
+    "plank",
+    "fruit",
+    "ingot",
+    "handle",
+    "axe",
+    "juice"
+  ],
+  "recipes": {
+    "saw_plank": {
+      "inputs": [
+        {
+          "form": "log",
+          "tag": "wood",
+          "grams": 2000
+        }
+      ],
+      "output": "plank",
+      "yieldPermille": 850
+    },
+    "carve_handle": {
+      "inputs": [
+        {
+          "form": "plank",
+          "tag": "wood",
+          "grams": 500
+        }
+      ],
+      "output": "handle",
+      "yieldPermille": 800
+    },
+    "forge_axe": {
+      "inputs": [
+        {
+          "form": "handle",
+          "tag": "wood",
+          "grams": 400
+        },
+        {
+          "form": "ingot",
+          "tag": "metal",
+          "grams": 1000
+        }
+      ],
+      "output": "axe",
+      "yieldPermille": 1000
+    },
+    "press_juice": {
+      "inputs": [
+        {
+          "form": "fruit",
+          "tag": "food",
+          "grams": 1000
+        }
+      ],
+      "output": "juice",
+      "yieldPermille": 700
+    }
+  }
+}
