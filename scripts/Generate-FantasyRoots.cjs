@@ -25,6 +25,7 @@ function rootMesh(style) {
     }
   }
   function crystal(cx,cy,h,r,a){
+    h*=1.28;r*=1.13;
     const bottom=[],top=[];
     for(let j=0;j<5;j++){const q=a+j*2*Math.PI/5;bottom.push([cx+r*Math.cos(q),cy+r*Math.sin(q),-.12]);top.push([cx+.15*Math.cos(a)+r*.86*Math.cos(q),cy+.15*Math.sin(a)+r*.86*Math.sin(q),h*.70]);}
     const tip=[cx+.22*Math.cos(a),cy+.22*Math.sin(a),h];

@@ -20,14 +20,25 @@ function encodeDDS(pix,W,H,kind="DXT5"){
  if(o!==out.length)throw Error("DDS length");return out;
 }
 function atlas(style){
- const tint={oak:[62,224,220],pine:[90,165,255],apple:[211,112,251]}[style];
+ const tint={oak:[99,255,248],pine:[123,205,255],apple:[245,156,255]}[style];
  const wood={oak:[105,76,45],pine:[80,67,48],apple:[142,106,82]}[style];
  const S=128,base=new Uint8Array(S*S*4),spec=new Uint8Array(base.length),clamp=x=>Math.round(Math.max(0,Math.min(255,x)));
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
   let i=(y*S+x)*4,u=x/S,v=1-y/S,rgb,emit;
-  if(u<.5){let q=12*Math.sin(x*1.28+2*Math.sin(y*.13))+7*Math.sin(x*3.1+y*.12)+9*Math.sin(x*.31-y*.046),moss=Math.max(0,Math.sin(x*.37+y*.09)-.62)*35;rgb=wood.map((a,k)=>a+q+(k===1?moss:0));emit=Math.exp(-Math.pow((x-19-3*Math.sin(y*.13))/1.1,2))*.72;rgb=rgb.map((a,k)=>a*(1-emit)+tint[k]*emit);}
-  else{let face=Math.max(0,Math.min(4,Math.floor((u-.55)/.085))),local=(u-.55)/.085-face,light=[.75,1.05,.86,1.15,.94][face],edge=Math.exp(-Math.pow((local-.04)/.14,2)),gleam=Math.exp(-Math.pow((v-.52-.12*Math.sin(x*.18))/.08,2));rgb=tint.map(a=>a*light*(.74+.26*v)+edge*43+gleam*28);emit=.80+.18*edge;}
+  if(u<.5){let q=12*Math.sin(x*1.28+2*Math.sin(y*.13))+7*Math.sin(x*3.1+y*.12)+9*Math.sin(x*.31-y*.046),moss=Math.max(0,Math.sin(x*.37+y*.09)-.62)*35;rgb=wood.map((a,k)=>a+q+(k===1?moss:0));emit=Math.exp(-Math.pow((x-19-3*Math.sin(y*.13))/2.5,2))*.98;rgb=rgb.map((a,k)=>a*(1-emit)+tint[k]*emit);}
+  else{let face=Math.max(0,Math.min(4,Math.floor((u-.55)/.085))),local=(u-.55)/.085-face,light=[.75,1.05,.86,1.15,.94][face],edge=Math.exp(-Math.pow((local-.04)/.14,2)),gleam=Math.exp(-Math.pow((v-.52-.12*Math.sin(x*.18))/.08,2));rgb=tint.map(a=>a*light*(.92+.20*v)+edge*85+gleam*55);emit=1;}
   for(let k=0;k<3;k++)base[i+k]=clamp(rgb[k]);base[i+3]=255;spec[i+3]=clamp(255*(1-emit));
  }return {base,spec,S};
 }
-module.exports={encodeDDS,atlas};
+function boostEmissionDDS(bytes){
+ const out=bytes.slice(),d=new DataView(out.buffer,out.byteOffset,out.byteLength);
+ if(d.getUint32(0,true)!==0x20534444||d.getUint32(84,true)!==0x35545844||(out.length-128)%16)throw Error("Expected DXT5");
+ const lift=a=>Math.round(255*Math.pow(a/255,2.4));
+ for(let i=128;i<out.length;i+=16){
+  const a=out[i],b=out[i+1];let x=lift(a),y=lift(b);
+  if(a>b&&x<=y){if(x<255)x=y+1;else y=x-1;}
+  out[i]=x;out[i+1]=y;
+ }
+ return out;
+}
+module.exports={encodeDDS,atlas,boostEmissionDDS};

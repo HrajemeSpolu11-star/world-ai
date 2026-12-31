@@ -1,6 +1,6 @@
 // Rebuild the six derivative skins and the three original root atlases from verified inputs.
 const fs = require("node:fs"), path = require("node:path");
-const {encodeDDS, atlas} = require("./FantasyTextureTools.cjs");
+const {encodeDDS, atlas, boostEmissionDDS} = require("./FantasyTextureTools.cjs");
 const {decodePng, decodeDDS, fantasySkin, sha256} = require("./FantasySkinTools.cjs");
 const hashes = {
  "oak_tree_a.png":"9eec586f13dbef7eb3e26cc1e14ee7bcf02b3a11b07756c5a63096c8c703f453",
@@ -13,6 +13,6 @@ const hashes = {
 if (!process.argv[2]) throw Error("Provide the original gaia skins directory.");
 const output=path.join(__dirname,"../art/textures/skins/world");
 fs.mkdirSync(output,{recursive:true});
-function save(stem,a,w,h){for(const k of ["base","spec"])fs.writeFileSync(path.join(output,stem+"_"+k+".dds"),encodeDDS(a[k],w,h));}
+function save(stem,a,w,h){for(const k of ["base","spec"]){const data=encodeDDS(a[k],w,h);fs.writeFileSync(path.join(output,stem+"_"+k+".dds"),k==="spec"&&!stem.endsWith("_roots")?boostEmissionDDS(data):data);}}
 for(const [name,hash] of Object.entries(hashes)){const bytes=new Uint8Array(fs.readFileSync(path.join(process.argv[2],name)));if(sha256(bytes)!==hash)throw Error("Source hash mismatch: "+name);const stem=name.replace(/\.[^.]+$/,""),a=fantasySkin(stem,name.endsWith(".png")?decodePng(bytes):decodeDDS(bytes));save(stem,a,a.w,a.h);}
 for(const style of ["oak","pine","apple"]){const a=atlas(style);save(style+"_roots",a,a.S,a.S);}
