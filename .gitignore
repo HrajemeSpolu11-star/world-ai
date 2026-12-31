@@ -1,0 +1,12 @@
+/.world-fantasy-theme.json
+/art/textures/ui/world/
+/gui/pregame/sprites.xml
+/gui/pregame/menupanel.xml
+/gui/pregame/ProjectInformation.xml
+/gui/pregame/ProjectInformation.js
+/gui/pregame/BackgroundHandler.js
+/gui/pregame/MainMenuItemHandler.js
+/gui/common/sprites.xml
+/gui/common/modern/sprites.xml
+/gui/session/sprites.xml
+/gui/session/minimap/MiniMap.xml

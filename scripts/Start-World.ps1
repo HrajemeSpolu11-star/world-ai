@@ -1,6 +1,6 @@
 # World development launcher. No updates, installation or elevation.
 [CmdletBinding()]
-param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'))
+param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'), [string]$ThemeAssets = (Join-Path $env:USERPROFILE 'Downloads\world-fantasy-theme.zip'))
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
@@ -10,6 +10,12 @@ if (Get-Process pyrogenesis -ErrorAction SilentlyContinue) { throw 'Close 0 A.D.
 $engine = (Resolve-Path -LiteralPath $EnginePath).Path
 $data = Join-Path (Split-Path -Parent (Split-Path -Parent $engine)) 'data\mods\public'
 if (-not (Test-Path -LiteralPath $data -PathType Container)) { throw 'Base game data not found.' }
+# The optional art pack is provided separately. Only local mod overrides are generated.
+if (Test-Path -LiteralPath $ThemeAssets -PathType Leaf) {
+    & (Join-Path $PSScriptRoot 'Install-FantasyTheme.ps1') -EnginePath $engine -AssetPack $ThemeAssets
+} elseif (-not (Test-Path -LiteralPath (Join-Path $root '.world-fantasy-theme.json'))) {
+    Write-Warning 'Fantasy art pack not found in Downloads. Starting with existing UI.'
+}
 Write-Host ("World {0} | {1}" -f $manifest.version, $engine)
 # Use the saved enabled-mod configuration, exactly as the normal game shortcut does.
 # Explicit -mod=mod can lead to the mod selector instead of the main menu.
