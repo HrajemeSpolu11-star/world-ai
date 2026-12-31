@@ -16,3 +16,11 @@ První krok: registrace vlastní modifikace pro 0 A.D. / Pyrogenesis 0.28.0. Zat
 Převzetí odpovídajícího zdrojového kódu enginu a evidence licencí, vlastní obsah a nástroje aktualizace. Změny na main pouze po schválení. Původní instalace zůstává nedotčená. Nepoužívat tuto vývojovou modifikaci v multiplayeru bez ověření kompatibility.
 
 Záznam: ChatGPT, 2026-12-31.
+
+## Vlastní vývojový spouštěč (2026-12-31)
+
+Po `git pull --ff-only` na větvi development spusťte z kořene modifikace `powershell.exe -NoProfile -File .\scripts\Start-World.ps1`. Při odlišné instalaci použijte parametr `-EnginePath`. Skript neinstaluje ani nemění původní hru a neprovádí automatické aktualizace. Spuštění na cílovém Windows zatím není ověřeno. Případné omezení zásad PowerShellu neobcházejte globální změnou nastavení.
+
+Zdroj parametrů: https://github.com/0ad/0ad/blob/master/binaries/system/readme.txt (historická větev, kompatibilitu s R28 ověříme spuštěním).
+
+Záznam: ChatGPT.

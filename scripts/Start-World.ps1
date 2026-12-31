@@ -1,0 +1,14 @@
+# World development launcher. No updates, installation or elevation.
+[CmdletBinding()]
+param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'))
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
+if ($manifest.name -ne 'world-ai') { throw 'Unexpected mod identity.' }
+if (-not (Test-Path -LiteralPath $EnginePath -PathType Leaf)) { throw 'Pyrogenesis not found. Specify -EnginePath.' }
+if (Get-Process pyrogenesis -ErrorAction SilentlyContinue) { throw 'Close 0 A.D. before starting World.' }
+$engine = (Resolve-Path -LiteralPath $EnginePath).Path
+$data = Join-Path (Split-Path -Parent (Split-Path -Parent $engine)) 'data\mods\public'
+if (-not (Test-Path -LiteralPath $data -PathType Container)) { throw 'Base game data not found.' }
+Write-Host ("World {0} | {1}" -f $manifest.version, $engine)
+Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine) -ArgumentList @('-mod=mod','-mod=public','-mod=world-ai')
