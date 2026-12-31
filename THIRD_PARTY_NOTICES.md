@@ -30,3 +30,5 @@ Na výslovný pokyn vlastníka byly vytvořeny skutečné herní assety tří ex
 
 
 2026-12-31: gui/page_session.xml and gui/options/options.json are adapted from 0 A.D. R28 (0ad/0ad a2cae4d6), Wildfire Games and contributors, under upstream GPL-2.0-or-later code terms. Native GUI functions and styles are reused from the installed game; attribution and original licenses retained. WORLD-specific GUI files are modifications/additions for the mod.
+
+2026-12-31: gui/hotkeys/page_hotkeys.xml is adapted from 0 A.D. R28, Wildfire Games and contributors (GPL-2.0-or-later). Native hotkey editor retained; WORLD adds a presentation filter.

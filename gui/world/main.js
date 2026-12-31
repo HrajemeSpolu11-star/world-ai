@@ -3,9 +3,11 @@ function init()
     initMusic();
     global.music.setState(global.music.states.MENU);
     // Installed fantasy art is optional; the independent menu works without the ZIP.
-    if (typeof Engine.FileExists === "function" && Engine.FileExists("art/textures/ui/world/background.png"))
+    // GUI VFS reads are restricted; detect optional theme using its GUI sprite definitions.
+    const themeSprites = Engine.ReadFile("gui/pregame/sprites.xml") || "";
+    if (themeSprites.includes('name="WorldFantasyBackground"'))
         Engine.GetGUIObjectByName("worldBackground").sprite = "stretched:world/background.png";
-    if (typeof Engine.FileExists === "function" && Engine.FileExists("art/textures/ui/world/logo.png"))
+    if (themeSprites.includes('name="WorldFantasyLogo"'))
     {
         const logo = Engine.GetGUIObjectByName("worldLogo");
         logo.sprite = "stretched:world/logo.png";
@@ -17,18 +19,19 @@ function init()
     const update = () => { button("worldContinue").enabled = !!worldCurrentSaves().length; };
     const load = id => {
         if (!worldCurrentSaves().some(game => game.id === id))
-            return;
+            return false;
         const m = Engine.StartSavedGame(id);
         if (!m)
         {
             messageBox(400,200,translate("Could not load saved game."),translate("Error"));
-            return;
+            return false;
         }
         Engine.SwitchGuiPage("page_loading.xml",{
             attribs:m.initAttributes,
             playerAssignments:{local:{player:m.playerID,name:m.initAttributes.settings.PlayerData[m.playerID]?.Name ?? singleplayerName()}},
             savedGUIData:m.gui
         });
+        return true;
     };
     button("worldNew").onPress = () => {
         if (busy) return;
@@ -42,15 +45,19 @@ function init()
     button("worldContinue").onPress = () => {
         if (busy) return;
         const latest = worldCurrentSaves()[0];
-        if (latest) load(latest.id);
+        if (latest) {
+            busy = true;
+            if (!load(latest.id)) { busy = false; update(); }
+        }
     };
     button("worldLoad").onPress = async () => {
         if (busy) return;
         busy = true;
+        let switched = false;
         try {
             const id = await Engine.OpenChildPage("page_world_saves.xml");
-            if (id) load(id);
-        } finally { busy = false; update(); }
+            if (id) switched = load(id);
+        } finally { if (!switched) { busy = false; update(); } }
     };
     button("worldSettings").onPress = async () => {
         if (busy) return;

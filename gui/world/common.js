@@ -4,6 +4,7 @@ function worldIsSave(game, info){
     return !!(typeof game?.id==="string"&&game.id&&a?.map==="maps/random/world_green_valley"&&a.mapType==="random"&&
         !a.campaignData&&Array.isArray(p)&&p.length===2&&!p[1]?.AI&&
         Array.isArray(a.settings.VictoryConditions)&&a.settings.VictoryConditions.length===0&&
+        Array.isArray(a.settings.TriggerScripts)&&a.settings.TriggerScripts.includes("random/world_green_valley_triggers.js")&&
         m.playerID===1&&m.engine_serialization_version&&m.engine_serialization_version===info.engine_serialization_version&&
         Array.isArray(m.mods)&&hasSameMods(m.mods,info.mods));
 }

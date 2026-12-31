@@ -8,3 +8,9 @@ Owner requests a simple solo menu, no original match/multiplayer/campaign/commun
 
 — ChatGPT (OpenAI), 2026-12-31
 
+
+
+## 2026-12-31 — Presentation compatibility pass / Kontrola kompatibility rozhraní
+Fixed a source-confirmed R28 GUI VFS restriction: art/ cannot be queried through Engine.FileExists in GUI scripts; now detect optional fantasy textures through generated sprite definitions in the permitted gui/pregame/sprites.xml. Save filter requires WORLD founder trigger (legacy RTS-style Green Valley saves are not shown; files untouched). Avoid updating controls after a successful page switch. Hide additional research/group/game speed UI; guard chat/game speed actions alongside original dialog guards. Filter the hotkey editor's displayed categories through an allowlist, preserving native bindings and conflict detection. Loading bar shows percentage only. Verified ModernList and ProgressBar API in R28. 31 predicate/attribute/hotkey fixture assertions and JS syntax checks passed outside the engine. Actual R28 UI and save execution remain unverified. / Opraven přístup k volitelným texturám, filtr starých her, zkratky a další strategické prvky. Původní kód a uložené soubory zachovány.
+
+— ChatGPT (OpenAI), 2026-12-31
