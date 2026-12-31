@@ -2,7 +2,7 @@
   "settings": {
     "Name": "World - Zelene udoli",
     "Script": "world_green_valley.js",
-    "Description": "Temperate valley with a central lake, woodland, hills and settlements. World development map.",
+    "Description": "Fantasy valley with six broad grass regions (green, light, dense, worn, flowered and dry), central lake, woodland, hills and settlements. Reveal the map to compare the terrain. World development map.",
     "Preview": "mainland.png",
     "Keywords": [
       "multiplayer"

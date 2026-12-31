@@ -15,7 +15,7 @@ export function* generateMap(mapSettings)
         cliff: "world_rock",
         hill: "world_grass_dry",
         dirt: "world_dirt",
-        roadWild: "world_path",
+        roadWild: "world_grass_worn",
         road: "world_path",
         shoreBlend: "world_grass_worn",
         shore: "world_shore",
@@ -36,6 +36,30 @@ export function* generateMap(mapSettings)
     const center = g_Map.getCenter();
     const lakeCenter = new Vector2D(Math.round(center.x), Math.round(center.y));
     const lakeRadius = fractionToTiles(0.12);
+
+    // Six broad, irregular meadows. Paint before settlements, lake and forest
+    // so the normal R28 placement and terrain blending remain authoritative.
+    const meadowVariants = ["world_grass", "world_grass_light",
+        "world_grass_dense", "world_grass_worn", "world_grass_flowers",
+        "world_grass_dry"];
+    const size = g_Map.getSize();
+    const phase = randFloat(0, 2 * Math.PI);
+    const tile = new Vector2D(0, 0);
+    g_Map.log("World: painting six fantasy meadow regions");
+    for (let x = 0; x < size; ++x)
+        for (let y = 0; y < size; ++y)
+        {
+            tile.x = x;
+            tile.y = y;
+            const dx = (x - center.x) / size;
+            const dy = (y - center.y) / size;
+            const angle = Math.atan2(dy, dx) + phase +
+                0.19 * Math.sin(dx * 31 + dy * 11) +
+                0.13 * Math.sin(dy * 39 - dx * 17);
+            const turn = ((angle / (2 * Math.PI)) % 1 + 1) % 1;
+            const variant = Math.min(5, Math.floor(turn * 6));
+            g_Map.setTexture(tile, meadowVariants[variant]);
+        }
     g_Map.log("World: creating central lake");
     // The wider shore ring is painted first; the inner lake is lowered separately.
     createArea(new DiskPlacer(lakeRadius + 5, lakeCenter),
@@ -59,23 +83,6 @@ export function* generateMap(mapSettings)
     });
     yield 35;
 
-    g_Map.log("World: painting varied meadow surfaces");
-    const meadowConstraint = avoidClasses(player, 16, water, 7, resources, 4);
-    const meadowVariants = ["world_grass_light", "world_grass_dense",
-        "world_grass_worn", "world_grass_flowers", "world_grass_dry", "world_dirt"];
-    const patchCount = Math.round(scaleByMapSize(10, 34));
-    for (const variant of meadowVariants)
-        for (let i = 0; i < patchCount; ++i)
-        {
-            const position = new Vector2D(randIntInclusive(0, g_Map.getSize() - 1),
-                randIntInclusive(0, g_Map.getSize() - 1));
-            if (!g_Map.validTile(position, 10) || !meadowConstraint.allows(position))
-                continue;
-            const radius = variant === "world_dirt" ? randIntInclusive(2, 4) :
-                randIntInclusive(4, 10);
-            createArea(new DiskPlacer(radius, position),
-                new TerrainPainter(variant), meadowConstraint);
-        }
     g_Map.log("World: rolling terrain and woodland");
     createBumps(avoidClasses(player, 20, water, 10, resources, 4));
     createHills([terrain.cliff, terrain.cliff, terrain.hill],
@@ -103,9 +110,11 @@ export function* generateMap(mapSettings)
     createStragglerTrees([gaia.tree1, gaia.tree2, gaia.tree3, gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
         forest, scatteredCount);
-    createDecoration([[new SimpleObject(decor.grassShort, 1, 3, 0, 2)],
+    // Reuse installed R28 vegetation actors: real tufts complement the
+    // painted grass without creating simulation units or new dependencies.
+    createDecoration([[new SimpleObject(decor.grassShort, 2, 4, 0, 3)],
         [new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
-        [Math.round(scaleByMapSize(20, 100)), Math.round(scaleByMapSize(8, 40))],
+        [Math.round(scaleByMapSize(65, 180)), Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
     placePlayersNomad(player, avoidClasses(water, 10, forest, 2, hills, 3, rock, 4, metal, 4, food, 3));
     yield 95;
