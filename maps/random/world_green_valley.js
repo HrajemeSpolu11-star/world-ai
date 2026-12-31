@@ -6,7 +6,21 @@ Engine.LoadLibrary("rmbiome");
 export function* generateMap(mapSettings)
 {
     setBiome("generic/temperate");
-    const terrain = g_Terrains;
+    // Keep R28 biome entities/environment but use our own cohesive terrain family.
+    const terrain = {
+        ...g_Terrains,
+        mainTerrain: "world_grass",
+        forestFloor1: "world_forest",
+        forestFloor2: "world_forest",
+        cliff: "world_rock",
+        hill: "world_grass_dry",
+        dirt: "world_dirt",
+        roadWild: "world_path",
+        road: "world_path",
+        shoreBlend: "world_grass_worn",
+        shore: "world_shore",
+        water: "world_lakebed"
+    };
     const gaia = g_Gaia;
     const decor = g_Decoratives;
     globalThis.g_Map = new RandomMap(3, terrain.mainTerrain);
@@ -23,8 +37,11 @@ export function* generateMap(mapSettings)
     const lakeCenter = new Vector2D(Math.round(center.x), Math.round(center.y));
     const lakeRadius = fractionToTiles(0.12);
     g_Map.log("World: creating central lake");
+    // The wider shore ring is painted first; the inner lake is lowered separately.
+    createArea(new DiskPlacer(lakeRadius + 5, lakeCenter),
+        new LayeredPainter([terrain.shoreBlend, terrain.shore], [2]));
     createArea(new DiskPlacer(lakeRadius, lakeCenter),
-        [new TerrainPainter(terrain.water || terrain.mainTerrain),
+        [new LayeredPainter([terrain.shore, terrain.water], [3]),
          new SmoothElevationPainter(ELEVATION_SET, -4, 5),
          new TileClassPainter(water)]);
     yield 15;
@@ -42,6 +59,23 @@ export function* generateMap(mapSettings)
     });
     yield 35;
 
+    g_Map.log("World: painting varied meadow surfaces");
+    const meadowConstraint = avoidClasses(player, 16, water, 7, resources, 4);
+    const meadowVariants = ["world_grass_light", "world_grass_dense",
+        "world_grass_worn", "world_grass_flowers", "world_grass_dry", "world_dirt"];
+    const patchCount = Math.round(scaleByMapSize(10, 34));
+    for (const variant of meadowVariants)
+        for (let i = 0; i < patchCount; ++i)
+        {
+            const position = new Vector2D(randIntInclusive(0, g_Map.getSize() - 1),
+                randIntInclusive(0, g_Map.getSize() - 1));
+            if (!g_Map.validTile(position, 10) || !meadowConstraint.allows(position))
+                continue;
+            const radius = variant === "world_dirt" ? randIntInclusive(2, 4) :
+                randIntInclusive(4, 10);
+            createArea(new DiskPlacer(radius, position),
+                new TerrainPainter(variant), meadowConstraint);
+        }
     g_Map.log("World: rolling terrain and woodland");
     createBumps(avoidClasses(player, 20, water, 10, resources, 4));
     createHills([terrain.cliff, terrain.cliff, terrain.hill],
