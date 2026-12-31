@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "colors": [
+    {
+      "id": "turquoise",
+      "rgb": [
+        67,
+        255,
+        242
+      ],
+      "height": 4.6
+    },
+    {
+      "id": "sapphire",
+      "rgb": [
+        105,
+        172,
+        255
+      ],
+      "height": 4.2
+    },
+    {
+      "id": "amethyst",
+      "rgb": [
+        216,
+        115,
+        255
+      ],
+      "height": 4.5
+    },
+    {
+      "id": "amber",
+      "rgb": [
+        255,
+        200,
+        75
+      ],
+      "height": 3.9
+    },
+    {
+      "id": "emerald",
+      "rgb": [
+        91,
+        255,
+        145
+      ],
+      "height": 4.1
+    },
+    {
+      "id": "ruby",
+      "rgb": [
+        255,
+        90,
+        132
+      ],
+      "height": 4
+    }
+  ],
+  "stats": {
+    "crystal_turquoise_single": {
+      "triangles": 24,
+      "height": 4.6,
+      "shards": 1,
+      "color": "turquoise"
+    },
+    "crystal_turquoise_cluster": {
+      "triangles": 120,
+      "height": 5.152,
+      "shards": 5,
+      "color": "turquoise"
+    },
+    "crystal_sapphire_single": {
+      "triangles": 24,
+      "height": 4.2,
+      "shards": 1,
+      "color": "sapphire"
+    },
+    "crystal_sapphire_cluster": {
+      "triangles": 120,
+      "height": 4.704,
+      "shards": 5,
+      "color": "sapphire"
+    },
+    "crystal_amethyst_single": {
+      "triangles": 24,
+      "height": 4.5,
+      "shards": 1,
+      "color": "amethyst"
+    },
+    "crystal_amethyst_cluster": {
+      "triangles": 120,
+      "height": 5.04,
+      "shards": 5,
+      "color": "amethyst"
+    },
+    "crystal_amber_single": {
+      "triangles": 24,
+      "height": 3.9,
+      "shards": 1,
+      "color": "amber"
+    },
+    "crystal_amber_cluster": {
+      "triangles": 120,
+      "height": 4.368,
+      "shards": 5,
+      "color": "amber"
+    },
+    "crystal_emerald_single": {
+      "triangles": 24,
+      "height": 4.1,
+      "shards": 1,
+      "color": "emerald"
+    },
+    "crystal_emerald_cluster": {
+      "triangles": 120,
+      "height": 4.592,
+      "shards": 5,
+      "color": "emerald"
+    },
+    "crystal_ruby_single": {
+      "triangles": 24,
+      "height": 4,
+      "shards": 1,
+      "color": "ruby"
+    },
+    "crystal_ruby_cluster": {
+      "triangles": 120,
+      "height": 4.48,
+      "shards": 5,
+      "color": "ruby"
+    }
+  },
+  "placement": {
+    "map": "maps/random/world_green_valley.js",
+    "library": "maps/random/world_vegetation/crystals.js",
+    "kind": "decorative",
+    "at192": {
+      "single": 30,
+      "cluster": 18,
+      "starterPerFounder": 4
+    },
+    "hardCapGlobal": 90,
+    "starterRadiusTiles": 13
+  },
+  "files": [
+    "art/meshes/world/crystal_turquoise_single.dae",
+    "art/actors/world/crystal_turquoise_single.xml",
+    "art/meshes/world/crystal_turquoise_cluster.dae",
+    "art/actors/world/crystal_turquoise_cluster.xml",
+    "art/meshes/world/crystal_sapphire_single.dae",
+    "art/actors/world/crystal_sapphire_single.xml",
+    "art/meshes/world/crystal_sapphire_cluster.dae",
+    "art/actors/world/crystal_sapphire_cluster.xml",
+    "art/meshes/world/crystal_amethyst_single.dae",
+    "art/actors/world/crystal_amethyst_single.xml",
+    "art/meshes/world/crystal_amethyst_cluster.dae",
+    "art/actors/world/crystal_amethyst_cluster.xml",
+    "art/meshes/world/crystal_amber_single.dae",
+    "art/actors/world/crystal_amber_single.xml",
+    "art/meshes/world/crystal_amber_cluster.dae",
+    "art/actors/world/crystal_amber_cluster.xml",
+    "art/meshes/world/crystal_emerald_single.dae",
+    "art/actors/world/crystal_emerald_single.xml",
+    "art/meshes/world/crystal_emerald_cluster.dae",
+    "art/actors/world/crystal_emerald_cluster.xml",
+    "art/meshes/world/crystal_ruby_single.dae",
+    "art/actors/world/crystal_ruby_single.xml",
+    "art/meshes/world/crystal_ruby_cluster.dae",
+    "art/actors/world/crystal_ruby_cluster.xml",
+    "scripts/Generate-WorldCrystals.cjs",
+    "maps/random/world_vegetation/crystals.js",
+    "maps/random/world_green_valley.js",
+    "art/textures/skins/world/crystal_standalone_base.dds",
+    "art/textures/skins/world/crystal_standalone_spec.dds"
+  ]
+}

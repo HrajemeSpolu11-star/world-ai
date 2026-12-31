@@ -160,6 +160,8 @@ export function* generateMap(mapSettings)
         [new SimpleObject("actor|props/flora/bush_tempe_me.xml", 1, 1, 0, 1)]],
         [12, 12, 14, 8, 8, 8].map(n => Math.round(scaleByMapSize(n, n * 3))),
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4, rock, 3, metal, 3, food, 2));
+    // Independent luminous crystals, separate from tree and rock attachments.
+    placeWorldCrystals({player,resources,water,forest,hills,rock,metal,food}, size, founderPlacement.playerPosition);
     // WORLD always starts with founders; native Nomad would add units and treasure.
     yield 95;
     return g_Map;
