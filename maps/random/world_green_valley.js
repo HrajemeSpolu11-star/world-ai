@@ -18,7 +18,9 @@ export function* generateMap(mapSettings)
     const food = g_Map.createTileClass();
     const rock = g_Map.createTileClass();
     const metal = g_Map.createTileClass();
-    const lakeCenter = g_Map.getCenter().round();
+    // R28 exposes the map center as a read-only vector. Copy before rounding.
+    const center = g_Map.getCenter();
+    const lakeCenter = new Vector2D(Math.round(center.x), Math.round(center.y));
     const lakeRadius = fractionToTiles(0.12);
     g_Map.log("World: creating central lake");
     createArea(new DiskPlacer(lakeRadius, lakeCenter),

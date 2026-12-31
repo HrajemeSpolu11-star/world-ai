@@ -31,3 +31,11 @@ Uživatel hlásí opakované otevření správce modifikací při novém spušt�
 The launcher now uses saved mod configuration, without explicit mod arguments. Save and restart once with public and world-ai enabled, then close and retest. Exact R28 cause and fix require runtime verification. No release.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — R28 map runtime fix
+After restoring the missing installed public game data by reinstalling 0 A.D., the main menu and World map selection work. User's runtime screenshot confirms `generateMap` is called but fails at world_green_valley.js:21 with `x is read-only` from Vector2D.round/set. The center is now copied into a new Vector2D with rounded coordinates, rather than mutating the engine-owned center. Full generation remains to be verified on R28; no engine binaries changed, no release.
+
+Po obnovení původních dat hry funguje hlavní nabídka a generátor vlastní mapy se volá. Opraven pokus měnit souřadnice středu mapy pouze pro čtení. Úplný průchod generátorem zatím neověřen.
+
+— ChatGPT (OpenAI), 2026-12-31
