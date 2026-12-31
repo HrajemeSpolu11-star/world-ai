@@ -11,4 +11,6 @@ $engine = (Resolve-Path -LiteralPath $EnginePath).Path
 $data = Join-Path (Split-Path -Parent (Split-Path -Parent $engine)) 'data\mods\public'
 if (-not (Test-Path -LiteralPath $data -PathType Container)) { throw 'Base game data not found.' }
 Write-Host ("World {0} | {1}" -f $manifest.version, $engine)
-Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine) -ArgumentList @('-mod=mod','-mod=public','-mod=world-ai')
+# Use the saved enabled-mod configuration, exactly as the normal game shortcut does.
+# Explicit -mod=mod can lead to the mod selector instead of the main menu.
+Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine)
