@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "meshes": {
+    "nature_berry_1": {
+      "triangles": 360
+    },
+    "nature_berry_2": {
+      "triangles": 360
+    },
+    "nature_bush_1": {
+      "triangles": 405
+    },
+    "nature_bush_2": {
+      "triangles": 405
+    },
+    "nature_pebble_1": {
+      "triangles": 164
+    },
+    "nature_pebble_2": {
+      "triangles": 164
+    },
+    "nature_stone_1": {
+      "triangles": 261
+    },
+    "nature_stone_2": {
+      "triangles": 261
+    },
+    "nature_quarry_1": {
+      "triangles": 291
+    },
+    "nature_quarry_2": {
+      "triangles": 291
+    },
+    "nature_ore_1": {
+      "triangles": 261
+    },
+    "nature_ore_2": {
+      "triangles": 261
+    },
+    "nature_ore_large_1": {
+      "triangles": 291
+    },
+    "nature_ore_large_2": {
+      "triangles": 291
+    },
+    "nature_mushroom_1": {
+      "triangles": 116
+    },
+    "nature_mushroom_2": {
+      "triangles": 116
+    }
+  },
+  "textureFiles": [
+    "art/textures/skins/world/nature_atlas_base.dds",
+    "art/textures/skins/world/nature_atlas_spec.dds",
+    "art/textures/skins/world/nature_stone_base.dds",
+    "art/textures/skins/world/nature_stone_spec.dds",
+    "art/textures/skins/world/nature_ore_base.dds",
+    "art/textures/skins/world/nature_ore_spec.dds"
+  ],
+  "actorFiles": [
+    "art/actors/world/nature_berry.xml",
+    "art/actors/world/nature_bush.xml",
+    "art/actors/world/nature_pebble.xml",
+    "art/actors/world/nature_stone.xml",
+    "art/actors/world/nature_quarry.xml",
+    "art/actors/world/nature_ore.xml",
+    "art/actors/world/nature_ore_large.xml",
+    "art/actors/world/nature_mushroom.xml"
+  ]
+}

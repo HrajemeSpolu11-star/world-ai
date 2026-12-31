@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1"><group><variant name="nature_quarry_1" frequency="1"><mesh>world/nature_quarry_1.dae</mesh><textures><texture file="world/nature_atlas_base.dds" name="baseTex"/><texture file="default_norm.png" name="normTex"/><texture file="world/nature_atlas_spec.dds" name="specTex"/></textures></variant>
+<variant name="nature_quarry_2" frequency="1"><mesh>world/nature_quarry_2.dae</mesh><textures><texture file="world/nature_atlas_base.dds" name="baseTex"/><texture file="default_norm.png" name="normTex"/><texture file="world/nature_atlas_spec.dds" name="specTex"/></textures></variant></group><material>world_crystal_glow.xml</material></actor>
