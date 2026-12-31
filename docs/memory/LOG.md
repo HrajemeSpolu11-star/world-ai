@@ -214,3 +214,9 @@ Owner screenshot confirmed restored apple canopy and grass still too small. Rege
 Tráva je nyní výrazně vyšší a širší, večerní osvětlení je samostatný modul, krystaly a kamenné žíly mají zesílený samosvit. Pro viditelný světelný opar je zapojený původní HDR/bloom, pokud jej grafika umožňuje. Nejde o dynamický zdroj světla ani časový cyklus. Založit novou mapu. Skutečné vykreslení a výkon ještě ověřit.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Standalone crystals and fauna inventory / Samostatné krystaly a katalog zvěře
+12 original DAE meshes and 12 actor definitions: six colors, individual six-sided shards (24 triangles, 3.9–4.6 engine units high) and five-shard clusters (120 triangles, 4.368–5.152 high). Shared two 256×256 DXT5 DDS files, nine mip levels, spec alpha zero throughout, existing self-light material. Separate bounded map module creates 30 single formations, 18 clusters requested at size 192, four additional formations per founder in 13-tile radius; maximum 90 global requests plus four per founder. Avoids water, player, resources, forest, hills and previously placed crystals, bounded retries. Actual counts depend on placement constraints. Decorative actors only, no collision, mining or parallel inventory credit. 133 offline generation/placement mock/texture header checks passed, test script added. Map and appearance not run in R28. Fauna: pinned tree lists 61 fauna templates, 3 fish templates and 96 fauna actors, verified selected native templates and animation definitions; see fauna.md and fauna-assets.json. Current deliberate map wildlife is deer, no new animals placed. Original engine unchanged, no main, CI, release or build. / Samostatně stojící větší svítící krystaly v šesti barvách, skupiny po pěti krystalech. Přidány do generátoru mapy i poblíž zakladatele. Zvěř pouze zmapována. Nová mapa nutná; skutečný vzhled a FPS zatím neověřeny.
+
+— ChatGPT (OpenAI), 2026-12-31

@@ -1,0 +1,671 @@
+{
+  "schema": 1,
+  "upstream": "a2cae4d6",
+  "fauna": [
+    {
+      "path": "simulation/templates/gaia/fauna_bear_black.xml",
+      "sha": "f198520406b30295a56b7ed965d4048b990c42f0"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_bear_brown.xml",
+      "sha": "1b688f8881f7c48e4baea4b6fdb849007c389d2c"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_bear_polar.xml",
+      "sha": "45c693b477565964a060848133c4967e124764aa"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_boar.xml",
+      "sha": "916451e8dfe12b1a7b37636ef3b665a2054e125f"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_camel.xml",
+      "sha": "115baa0f10d3939d9987ea23e08c597cde15ea5c"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_camel_trainable.xml",
+      "sha": "c0dc11b10856787843b357b5e327ef228b090885"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_bull.xml",
+      "sha": "6bc63a741a70d69cc67f195e5efacacb87b02fa1"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_cow.xml",
+      "sha": "6318b005b70270a83386a16be18f89d2f81e4c58"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_cow_trainable.xml",
+      "sha": "4b2bff4a576c8dae688ab7be024c9f70921bb1ad"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_sanga.xml",
+      "sha": "e2f0b1f461493f7784fdddb6268884da118719ef"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_sanga_trainable.xml",
+      "sha": "a51bcf02f71a01f2a64ec05a69cb3f3365790432"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_zebu.xml",
+      "sha": "d6b8ff16b54ce0d31af1f76f97199ca91cb036b8"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_cattle_zebu_trainable.xml",
+      "sha": "a731a756b6f6baa8e4a767ea222faac589d2e63e"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_chicken.xml",
+      "sha": "ed1146a6ec194d8472a1eab60997cfd07c05a68c"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_crocodile_nile.xml",
+      "sha": "b3764dd7108f456f66c96b1def5fc228c6fea31e"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_deer.xml",
+      "sha": "01d52eea6c9e4284a74abe823b5d0acf5b8bbfd2"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_dog_mastiff.xml",
+      "sha": "46925661c484094e1490d0300272cfabc6ea02db"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_dog_wolfhound.xml",
+      "sha": "274cb73d3ef31c6e2073626e868f9c866cca16e5"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_donkey.xml",
+      "sha": "7bc8e7fedb6da92edc426b26d1c4fb1a3f8b825c"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_elephant_african_bush.xml",
+      "sha": "4a9cb4ddb1446e20472b6c53404c5c8ce3d8fd1b"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_elephant_african_infant.xml",
+      "sha": "6be5a845af5da5355844a16b530408d3fe88ad91"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_elephant_asian.xml",
+      "sha": "4dd06690c5daa8ed191775262af5c36438557576"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_elephant_asian_infant.xml",
+      "sha": "0c00c59003c4817fedf0a457e30d9c4cbf16d0dd"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_elephant_north_african.xml",
+      "sha": "c015dee284df71401123a599364840cccdd9ede2"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_fox_arctic.xml",
+      "sha": "1cdd393b9f0435bdc93e70532ac383277ad07fe7"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_fox_red.xml",
+      "sha": "8f1936713c4c54d80e53e0c6b85ed4eb48fb2f8e"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_gazelle.xml",
+      "sha": "32c122187674006b627646e74f328bbe093b066e"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_giraffe.xml",
+      "sha": "9496f92c4c3a13cb22227a74c441df3a868983dd"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_giraffe_infant.xml",
+      "sha": "d25d4caf36cfd995cc5753423e4c45eb7392d4be"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_goat.xml",
+      "sha": "3e945711e0f7e392cc00a38a2c8820d7673a48ed"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_goat_trainable.xml",
+      "sha": "d7c6d63db6cde6814d1a74dc83044cac502af20d"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_hippopotamus.xml",
+      "sha": "c747cfe14ca5145bdb3f36e81aaa51a228aa34bb"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse.xml",
+      "sha": "9c12a797ac0761cb472344014577b0df3db14323"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse_breed.xml",
+      "sha": "b2d591cd8edce321b38f98ff8adcd10961c191f0"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse_lusitano.xml",
+      "sha": "cd43922db98eed7dc8906d31834616549b022fa7"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse_marwari.xml",
+      "sha": "e41ffbda1c138fa8d5441c3647bc57038b69b3b8"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse_persian.xml",
+      "sha": "8f5b5e284e097bbf8b2a62bf2f7154400e0f2973"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse_pony.xml",
+      "sha": "6f341afff00d7d1c8490939a504351aba745733a"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_horse_trainable.xml",
+      "sha": "4602b6c6468a217726f30f6f4737924f46238391"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_lion.xml",
+      "sha": "8998d9cd77d304914c0e7c98c6586ac18972379d"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_lioness.xml",
+      "sha": "6afda1694f311f6e712ed8216a90d24846fbd373"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_muskox.xml",
+      "sha": "7ec90bb44d391855081ffb6a1e203869619631e9"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_peacock.xml",
+      "sha": "25b359ecb7470fa37f733e553113d8168908e82b"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_pig.xml",
+      "sha": "bbf2faec30681aa647bff9f4a9559db8528613df"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_pig_flaming.xml",
+      "sha": "4f10491f545d6c360ead51ec2ac6eb7817b877c9"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_pig_trainable.xml",
+      "sha": "089fadec30b7072127687e0eeb53cb6fffa28b37"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_piglet.xml",
+      "sha": "16f594e16bb45c73772e6deb9ef6ae05a7080705"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_rabbit.xml",
+      "sha": "143e2e907ff1167bb5b2c4441b590b659e3f377a"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_rhinoceros_white.xml",
+      "sha": "f62d889a306ddca5c9f2c5406b12ba71dcf3ac00"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_shark.xml",
+      "sha": "d6685f858497e3158f6c20ed36b5cd1652c6bd75"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_sheep.xml",
+      "sha": "0558709c04d3b3ed02d0467eaae70326415ec127"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_sheep_trainable.xml",
+      "sha": "d343c2fd13e39c25c9a593298b2c0b8002c1095d"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_tiger.xml",
+      "sha": "8c91fbefe1d5c6c5e08e59c6164671ae607165f1"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_walrus.xml",
+      "sha": "7571dac6eb0c57345772410c4c9082fb28d1da9a"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_whale_fin.xml",
+      "sha": "0e2aefb1f8d9c6480d9f92d0cfc46266ea37064c"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_whale_humpback.xml",
+      "sha": "275cdf522eb9b492a87862cb2c11f0f2f312cf30"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_wildebeest.xml",
+      "sha": "a29a8133369005f185130843f425120efbe8d5a1"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_wolf.xml",
+      "sha": "d0e6acf3dd3ec23afdd4bdf28ecd42290b55f115"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_wolf_arctic.xml",
+      "sha": "adc8aeee426cb84207645715d7e6f18c8a38f158"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_wolf_arctic_violent.xml",
+      "sha": "164e522f578fbb8737dbb66afb888dc7187f3693"
+    },
+    {
+      "path": "simulation/templates/gaia/fauna_zebra.xml",
+      "sha": "39e3408ed91c69564fbec0ca047c5f5b4c9099cd"
+    }
+  ],
+  "fish": [
+    {
+      "path": "simulation/templates/gaia/fish/generic.xml",
+      "sha": "1da55ef82f372345a5844d7f9e282d0b88ac7ee9"
+    },
+    {
+      "path": "simulation/templates/gaia/fish/tilapia.xml",
+      "sha": "2cd42cfca9e25448b330c5944ef24557bc7a87d7"
+    },
+    {
+      "path": "simulation/templates/gaia/fish/tuna.xml",
+      "sha": "2fead2d890f828042ec1a3e1861431b2c4762d35"
+    }
+  ],
+  "actors": [
+    {
+      "path": "art/actors/fauna/arctic_wolf.xml",
+      "sha": "3cc4162fc9dc5f66ba7bda238fdfa5ff2d542fbd"
+    },
+    {
+      "path": "art/actors/fauna/bear_black.xml",
+      "sha": "b5ebb4e86be027f092f2d4588c65790c4fe3b877"
+    },
+    {
+      "path": "art/actors/fauna/bear_brown.xml",
+      "sha": "27e9c81cacb8d6fd90c235a7ef577377cb7eb45b"
+    },
+    {
+      "path": "art/actors/fauna/bear_white.xml",
+      "sha": "53930fad836a37f0e4ddcc007b5f7c7abc5bd010"
+    },
+    {
+      "path": "art/actors/fauna/boar.xml",
+      "sha": "48d454cd99393a1bc66e42518304ddb94ff132fd"
+    },
+    {
+      "path": "art/actors/fauna/bull.xml",
+      "sha": "ce46b5042fe158d956c9cf89766ed7ec5785aa5f"
+    },
+    {
+      "path": "art/actors/fauna/camel.xml",
+      "sha": "1e8e3d19807476df3370058ae1b3ef4dfb4e7b13"
+    },
+    {
+      "path": "art/actors/fauna/chicken.xml",
+      "sha": "f1bd390b81881b74729657d1ea06ed6006f6711a"
+    },
+    {
+      "path": "art/actors/fauna/cow.xml",
+      "sha": "531d88781c8d952b8e5f8a1cd966a5079408b523"
+    },
+    {
+      "path": "art/actors/fauna/crocodile.xml",
+      "sha": "65fb5ea96f0a389b2bd246a5c077b5cf66c56d6e"
+    },
+    {
+      "path": "art/actors/fauna/crow.xml",
+      "sha": "e75f76e7b139243b609a59df989d0cb022416a50"
+    },
+    {
+      "path": "art/actors/fauna/crow_circle.xml",
+      "sha": "6ce477cc5a130f6cbd0465493ce80a7a99982025"
+    },
+    {
+      "path": "art/actors/fauna/deer.xml",
+      "sha": "c3d9530849029863f892a724bd779ea739926f64"
+    },
+    {
+      "path": "art/actors/fauna/deer1.xml",
+      "sha": "598f167919df88a9783da9aa59436aa51a24b9b6"
+    },
+    {
+      "path": "art/actors/fauna/deer2.xml",
+      "sha": "44c50f8b71ed64e43d26f7b825cbc61babd62b83"
+    },
+    {
+      "path": "art/actors/fauna/deer3.xml",
+      "sha": "9cc532c427d6e5b83714ea1f014ed92c821abac1"
+    },
+    {
+      "path": "art/actors/fauna/donkey.xml",
+      "sha": "2bc6c3b06bd4dd7010bddfb099ff602b1f030e7f"
+    },
+    {
+      "path": "art/actors/fauna/dragon.xml",
+      "sha": "d44c5276f1e34b0f8a3ff9c3158fe98d17a2683d"
+    },
+    {
+      "path": "art/actors/fauna/elephant.xml",
+      "sha": "878dd4ba28f21760a4c52389e66f08c0b2840e7f"
+    },
+    {
+      "path": "art/actors/fauna/elephant_african_baby.xml",
+      "sha": "a9c41338725438ede9daee306690939a3a6a490b"
+    },
+    {
+      "path": "art/actors/fauna/elephant_african_bush.xml",
+      "sha": "119913de7930067d88783f4049617b76c1707170"
+    },
+    {
+      "path": "art/actors/fauna/elephant_african_forest.xml",
+      "sha": "4903ba3214c8ec219a4c25a5e3b7935c36b5b0db"
+    },
+    {
+      "path": "art/actors/fauna/elephant_asian.xml",
+      "sha": "10766118facb6cf417ad7a792d6e2b5bacc30cc8"
+    },
+    {
+      "path": "art/actors/fauna/fish.xml",
+      "sha": "e36f8c97fd1e23b125bce7b67b3bfeb04fe49630"
+    },
+    {
+      "path": "art/actors/fauna/fish_generic.xml",
+      "sha": "3df03fe2e3086c8b47332cabbbff227dbe0d9fd3"
+    },
+    {
+      "path": "art/actors/fauna/fish_single.xml",
+      "sha": "804bf30992b8538c52ce7f4539d2093d32a97f43"
+    },
+    {
+      "path": "art/actors/fauna/fox_arctic.xml",
+      "sha": "b2476018c46921a37b6042445bfc7c576addc8cc"
+    },
+    {
+      "path": "art/actors/fauna/fox_red.xml",
+      "sha": "360f008a32757be7ea870790524a8807ed617f0e"
+    },
+    {
+      "path": "art/actors/fauna/gazelle.xml",
+      "sha": "bca28a58de6a13e16f5d328d88670fd35fa92387"
+    },
+    {
+      "path": "art/actors/fauna/giraffe_adult.xml",
+      "sha": "d848d261314ab3a019f9e04b851c89884092bc2b"
+    },
+    {
+      "path": "art/actors/fauna/giraffe_baby.xml",
+      "sha": "c86c3223bdfdf7b6bcf4d0d003ceb9b7422be415"
+    },
+    {
+      "path": "art/actors/fauna/goat.xml",
+      "sha": "af58f5e33b95c4d97b0a3b99294d5f7b2c09a589"
+    },
+    {
+      "path": "art/actors/fauna/hawk.xml",
+      "sha": "2b2fe572a23331a48f0717a71d8e47b1b1e34c53"
+    },
+    {
+      "path": "art/actors/fauna/hippopotamus.xml",
+      "sha": "aaeff5a72b4df660605d8de9fa8935e97eb3819c"
+    },
+    {
+      "path": "art/actors/fauna/horse.xml",
+      "sha": "065028de4a74c7ce5e7c78716c762af3691dc1fe"
+    },
+    {
+      "path": "art/actors/fauna/horse_bay_01.xml",
+      "sha": "b7bcbcb7b5df288346db0ac82bccece45cc5dc26"
+    },
+    {
+      "path": "art/actors/fauna/horse_bay_02.xml",
+      "sha": "fb14f11957a5011e23f51dfbe3856315e1615b69"
+    },
+    {
+      "path": "art/actors/fauna/horse_beige.xml",
+      "sha": "adc886992d1debcee3cc5be19ff9c72014b39ee7"
+    },
+    {
+      "path": "art/actors/fauna/horse_black.xml",
+      "sha": "8a41f5784695e012aeb353c95db810277435849a"
+    },
+    {
+      "path": "art/actors/fauna/horse_breed.xml",
+      "sha": "2b8b2af2ecb6b1b87e96eadc5e9663642a8d1ab5"
+    },
+    {
+      "path": "art/actors/fauna/horse_brown.xml",
+      "sha": "a152bb3af806cf633e49bc8c0913bb9a5c501927"
+    },
+    {
+      "path": "art/actors/fauna/horse_brown_spotted_01.xml",
+      "sha": "18b002d40324fba93d4d3870495b8e4b38f08b08"
+    },
+    {
+      "path": "art/actors/fauna/horse_celtic.xml",
+      "sha": "065028de4a74c7ce5e7c78716c762af3691dc1fe"
+    },
+    {
+      "path": "art/actors/fauna/horse_cherrybay.xml",
+      "sha": "34820472937f500f3b3d97944c7ac020e0112c74"
+    },
+    {
+      "path": "art/actors/fauna/horse_chestnut_01.xml",
+      "sha": "5452a1e170997de2221da65931e7ca2b78224aae"
+    },
+    {
+      "path": "art/actors/fauna/horse_chestnut_02.xml",
+      "sha": "d12aa21f01d2f8977c64147df0b7290fe9374469"
+    },
+    {
+      "path": "art/actors/fauna/horse_cream_spotted_01.xml",
+      "sha": "ee474767450a72b5b331c23e0093def52dccfeee"
+    },
+    {
+      "path": "art/actors/fauna/horse_cream_spotted_02.xml",
+      "sha": "c5b2a759c3e43c365131c085ae117e806d7bf7e1"
+    },
+    {
+      "path": "art/actors/fauna/horse_dark_chestnut.xml",
+      "sha": "1220265aab648a60782a628887e7c6769ec6a15b"
+    },
+    {
+      "path": "art/actors/fauna/horse_fading_black.xml",
+      "sha": "401302837e9c7e2ebc8766a00e7ac11421ea1732"
+    },
+    {
+      "path": "art/actors/fauna/horse_gray.xml",
+      "sha": "65f998bab31754ea868bbbc51a39ddb0130d3cca"
+    },
+    {
+      "path": "art/actors/fauna/horse_halflinger.xml",
+      "sha": "b3554bbbca9c6d05c6bee6e92fe885ecf35c8397"
+    },
+    {
+      "path": "art/actors/fauna/horse_lusitano.xml",
+      "sha": "9efc81c0d41527198ceded2cf70df6df54cc9b53"
+    },
+    {
+      "path": "art/actors/fauna/horse_lusitano_01.xml",
+      "sha": "d0bf7280ef1f65e7ecba94511caa87766b2e8cb4"
+    },
+    {
+      "path": "art/actors/fauna/horse_lusitano_02.xml",
+      "sha": "e0f48edff03d63fc6ea23746a8445548d306c4ba"
+    },
+    {
+      "path": "art/actors/fauna/horse_marwari.xml",
+      "sha": "c243e6860969a0ed7f1b6ae266d8941f499fb156"
+    },
+    {
+      "path": "art/actors/fauna/horse_palomino_01.xml",
+      "sha": "8255ac58db1130cd853ff87ab69d62847300e0c9"
+    },
+    {
+      "path": "art/actors/fauna/horse_palomino_02.xml",
+      "sha": "4b6f517ec3d9301fc880b83c27a8249c39e7d086"
+    },
+    {
+      "path": "art/actors/fauna/horse_persian.xml",
+      "sha": "767173d81296afaf59ac94bb1acf914090cebf94"
+    },
+    {
+      "path": "art/actors/fauna/horse_pure_black.xml",
+      "sha": "db144b7e2b37c5fae3f53fb6b8743d065a39f438"
+    },
+    {
+      "path": "art/actors/fauna/horse_pure_white.xml",
+      "sha": "f247ef897e7a5da825cb1dc9b19ae5c4182cb33a"
+    },
+    {
+      "path": "art/actors/fauna/horse_skewbald.xml",
+      "sha": "0e3670fa500b13c3d054c03497b77b5b2f95a50a"
+    },
+    {
+      "path": "art/actors/fauna/horse_tan.xml",
+      "sha": "a2743f654416011d23f5aa94d8fe4feec2cabbaa"
+    },
+    {
+      "path": "art/actors/fauna/horse_tessalian.xml",
+      "sha": "0c83fd18ce609471891d086aeaa74ad97a015716"
+    },
+    {
+      "path": "art/actors/fauna/horse_white.xml",
+      "sha": "efb31b30e903491e4299c75f40073e84c775b2a1"
+    },
+    {
+      "path": "art/actors/fauna/lion.xml",
+      "sha": "e53d40208706ebd08a20362d8e7f769ff3a43ae9"
+    },
+    {
+      "path": "art/actors/fauna/lioness.xml",
+      "sha": "2420741ab0c49cfb816d4d3cb20607e31067fa18"
+    },
+    {
+      "path": "art/actors/fauna/mastiff.xml",
+      "sha": "b8821afe91a2268e78db10e12cc3d6dbe6b15fcf"
+    },
+    {
+      "path": "art/actors/fauna/muskox.xml",
+      "sha": "e61a79c10c83e4e5cfb4db1db761de82cc5dc5c1"
+    },
+    {
+      "path": "art/actors/fauna/peacock.xml",
+      "sha": "c07f4177a9bd16e0fd75644e18c37146bbc2e59c"
+    },
+    {
+      "path": "art/actors/fauna/pig1.xml",
+      "sha": "bb741e2ea556dec70df3f4a225b969039570f569"
+    },
+    {
+      "path": "art/actors/fauna/pig_flaming.xml",
+      "sha": "2e656f2b0aa7860e96efe49bc945b0728dc290f9"
+    },
+    {
+      "path": "art/actors/fauna/piglet.xml",
+      "sha": "4aa2b05e69ba37df953dde983aefa0f8ee49040d"
+    },
+    {
+      "path": "art/actors/fauna/pony.xml",
+      "sha": "a8ee7c86ea89f0a2e777a6efe41e7342b45a460a"
+    },
+    {
+      "path": "art/actors/fauna/rabbit1.xml",
+      "sha": "94f8aa3205167458734073384b10201d23e3e729"
+    },
+    {
+      "path": "art/actors/fauna/rhino.xml",
+      "sha": "5a01beb80550a352f509976031a53eb9602868b6"
+    },
+    {
+      "path": "art/actors/fauna/rooster.xml",
+      "sha": "b95d428859d2034d9366ef5295c110b81ef72371"
+    },
+    {
+      "path": "art/actors/fauna/sanga_cattle.xml",
+      "sha": "ab5f71936418b61c791653a12b2da7ea8c3a5c88"
+    },
+    {
+      "path": "art/actors/fauna/seagull.xml",
+      "sha": "b446f9147f1896e219c909501442a008ba032966"
+    },
+    {
+      "path": "art/actors/fauna/seagull_circle.xml",
+      "sha": "b976a5e820f50d9d0e6e775953b429a7c1ed7649"
+    },
+    {
+      "path": "art/actors/fauna/shark.xml",
+      "sha": "5180b9f85654de96adac01976e28748cd9fced7e"
+    },
+    {
+      "path": "art/actors/fauna/sheep1.xml",
+      "sha": "b69838c794d01fe2a98ba7cee132fd1d8403983c"
+    },
+    {
+      "path": "art/actors/fauna/sheep2.xml",
+      "sha": "746cdd6e37daa1860c21d320200070fa405b2cb7"
+    },
+    {
+      "path": "art/actors/fauna/sheep3.xml",
+      "sha": "78ee9dd0ce80668b5d889f79485ea5b45b95aa27"
+    },
+    {
+      "path": "art/actors/fauna/tiger.xml",
+      "sha": "94688534517b3ea48f9b454e5d1c5486670ceff2"
+    },
+    {
+      "path": "art/actors/fauna/tuna.xml",
+      "sha": "30e9649a0728417164a8ac4658293947e9a22da9"
+    },
+    {
+      "path": "art/actors/fauna/tuna_shoal.xml",
+      "sha": "eb561e21988b5df1857718a6beb1c9313fd09716"
+    },
+    {
+      "path": "art/actors/fauna/walrus.xml",
+      "sha": "c61ea6f6182312e5f7441f04be62480910122898"
+    },
+    {
+      "path": "art/actors/fauna/whale.xml",
+      "sha": "d465b886a995b6cb08ea49944d9531a1a0dfa9a4"
+    },
+    {
+      "path": "art/actors/fauna/whale_fin.xml",
+      "sha": "f48c7d96680364bc81fb0d78ce9689350694d90d"
+    },
+    {
+      "path": "art/actors/fauna/wildebeest.xml",
+      "sha": "51916f44f4996569418d322627a5ceeee71176df"
+    },
+    {
+      "path": "art/actors/fauna/wolf.xml",
+      "sha": "e06e140308038088739c3d5e412b648f77a79d49"
+    },
+    {
+      "path": "art/actors/fauna/zebra.xml",
+      "sha": "2201c980f82c2106dd1ab8d5aa2ec6e0dc09b56e"
+    },
+    {
+      "path": "art/actors/fauna/zebra_2.xml",
+      "sha": "45d27c6a6302bd00f7d6f07d652249589fc1de3a"
+    },
+    {
+      "path": "art/actors/fauna/zebu.xml",
+      "sha": "43cb8b115db24cd469ba7558ade1ba5b86741557"
+    },
+    {
+      "path": "art/actors/fauna/zebu_wild.xml",
+      "sha": "205cb9f51bea2162f53d011964d8db9546f2753f"
+    }
+  ],
+  "activeGreenValley": {
+    "template": "gaia/fauna_deer",
+    "groups": "max(3, playerCount * 2)",
+    "groupSize": [
+      3,
+      5
+    ]
+  },
+  "reviewed": [
+    "deer",
+    "rabbit",
+    "wolf",
+    "bear_brown",
+    "boar",
+    "fox_red",
+    "sheep",
+    "horse",
+    "hawk",
+    "dragon"
+  ],
+  "notes": "Path inventory, not species count. No fauna gameplay changes."
+}
