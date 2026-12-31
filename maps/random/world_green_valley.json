@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "Name": "World - Zelene udoli",
+    "Script": "world_green_valley.js",
+    "Description": "Temperate valley with a central lake, woodland, hills and settlements. World development map.",
+    "Preview": "mainland.png",
+    "Keywords": [
+      "multiplayer"
+    ],
+    "SupportedBiomes": "generic/temperate",
+    "CircularMap": true
+  }
+}
