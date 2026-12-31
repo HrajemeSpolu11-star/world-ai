@@ -15,3 +15,11 @@ Verified 30 required sprite names across four upstream reference GUI files, four
 Statická kontrola 30 jmen spritů, čtyř kotev a pěti poměrů obrazovky. Doplněno přizpůsobení výšky tlačítek a umístění podnabídky. Lokální běh zatím neověřen.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — R28 texture converter compatibility fix
+User's runtime screenshot confirms the theme's GUI object and sprite wiring is active, but Pyrogenesis rejects PNGs with non-power-of-two dimensions, leaving background, logo and several button/panel textures gray. Installer revision 3 now decodes and normalizes every one of the 17 whitelisted images to independently rounded-up power-of-two dimensions before applying local overrides; already compatible PNGs remain byte-identical. Alpha is retained using 32-bit ARGB and source-copy bicubic sampling. Output dimensions are revalidated before committing staged files. Original art package and its SHA-256 are unchanged; launcher automatically migrates revision 2 using the existing ZIP. No new download needed. GUI layout and original intended display aspect ratio remain unchanged. Actual supplied ZIP was independently opened, checksum matched, integrity verified and all 17 PNGs decoded and tested with Pillow resampling: 7 need conversion (background 1672×941→2048×1024, 4 button states 512×80→512×128, logo 296×174→512×256, panel 384×1024→512×1024); 10 already compliant. Windows System.Drawing execution and in-engine render have not yet been verified. No changes to the installed stock files, gameplay, main or mod version.
+
+Oprava podle skutečné chyby enginu: instalátor revize 3 automaticky převede všech 17 grafických prostředků na rozměry mocnin dvou, zachová původní ZIP i jeho kontrolní součet. Převod rozměrů nezávisle ověřen na skutečném balíku; běh PowerShellu a výsledek ve hře zatím neověřen.
+
+— ChatGPT (OpenAI), 2026-12-31

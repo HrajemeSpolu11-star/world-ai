@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $statePath = Join-Path $root '.world-fantasy-theme.json'
 $packHash = 'ef25fb8cc60d9a69b59f25334138c609dcfc868b4591453b8eab52b8e3273939'
-$revision = 2
+$revision = 3
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
 if ($manifest.name -ne 'world-ai') { throw 'Unexpected mod identity.' }
@@ -48,6 +48,7 @@ if ((Get-FileHash -LiteralPath $AssetPack -Algorithm SHA256).Hash -ne $packHash)
 $engine = (Resolve-Path -LiteralPath $EnginePath).Path
 $mods = Join-Path (Split-Path -Parent (Split-Path -Parent $engine)) 'data\mods'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+Add-Type -AssemblyName System.Drawing
 function Read-Stock([string]$relative) {
     foreach ($layer in @('public','mod')) {
         $dir = Join-Path $mods $layer
@@ -136,6 +137,60 @@ function Replace-Once([string]$source,[string]$pattern,[string]$replacement) {
     if ([regex]::Matches($source,$pattern).Count -ne 1) { throw "R28 visual patch anchor mismatch: $pattern" }
     return [regex]::Replace($source,$pattern,$replacement)
 }
+# R28's texture converter requires each dimension to be a power of two.
+# Resample the full canvas, not crop/pad; the GUI sprite rectangle restores the
+# intended aspect ratio (including the original background's 1672:941 ratio).
+function Get-TextureDimension([int]$value) {
+    if ($value -lt 1 -or $value -gt 4096) { throw "Invalid source texture dimension: $value" }
+    $result = 1
+    while ($result -lt $value) { $result *= 2 }
+    return $result
+}
+function Convert-ThemeImage([System.IO.Compression.ZipArchiveEntry]$entry, [string]$dest) {
+    $stream = $entry.Open()
+    try {
+        # The ZIP entry stream need not support seeking; GDI+ needs a stable stream.
+        $memory = [IO.MemoryStream]::new()
+        try {
+            $stream.CopyTo($memory)
+            $memory.Position = 0
+            $image = [System.Drawing.Image]::FromStream($memory,$false,$true)
+            try {
+                $w = Get-TextureDimension $image.Width
+                $h = Get-TextureDimension $image.Height
+                if ($w -eq $image.Width -and $h -eq $image.Height) {
+                    [IO.File]::WriteAllBytes($dest,$memory.ToArray())
+                } else {
+                    $bitmap = [System.Drawing.Bitmap]::new($w,$h,[System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+                    try {
+                        $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+                        try {
+                            $graphics.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+                            $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+                            $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+                            $attributes = [System.Drawing.Imaging.ImageAttributes]::new()
+                            try {
+                                $attributes.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)
+                                $rect = [System.Drawing.Rectangle]::new(0,0,$w,$h)
+                                $graphics.DrawImage($image,$rect,0,0,$image.Width,$image.Height,[System.Drawing.GraphicsUnit]::Pixel,$attributes)
+                            } finally { $attributes.Dispose() }
+                        } finally { $graphics.Dispose() }
+                        $bitmap.Save($dest,[System.Drawing.Imaging.ImageFormat]::Png)
+                    } finally { $bitmap.Dispose() }
+                    Write-Host ("Texture {0}: {1}x{2} -> {3}x{4}" -f $entry.Name,$image.Width,$image.Height,$w,$h)
+                }
+            } finally { $image.Dispose() }
+        } finally { $memory.Dispose() }
+    } finally { $stream.Dispose() }
+    # Reopen the output, validate both actual encoded dimensions before staging.
+    $check = [System.Drawing.Image]::FromFile($dest)
+    try {
+        if ($check.Width -ne (Get-TextureDimension $check.Width) -or
+            $check.Height -ne (Get-TextureDimension $check.Height)) {
+            throw "Non-power-of-two output: $dest"
+        }
+    } finally { $check.Dispose() }
+}
 $applied = New-Object 'System.Collections.Generic.List[string]'
 try {
     # Extract only 17 exact, whitelisted image entries, never paths provided by the archive.
@@ -148,11 +203,7 @@ try {
             $rel = "art/textures/ui/world/$asset.png"
             $dest = Join-Path $stage $rel
             $null = [IO.Directory]::CreateDirectory((Split-Path -Parent $dest))
-            $inputStream = $entry.Open()
-            try {
-                $outputStream = [IO.File]::Create($dest)
-                try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() }
-            } finally { $inputStream.Dispose() }
+            Convert-ThemeImage $entry $dest
             $pending.Add($rel)
         }
     } finally { $zip.Dispose() }
