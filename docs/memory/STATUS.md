@@ -134,3 +134,9 @@ Při každé další práci nejprve číst [atlas WORLD](https://github.com/Hraj
 For every subsequent task, read the WORLD atlas and relevant engine atlas module first. R28 complete path inventory: 29,999 tracked files, 1,149 directories, 109 module groups, 127 TSV shards. WORLD snapshot before atlas: 116 files, 13 JS/CJS/PS1 files, 912 lines, 38 detected declarations; 12 actor/material XML files, 89 explicit unique links (44 WORLD, 45 verified R28 paths), 13 terrain XML and 36 texture references. Maintain revision-pinned metadata, dependency changes and actual tests; preserve history. Path inventory is not exhaustive semantic code audit or runtime validation. Local scanner full execution pending. No engine import, LFS, builds, release or main merge.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Composable object properties / Kombinovatelné vlastnosti objektů
+First native gameplay composition layer: six reusable XML mixins, three concrete scattered-tree profiles, catalog and checked generator. Oak 240 wood/6 workers, pine 160 wood/10 workers, apple 450 food/8 workers and 2 fruit per native 6 s regrowth interval until exhaustion. Profiles inherit stock resource type and actor. Initial experimental balance, only newly generated Green Valley scattered trees; bases/forests unchanged. Compiler rejects incompatible/conflicting/unknown traits and unsafe resulting values. 11 authoring assertions passed; full R28 runtime and local regression script execution pending. No equipment inventory, crafting or dynamic enchantment yet. See [properties atlas](https://github.com/HrajemeSpolu11-star/world-ai/blob/development/docs/atlas/properties.md). Earlier inherited-only gameplay description is historical. / První funkční datové šablony vlastností, skutečné změny zásob a přístupu ke zdroji, bez úpravy původního enginu. Další kategorie předmětů a dynamické efekty zatím návrh.
+
+— ChatGPT (OpenAI), 2026-12-31

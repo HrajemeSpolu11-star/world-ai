@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "baseline": "0ad/0ad a2cae4d6",
+  "profiles": {
+    "world_oak_dense": {
+      "template": "gaia/tree/world_oak_dense",
+      "base": "gaia/tree/oak",
+      "traits": [
+        "dense_wood",
+        "tight_access"
+      ],
+      "capacity": 240,
+      "workers": 6
+    },
+    "world_pine_light": {
+      "template": "gaia/tree/world_pine_light",
+      "base": "gaia/tree/pine",
+      "traits": [
+        "light_wood",
+        "open_access"
+      ],
+      "capacity": 160,
+      "workers": 10
+    },
+    "world_apple_fertile": {
+      "template": "gaia/fruit/world_apple_fertile",
+      "base": "gaia/fruit/apple",
+      "traits": [
+        "abundant_fruit",
+        "fertile"
+      ],
+      "capacity": 450,
+      "workers": 8,
+      "regrowth": 2
+    }
+  },
+  "modules": [
+    "simulation/templates/mixins/world/traits/dense_wood.xml",
+    "simulation/templates/mixins/world/traits/light_wood.xml",
+    "simulation/templates/mixins/world/traits/tight_access.xml",
+    "simulation/templates/mixins/world/traits/open_access.xml",
+    "simulation/templates/mixins/world/traits/abundant_fruit.xml",
+    "simulation/templates/mixins/world/traits/fertile.xml",
+    "simulation/templates/gaia/tree/world_oak_dense.xml",
+    "simulation/templates/gaia/tree/world_pine_light.xml",
+    "simulation/templates/gaia/fruit/world_apple_fertile.xml"
+  ]
+}

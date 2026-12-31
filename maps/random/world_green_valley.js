@@ -141,7 +141,9 @@ export function* generateMap(mapSettings)
         avoidClasses(player, 15, forest, 1, water, 8, hills, 2, rock, 4, metal, 4, food, 12, resources, 5), food);
     yield 80;
 
-    createStragglerTrees([gaia.tree1, gaia.tree2, gaia.tree3, gaia.tree4],
+    // Only scattered trees receive the first property profiles. Starting bases and forests remain stock.
+    createStragglerTrees(["gaia/tree/world_oak_dense", "gaia/tree/world_pine_light",
+        "gaia/fruit/world_apple_fertile", gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
         forest, scatteredCount);
     // Reuse installed R28 vegetation actors: real tufts complement the

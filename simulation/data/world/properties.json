@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "bases": {
+    "oak": {
+      "template": "gaia/tree/oak",
+      "kind": "wood",
+      "capacity": 200,
+      "workers": 8
+    },
+    "pine": {
+      "template": "gaia/tree/pine",
+      "kind": "wood",
+      "capacity": 200,
+      "workers": 8
+    },
+    "apple": {
+      "template": "gaia/fruit/apple",
+      "kind": "fruit",
+      "capacity": 400,
+      "workers": 8,
+      "regrowth": 1
+    }
+  },
+  "traits": {
+    "dense_wood": {
+      "slot": "material",
+      "kinds": [
+        "wood"
+      ],
+      "field": "capacity",
+      "add": 40
+    },
+    "light_wood": {
+      "slot": "material",
+      "kinds": [
+        "wood"
+      ],
+      "field": "capacity",
+      "add": -40
+    },
+    "tight_access": {
+      "slot": "access",
+      "kinds": [
+        "wood",
+        "fruit"
+      ],
+      "field": "workers",
+      "add": -2
+    },
+    "open_access": {
+      "slot": "access",
+      "kinds": [
+        "wood",
+        "fruit"
+      ],
+      "field": "workers",
+      "add": 2
+    },
+    "abundant_fruit": {
+      "slot": "yield",
+      "kinds": [
+        "fruit"
+      ],
+      "field": "capacity",
+      "add": 50
+    },
+    "fertile": {
+      "slot": "renewal",
+      "kinds": [
+        "fruit"
+      ],
+      "field": "regrowth",
+      "add": 1
+    }
+  },
+  "profiles": {
+    "world_oak_dense": {
+      "base": "oak",
+      "traits": [
+        "dense_wood",
+        "tight_access"
+      ],
+      "name": "Dense crystal oak",
+      "tooltip": "240 wood; up to 6 gatherers."
+    },
+    "world_pine_light": {
+      "base": "pine",
+      "traits": [
+        "light_wood",
+        "open_access"
+      ],
+      "name": "Light crystal pine",
+      "tooltip": "160 wood; up to 10 gatherers."
+    },
+    "world_apple_fertile": {
+      "base": "apple",
+      "traits": [
+        "abundant_fruit",
+        "fertile"
+      ],
+      "name": "Fertile crystal apple",
+      "tooltip": "450 food; faster fruit regrowth."
+    }
+  }
+}

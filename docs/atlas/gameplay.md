@@ -7,3 +7,9 @@ Game mechanics dependency map: natural source → ResourceSupply → ResourceGat
 Use the detailed [core gameplay audit](../core-gameplay-audit.md) and [engine simulation atlas](https://github.com/HrajemeSpolu11-star/world-engine/blob/development/docs/atlas/simulation.md). Before adding a custom gameplay feature, identify the exact template, component, resource, technology, UI and save/replay impact. Do not equate cosmetic actor variants with unit or profession levels.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Composable object properties / Kombinovatelné vlastnosti objektů
+First native gameplay composition layer: six reusable XML mixins, three concrete scattered-tree profiles, catalog and checked generator. Oak 240 wood/6 workers, pine 160 wood/10 workers, apple 450 food/8 workers and 2 fruit per native 6 s regrowth interval until exhaustion. Profiles inherit stock resource type and actor. Initial experimental balance, only newly generated Green Valley scattered trees; bases/forests unchanged. Compiler rejects incompatible/conflicting/unknown traits and unsafe resulting values. 11 authoring assertions passed; full R28 runtime and local regression script execution pending. No equipment inventory, crafting or dynamic enchantment yet. See [properties atlas](https://github.com/HrajemeSpolu11-star/world-ai/blob/development/docs/atlas/properties.md). Earlier inherited-only gameplay description is historical. / První funkční datové šablony vlastností, skutečné změny zásob a přístupu ke zdroji, bez úpravy původního enginu. Další kategorie předmětů a dynamické efekty zatím návrh.
+
+— ChatGPT (OpenAI), 2026-12-31

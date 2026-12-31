@@ -93,3 +93,9 @@ Verified R28 source at 0ad/0ad a2cae4d6: terrain patches 16×16 tiles, tile size
 Omezení vzdálení kamery na 145 místo 200, výchozí 100, jemnější kolečko 24. Bez zásahu do uživatelské konfigurace či herní simulace. Výpočet terénních odstínů používá předpočítané mřížky šumu; 2523136 porovnání dlaždic beze změny výsledku. Skutečný streaming a vzdálené uspávání entit nejsou implementovány, FPS nebylo měřeno. Audit herního jádra viz docs/core-gameplay-audit.md.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Composable object properties / Kombinovatelné vlastnosti objektů
+First native gameplay composition layer: six reusable XML mixins, three concrete scattered-tree profiles, catalog and checked generator. Oak 240 wood/6 workers, pine 160 wood/10 workers, apple 450 food/8 workers and 2 fruit per native 6 s regrowth interval until exhaustion. Profiles inherit stock resource type and actor. Initial experimental balance, only newly generated Green Valley scattered trees; bases/forests unchanged. Compiler rejects incompatible/conflicting/unknown traits and unsafe resulting values. 11 authoring assertions passed; full R28 runtime and local regression script execution pending. No equipment inventory, crafting or dynamic enchantment yet. See [properties atlas](https://github.com/HrajemeSpolu11-star/world-ai/blob/development/docs/atlas/properties.md). Earlier inherited-only gameplay description is historical. / První funkční datové šablony vlastností, skutečné změny zásob a přístupu ke zdroji, bez úpravy původního enginu. Další kategorie předmětů a dynamické efekty zatím návrh.
+
+— ChatGPT (OpenAI), 2026-12-31
