@@ -1,0 +1,9 @@
+{
+  "name": "world-ai",
+  "version": "0.1.0",
+  "label": "World",
+  "description": "Zaklad vlastniho herniho sveta pro Pyrogenesis 0.28.0.",
+  "dependencies": [
+    "0ad=0.28.0"
+  ]
+}
