@@ -119,3 +119,11 @@ Revision 4 moves the original minimap container to the left screen edge and the 
 Revize 4 odděluje minimapu vlevo, příkazy vpravo a výběr uprostřed, zachovává původní rozměry ovládacích prvků a jejich funkce. Využívá stávající grafický ZIP, větší ornamenty a tyrkysový akcent horní lišty. Instalátor odmítne neznámou strukturu R28 před přepsáním lokálního vzhledu. Test výpočtu šesti šířek proveden; PowerShell test a skutečné zobrazení ve hře zatím neověřeny. Nejde o kompletní nový grafický balík ani o streaming světa.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Camera and spatial performance / Kamera a prostorový výkon
+Verified R28 source at 0ad/0ad a2cae4d6: terrain patches 16×16 tiles, tile size 4, hierarchical pathfinder chunks 96×96 navcells, native GameView frustum submission. World launcher now uses process-only command config zoom.max=145 (stock 200), zoom.default=100 (stock 120), wheel speed=24 (stock 32); -OriginalCamera restores original config behavior. Native camera constraints apply; no far-plane, simulation, resource, pathfinding or visibility override. Meadow generation now precomputes the two noise lattices and axis interpolation weights; 2523136 tile comparisons (six map sizes, four seeds) matched the old implementation in JavaScript. No changed decoration/resource budgets or RNG sequence. This is native culling support and faster map generation, not dynamic world streaming, no measured FPS gain. Existing saved maps need no regeneration for camera changes; new maps use cached sampler. Local R28 runtime profiling pending. No engine build, release, CI, or main merge.
+
+Omezení vzdálení kamery na 145 místo 200, výchozí 100, jemnější kolečko 24. Bez zásahu do uživatelské konfigurace či herní simulace. Výpočet terénních odstínů používá předpočítané mřížky šumu; 2523136 porovnání dlaždic beze změny výsledku. Skutečný streaming a vzdálené uspávání entit nejsou implementovány, FPS nebylo měřeno. Audit herního jádra viz docs/core-gameplay-audit.md.
+
+— ChatGPT (OpenAI), 2026-12-31

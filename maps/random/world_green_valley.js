@@ -5,7 +5,7 @@ Engine.LoadLibrary("rmbiome");
 
 // World-space meadow color field. No angular sectors, per-tile random
 // checkerboards or baked dirt islands. Adjacent shades use close palettes.
-function worldMeadowLevel(x, y, size, seed)
+function createWorldMeadowSampler(size, seed)
 {
     const hash = (ix, iy, salt) => {
         let n = Math.imul(ix + salt, 374761393) ^ Math.imul(iy - salt, 668265263) ^ seed;
@@ -14,16 +14,32 @@ function worldMeadowLevel(x, y, size, seed)
     };
     const smooth = t => t * t * (3 - 2 * t);
     const mix = (a, b, t) => a + (b - a) * t;
-    const field = (period, salt) => {
-        const px = x / period, py = y / period;
-        const ix = Math.floor(px), iy = Math.floor(py);
-        const u = smooth(px - ix), v = smooth(py - iy);
-        return mix(mix(hash(ix, iy, salt), hash(ix + 1, iy, salt), u),
-            mix(hash(ix, iy + 1, salt), hash(ix + 1, iy + 1, salt), u), v);
+    const prepare = (period, salt) => {
+        const cells = new Int32Array(size);
+        const weights = new Float64Array(size);
+        for (let i = 0; i < size; ++i)
+        {
+            const p = i / period;
+            cells[i] = Math.floor(p);
+            weights[i] = smooth(p - cells[i]);
+        }
+        const stride = cells[size - 1] + 2;
+        const lattice = new Float64Array(stride * stride);
+        for (let x = 0; x < stride; ++x)
+            for (let y = 0; y < stride; ++y)
+                lattice[x * stride + y] = hash(x, y, salt);
+        return (x, y) => {
+            const a = cells[x] * stride + cells[y];
+            const u = weights[x], v = weights[y];
+            return mix(mix(lattice[a], lattice[a + stride], u),
+                mix(lattice[a + 1], lattice[a + stride + 1], u), v);
+        };
     };
     const period = Math.max(24, size / 5);
-    const moisture = 0.72 * field(period, 19) + 0.28 * field(period * 0.53, 47);
-    return Math.max(0, Math.min(5, Math.floor(moisture * 6)));
+    const broad = prepare(period, 19);
+    const fine = prepare(period * 0.53, 47);
+    return (x, y) => Math.max(0, Math.min(5,
+        Math.floor((0.72 * broad(x, y) + 0.28 * fine(x, y)) * 6)));
 }
 
 export function* generateMap(mapSettings)
@@ -68,6 +84,7 @@ export function* generateMap(mapSettings)
         "world_grass", "world_grass_light", "world_grass_worn", "world_grass_dry"];
     const size = g_Map.getSize();
     const meadowSeed = randIntInclusive(1, 2147483646);
+    const sampleMeadow = createWorldMeadowSampler(size, meadowSeed);
     const tile = new Vector2D(0, 0);
     g_Map.log("World: painting continuous meadow color field");
     for (let x = 0; x < size; ++x)
@@ -75,7 +92,7 @@ export function* generateMap(mapSettings)
         {
             tile.x = x;
             tile.y = y;
-            g_Map.setTexture(tile, meadowVariants[worldMeadowLevel(x, y, size, meadowSeed)]);
+            g_Map.setTexture(tile, meadowVariants[sampleMeadow(x, y)]);
         }
     g_Map.log("World: creating central lake");
     // The wider shore ring is painted first; the inner lake is lowered separately.

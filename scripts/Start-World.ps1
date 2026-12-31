@@ -1,6 +1,7 @@
 # World development launcher. Applies optional local visual skin; no engine updates or elevation.
 [CmdletBinding()]
-param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'), [string]$ThemeAssets = (Join-Path $env:USERPROFILE 'Downloads\world-fantasy-theme.zip'))
+param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'), [string]$ThemeAssets = (Join-Path $env:USERPROFILE 'Downloads\world-fantasy-theme.zip'),
+    [switch]$OriginalCamera)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
@@ -19,4 +20,10 @@ if (Test-Path -LiteralPath $ThemeAssets -PathType Leaf) {
 Write-Host ("World {0} | {1}" -f $manifest.version, $engine)
 # Use the saved enabled-mod configuration, exactly as the normal game shortcut does.
 # Explicit -mod=mod can lead to the mod selector instead of the main menu.
-Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine)
+if ($OriginalCamera) {
+    Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine)
+} else {
+    # R28 command-namespace config: only this game process, no user.cfg writes.
+    $cameraArgs = @('-conf=view.zoom.max:145.0','-conf=view.zoom.default:100.0','-conf=view.zoom.speed.wheel:24.0')
+    Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine) -ArgumentList $cameraArgs
+}
