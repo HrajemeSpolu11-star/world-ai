@@ -77,3 +77,11 @@ Owner approved the illustrated fantasy menu concept. Prepared the exact approved
 Vlastník schválil fantasy styl menu. Připraven skutečný samostatný grafický balík a implementace vzhledu v repozitáři; launcher ho jednorázově načte z Downloads. Původní funkce a rozložení HUD zůstávají. Použití společných stylů mění vzhled podnabídek bez přepisování jejich logiky. Původní instalace nedotčena. Ověření ve hře zatím čeká.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — UI static integration checks
+Verified 30 required sprite names across four upstream reference GUI files, four original JavaScript patch anchors, and the actual new background module against five simulated viewports (800×600 to 2560×1080); no aspect-ratio distortion or underfill in those tests. Added adaptive main menu button heights for larger viewports and submenu vertical bounds; retained all existing menu actions. Installer uses explicit .NET StreamReader constructor. Reference checks are against the accessible upstream mirror, not a local engine run. Installer validates the actual installed R28 files before applying. Windows PowerShell execution and rendering in the game still require local verification.
+
+Statická kontrola 30 jmen spritů, čtyř kotev a pěti poměrů obrazovky. Doplněno přizpůsobení výšky tlačítek a umístění podnabídky. Lokální běh zatím neověřen.
+
+— ChatGPT (OpenAI), 2026-12-31

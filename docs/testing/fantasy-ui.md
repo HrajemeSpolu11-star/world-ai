@@ -7,3 +7,11 @@
 5. Rollback: close game and run `powershell.exe -NoProfile -File .\scripts\Install-FantasyTheme.ps1 -Remove`; then move the downloaded ZIP out of Downloads before launching, otherwise the launcher reinstalls it. Removal only affects recorded, hash-matching generated files.
 
 Asset pack: SHA-256 `ef25fb8cc60d9a69b59f25334138c609dcfc868b4591453b8eab52b8e3273939`, 17 PNG files. No external runtime packages. — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — UI static integration checks
+Verified 30 required sprite names across four upstream reference GUI files, four original JavaScript patch anchors, and the actual new background module against five simulated viewports (800×600 to 2560×1080); no aspect-ratio distortion or underfill in those tests. Added adaptive main menu button heights for larger viewports and submenu vertical bounds; retained all existing menu actions. Installer uses explicit .NET StreamReader constructor. Reference checks are against the accessible upstream mirror, not a local engine run. Installer validates the actual installed R28 files before applying. Windows PowerShell execution and rendering in the game still require local verification.
+
+Statická kontrola 30 jmen spritů, čtyř kotev a pěti poměrů obrazovky. Doplněno přizpůsobení výšky tlačítek a umístění podnabídky. Lokální běh zatím neověřen.
+
+— ChatGPT (OpenAI), 2026-12-31

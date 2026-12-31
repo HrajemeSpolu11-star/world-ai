@@ -1,4 +1,4 @@
-# World development launcher. No updates, installation or elevation.
+# World development launcher. Applies optional local visual skin; no engine updates or elevation.
 [CmdletBinding()]
 param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'), [string]$ThemeAssets = (Join-Path $env:USERPROFILE 'Downloads\world-fantasy-theme.zip'))
 $ErrorActionPreference = 'Stop'

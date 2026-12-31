@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $statePath = Join-Path $root '.world-fantasy-theme.json'
 $packHash = 'ef25fb8cc60d9a69b59f25334138c609dcfc868b4591453b8eab52b8e3273939'
-$revision = 1
+$revision = 2
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
 if ($manifest.name -ne 'world-ai') { throw 'Unexpected mod identity.' }
@@ -62,7 +62,7 @@ function Read-Stock([string]$relative) {
                 $entry = $zip.GetEntry($relative)
                 if (-not $entry) { $entry = $zip.GetEntry("$layer/$relative") }
                 if (-not $entry) { continue }
-                $reader = New-Object IO.StreamReader($entry.Open(), [Text.Encoding]::UTF8)
+                $reader = [IO.StreamReader]::new($entry.Open(), [Text.Encoding]::UTF8)
                 try { return $reader.ReadToEnd() } finally { $reader.Dispose() }
             } finally { $zip.Dispose() }
         }
@@ -169,7 +169,7 @@ try {
 
     $rel = 'gui/pregame/menupanel.xml'; $doc = Read-Xml $rel
     (Require-Node $doc "//object[@name='mainMenu']").SetAttribute('size','12 -2 312 100%+2')
-    (Require-Node $doc "//object[@name='mainMenuButtons']").SetAttribute('size','18 146 100%-18 346')
+    (Require-Node $doc "//object[@name='mainMenuButtons']").SetAttribute('size','18 146 100%-18 100%-370')
     (Require-Node $doc "//object[@name='submenu']").SetAttribute('size','12 0 312 0%')
     (Require-Node $doc "//object[@name='submenuButtons']").SetAttribute('size','8 4 100%-8 100%-4')
     Stage-Xml $rel $doc
@@ -178,7 +178,7 @@ try {
     (Require-Node $doc "//object[@name='productLogo']").SetAttribute('size','50%-116 3 50%+116 139')
     Stage-Xml $rel $doc
     $rel = 'gui/pregame/ProjectInformation.js'; $source = Read-Stock $rel
-    Stage-Text $rel (Replace-Once $source '("sprite"\s*:\s*")0ADLogo(")' '${1}WorldFantasyLogo${2}'.Replace('\',''))
+    Stage-Text $rel (Replace-Once $source '("sprite"\s*:\s*")0ADLogo(")' '${1}WorldFantasyLogo${2}')
 
     $rel = 'gui/pregame/BackgroundHandler.js'; $source = Read-Stock $rel
     if ($source -notmatch 'export class BackgroundHandler') { throw 'Unexpected R28 background interface.' }
@@ -186,8 +186,23 @@ try {
     Stage-Text $rel $backgroundSource
 
     $rel = 'gui/pregame/MainMenuItemHandler.js'; $source = Read-Stock $rel
-    $source = Replace-Once $source '(?m)^([ \t]*openSubmenu\(i\)\s*\{)' ('${1}'.Replace('\','') + [Environment]::NewLine + '        this.mainMenuButtons.children[i].sprite = "StoneButtonFancyGlow";')
-    $source = Replace-Once $source '(?m)^([ \t]*closeSubmenu\(\)\s*\{)' ('${1}'.Replace('\','') + [Environment]::NewLine + '        for (const button of this.mainMenuButtons.children) button.sprite = "StoneButton";')
+    $source = Replace-Once $source '(?m)^([ \t]*openSubmenu\(i\)\s*\{)' ('${1}' + [Environment]::NewLine + '        this.mainMenuButtons.children[i].sprite = "StoneButtonFancyGlow";')
+    $source = Replace-Once $source '(?m)^([ \t]*closeSubmenu\(\)\s*\{)' ('${1}' + [Environment]::NewLine + '        for (const button of this.mainMenuButtons.children) button.sprite = "StoneButton";')
+    $layout = @'
+        // Visual sizing only; original menu actions and hotkeys remain intact.
+        const panel = this.mainMenu.getComputedSize();
+        const available = panel.bottom - panel.top - 146 - 368 - 12;
+        this.Margin = 5;
+        this.ButtonHeight = Math.max(28, Math.min(40,
+            Math.floor(available / Math.max(1, this.menuItems.length)) - this.Margin));
+        this.setupMenuButtons(this.mainMenuButtons.children, this.menuItems);
+'@
+    $source = Replace-Once $source 'this\.setupMenuButtons\(this\.mainMenuButtons\.children, this\.menuItems\);' $layout.TrimStart()
+    $source = Replace-Once $source 'const top = this\.mainMenuButtons\.children\[i\]\.getComputedSize\(\)\.top;' @'
+const top = Math.max(0, Math.min(
+            this.mainMenuButtons.children[i].getComputedSize().top,
+            this.mainMenu.getComputedSize().bottom - (this.ButtonHeight + this.Margin) * this.menuItems[i].submenu.length - 6));
+'@
     Stage-Text $rel $source
 
     # Shared control sprites: existing buttons, dialogs, game setup and settings remain functional.
