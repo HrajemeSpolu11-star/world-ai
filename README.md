@@ -24,3 +24,11 @@ Po `git pull --ff-only` na větvi development spusťte z kořene modifikace `pow
 Zdroj parametrů: https://github.com/0ad/0ad/blob/master/binaries/system/readme.txt (historická větev, kompatibilitu s R28 ověříme spuštěním).
 
 Záznam: ChatGPT.
+
+## Dokumentace / Documentation (2026-12-31)
+[Česky](docs/cs/README.md) · [English](docs/en/README.md) · [AGENTS](AGENTS.md) · [Stav](docs/memory/STATUS.md) · [Nápověda](docs/help/cs/getting-started.md) · [Engine](https://github.com/HrajemeSpolu11-star/world-engine)
+
+Import enginu na GitHub čeká na rozpočtovou kontrolu; vlastní AI je mimo aktuální rozsah. Historické záznamy výše zachovány.
+
+
+— ChatGPT (OpenAI), 2026-12-31
