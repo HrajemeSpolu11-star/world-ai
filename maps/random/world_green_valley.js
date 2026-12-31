@@ -3,6 +3,7 @@ Engine.LoadLibrary("rmgen");
 Engine.LoadLibrary("rmgen-common");
 Engine.LoadLibrary("rmbiome");
 Engine.LoadLibrary("world_start");
+Engine.LoadLibrary("world_vegetation");
 
 // World-space meadow color field. No angular sectors, per-tile random
 // checkerboards or baked dirt islands. Adjacent shades use close palettes.
@@ -141,11 +142,11 @@ export function* generateMap(mapSettings)
         "gaia/fruit/world_apple_fertile", gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
         forest, scatteredCount);
-    // Ten WORLD grass meshes share one weighted actor, atlas and GPU wind material.
-    // Preserve the original placement budget and decoration-only semantics.
-    createDecoration([[new SimpleObject("actor|world/grass_meadow.xml", 2, 4, 0, 3)],
-        [new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
-        [Math.round(scaleByMapSize(65, 180)), Math.round(scaleByMapSize(8, 40))],
+    // Each grass species receives its own budget and habitat; no extra group capacity.
+    placeWorldGrass({player,resources,water,forest,hills,rock,metal,food},
+        Math.round(scaleByMapSize(65, 180)));
+    createDecoration([[new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
+        [Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
     // Sparse fantasy undergrowth, mushroom patches and larger stones.
     // These are visual actors, not additional simulation resource entities.

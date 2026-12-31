@@ -25,3 +25,9 @@ Ten original COLLADA grass meshes (fine low/tall, sparse/dense meadow, broadleaf
 Deset samostatných modelů, sdílený atlas, levné vlnění přes původní shader, bez kostry. Kvetoucí modrá a fialová varianta a magická tráva mají samosvítící detaily. Počet trsů nezvýšen, původní plošné textury terénu zachovány. Skutečné vykreslení a FPS je nutné ověřit ve hře; číselné limity jsou z generátoru, nikoli měření výkonu.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Grass placement / Rozmístění trávy v mapě
+Green Valley now directly places ten individual WORLD grass actors instead of relying only on weighted actor selection. Modular world_vegetation/grass.js allocates at least one requested group per species, weighted remainder, exactly the existing 65–180 total group budget, 2–4 tufts per group. Preferred habitats: ordinary meadow, dense/flower/dry terrain, forest edges and woodland. Bounded native createObjectGroups attempts and fallback to open meadow only for unplaced groups; successful total cannot exceed budget. Actual placements may fall short if constraints prevent placement; native RNG sequence for subsequent decoration changes. Up to 720 tufts / 23,040 triangles, unchanged nominal limit, not measured FPS. All ten species paths and allocation across budgets 65–180 plus mocked successful/partial/failed placement (598 assertions) verified. Real map generation and visuals remain untested. / Přímé rozmístění všech deseti druhů, samostatný modul, zachovaný limit, lesní podrost a kvetoucí louky. Při neúspěšném umístění náhradní pokus na louce, žádné překročení rozpočtu. Nová mapa nutná. Bez změny původního enginu, main, CI nebo vydání.
+
+— ChatGPT (OpenAI), 2026-12-31

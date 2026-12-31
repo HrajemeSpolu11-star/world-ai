@@ -258,7 +258,7 @@
     }
   },
   "placement": {
-    "actor": "world/grass_meadow.xml",
+    "actor": "individual species",
     "groups": [
       65,
       180
@@ -266,7 +266,23 @@
     "tuftsPerGroup": [
       2,
       4
-    ]
+    ],
+    "library": "maps/random/world_vegetation/grass.js",
+    "habitats": {
+      "fine_low": "meadow",
+      "fine_tall": "meadow",
+      "meadow_sparse": "meadow",
+      "meadow_dense": "dense",
+      "broadleaf": "forest_edge",
+      "dry": "dry",
+      "blue_bloom": "flowers",
+      "violet_bloom": "flowers",
+      "arcane": "forest_edge",
+      "forest": "woodland"
+    },
+    "allocation": "minimum one group per species, remaining groups by largest remainder weights",
+    "fallback": "unplaced preferred groups only, open meadow",
+    "sharedActorRetained": "world/grass_meadow.xml"
   },
   "files": [
     "art/meshes/world/grass_fine_low.dae",
