@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "revision": "7477f35db0ccea08ddb920508a3ee2b18cfd29df",
+  "scope": "All tracked WORLD JS/CJS/PowerShell files at revision; lexical function/class definitions and literal imports, not a fully resolved call graph.",
+  "files": [
+    {
+      "path": "maps/random/world_green_valley.js",
+      "sha": "1864f1e985fc1c84bbf38edb1f1634853a42ff58",
+      "lines": 157,
+      "role": "Map generator: terrain, settlement, lake, forests, resources, decoration and nomad spawn; uses native random map APIs.",
+      "symbols": [
+        {
+          "name": "createWorldMeadowSampler",
+          "line": 8
+        },
+        {
+          "name": "generateMap",
+          "line": 44
+        }
+      ],
+      "refs": [
+        {
+          "kind": "map-library",
+          "target": "rmgen"
+        },
+        {
+          "kind": "map-library",
+          "target": "rmgen-common"
+        },
+        {
+          "kind": "map-library",
+          "target": "rmbiome"
+        }
+      ]
+    },
+    {
+      "path": "scripts/FantasySkinTools.cjs",
+      "sha": "6ffede72fbaaabda34edba9119c78a9b05428d19",
+      "lines": 54,
+      "role": "PNG and DDS decoding, derivative tree skins and source SHA-256 verification; used by tree texture generator.",
+      "symbols": [
+        {
+          "name": "decodePng",
+          "line": 1
+        },
+        {
+          "name": "bits",
+          "line": 7
+        },
+        {
+          "name": "huff",
+          "line": 8
+        },
+        {
+          "name": "sym",
+          "line": 9
+        },
+        {
+          "name": "decodeDDS",
+          "line": 17
+        },
+        {
+          "name": "fantasySkin",
+          "line": 31
+        },
+        {
+          "name": "sha256",
+          "line": 52
+        }
+      ],
+      "refs": []
+    },
+    {
+      "path": "scripts/FantasyTextureTools.cjs",
+      "sha": "b9300cca2fbaec3818f32f84eca64bf786a7ab56",
+      "lines": 34,
+      "role": "DDS encoding and original root/crystal atlas construction; used by tree texture generator.",
+      "symbols": [
+        {
+          "name": "encodeDDS",
+          "line": 1
+        },
+        {
+          "name": "atlas",
+          "line": 22
+        }
+      ],
+      "refs": []
+    },
+    {
+      "path": "scripts/Generate-FantasyRoots.cjs",
+      "sha": "04f4f1d650de0ea97602d849ce4b792a98a48c69",
+      "lines": 46,
+      "role": "Generates oak/pine/apple static root-crystal COLLADA geometry and validates triangle construction.",
+      "symbols": [
+        {
+          "name": "rootMesh",
+          "line": 1
+        },
+        {
+          "name": "tri",
+          "line": 4
+        },
+        {
+          "name": "tube",
+          "line": 12
+        },
+        {
+          "name": "crystal",
+          "line": 27
+        },
+        {
+          "name": "src",
+          "line": 39
+        }
+      ],
+      "refs": [
+        {
+          "kind": "module",
+          "target": "node:fs"
+        },
+        {
+          "kind": "module",
+          "target": "node:path"
+        }
+      ]
+    },
+    {
+      "path": "scripts/Generate-FantasyTreeTextures.cjs",
+      "sha": "d8d58f3e5872fc000a0af3872bfcbb974045d3da",
+      "lines": 19,
+      "role": "Orchestrates verified source skins, base and emissive masks, and root atlases.",
+      "symbols": [
+        {
+          "name": "save",
+          "line": 16
+        }
+      ],
+      "refs": [
+        {
+          "kind": "module",
+          "target": "node:fs"
+        },
+        {
+          "kind": "module",
+          "target": "node:path"
+        },
+        {
+          "kind": "module",
+          "target": "./FantasyTextureTools.cjs"
+        },
+        {
+          "kind": "module",
+          "target": "./FantasySkinTools.cjs"
+        }
+      ]
+    },
+    {
+      "path": "scripts/Generate-Terrain.cjs",
+      "sha": "d3127aa14975246b8a8305905d11387c6d0eea51",
+      "lines": 56,
+      "role": "Deterministic periodic ground texture generation and DDS compression.",
+      "symbols": [
+        {
+          "name": "buildWorldTexture",
+          "line": 2
+        },
+        {
+          "name": "grassMask",
+          "line": 14
+        },
+        {
+          "name": "dot",
+          "line": 16
+        },
+        {
+          "name": "stroke",
+          "line": 17
+        },
+        {
+          "name": "rgb565",
+          "line": 37
+        },
+        {
+          "name": "dec",
+          "line": 38
+        }
+      ],
+      "refs": [
+        {
+          "kind": "module",
+          "target": "node:fs"
+        },
+        {
+          "kind": "module",
+          "target": "node:path"
+        }
+      ]
+    },
+    {
+      "path": "scripts/Install-FantasyTheme.ps1",
+      "sha": "7fb8308df4d135784204c9b68b10c4a9f0bc3860",
+      "lines": 353,
+      "role": "Validates stock R28 and approved ZIP, extracts and normalizes textures, patches GUI XML/JS, stages changes, tracks ownership hashes and supports rollback.",
+      "symbols": [
+        {
+          "name": "Read-Stock",
+          "line": 52
+        },
+        {
+          "name": "Stage-Text",
+          "line": 79
+        },
+        {
+          "name": "Read-Xml",
+          "line": 85
+        },
+        {
+          "name": "Stage-Xml",
+          "line": 92
+        },
+        {
+          "name": "Set-Sprite",
+          "line": 95
+        },
+        {
+          "name": "Image-Fragment",
+          "line": 106
+        },
+        {
+          "name": "Color-Fragment",
+          "line": 109
+        },
+        {
+          "name": "Frame-Fragment",
+          "line": 112
+        },
+        {
+          "name": "Require-Node",
+          "line": 131
+        },
+        {
+          "name": "Replace-Once",
+          "line": 136
+        },
+        {
+          "name": "Get-TextureDimension",
+          "line": 143
+        },
+        {
+          "name": "Convert-ThemeImage",
+          "line": 149
+        }
+      ],
+      "refs": []
+    },
+    {
+      "path": "scripts/Set-FantasyHudLayout.ps1",
+      "sha": "4fcb628aee133a77f572f180300169f3fec52b91",
+      "lines": 37,
+      "role": "Validates original panel topology then anchors existing minimap and command containers; no input-handler rewrite.",
+      "symbols": [
+        {
+          "name": "Set-WorldHudLayout",
+          "line": 2
+        }
+      ],
+      "refs": []
+    },
+    {
+      "path": "scripts/Start-World.ps1",
+      "sha": "99edb43e618ce8e48c84ff342f862b245bbc76d6",
+      "lines": 30,
+      "role": "Validates local engine/mod identity, applies optional theme and starts installed executable with closer camera settings; no engine updates.",
+      "symbols": [],
+      "refs": []
+    },
+    {
+      "path": "scripts/Test-FantasyHudLayout.ps1",
+      "sha": "df31896a0918f020e9f2b2d702ca775d74b225af",
+      "lines": 29,
+      "role": "XML fixture and viewport geometry regression test.",
+      "symbols": [],
+      "refs": []
+    },
+    {
+      "path": "scripts/Test-Meadow-Field.cjs",
+      "sha": "1e0dc729e04e16312aa5e8f17d46b7a40cf9bdff",
+      "lines": 30,
+      "role": "Grass range, neighboring edge continuity and shade coverage regression.",
+      "symbols": [],
+      "refs": [
+        {
+          "kind": "module",
+          "target": "node:fs"
+        },
+        {
+          "kind": "module",
+          "target": "node:path"
+        },
+        {
+          "kind": "module",
+          "target": "node:assert/strict"
+        }
+      ]
+    },
+    {
+      "path": "scripts/Test-MeadowSampler.cjs",
+      "sha": "a25893fecbee0dd9ef745ac9994023765da5ad32",
+      "lines": 28,
+      "role": "Cached sampler equivalence test against prior algorithm.",
+      "symbols": [
+        {
+          "name": "reference",
+          "line": 11
+        }
+      ],
+      "refs": [
+        {
+          "kind": "module",
+          "target": "node:fs"
+        },
+        {
+          "kind": "module",
+          "target": "node:path"
+        },
+        {
+          "kind": "module",
+          "target": "node:vm"
+        },
+        {
+          "kind": "module",
+          "target": "node:assert/strict"
+        }
+      ]
+    },
+    {
+      "path": "ui/fantasy/BackgroundHandler.js",
+      "sha": "e714463ec1eacee654c6d7c5786c30428a4cbd37",
+      "lines": 39,
+      "role": "Local menu background rendering/cover layout override used by installer.",
+      "symbols": [
+        {
+          "name": "BackgroundHandler",
+          "line": 2
+        }
+      ],
+      "refs": []
+    }
+  ]
+}
