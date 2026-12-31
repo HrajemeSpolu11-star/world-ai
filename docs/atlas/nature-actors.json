@@ -73,6 +73,69 @@
       "kind": "ore_large",
       "upstreamBlob": "e0f8e741b5ad10fca248d9ca1816e3da41669e32",
       "originalMeshVariants": 2
+    },
+    {
+      "actor": "props/flora/bush_tempe_la_lush.xml",
+      "kind": "bush",
+      "upstreamBlob": "7085c206e7f0440e4cc6d47c72e8452b097564f9",
+      "originalMeshVariants": 7
+    },
+    {
+      "actor": "props/flora/bush_tempe_me.xml",
+      "kind": "bush",
+      "upstreamBlob": "8ad6920b96a8d00e62d03b2869f11d99b3c17f74",
+      "originalMeshVariants": 6
+    },
+    {
+      "actor": "geology/stone_granite_med.xml",
+      "kind": "pebble",
+      "upstreamBlob": "df6ce7d23f108da12b04a94f11e90d90f8784686",
+      "originalMeshVariants": 15
+    },
+    {
+      "actor": "geology/shoreline_boulder.xml",
+      "kind": "pebble",
+      "upstreamBlob": "cbecaf2f3de0046381630e9675606aef39a2b324",
+      "originalMeshVariants": 2
+    },
+    {
+      "actor": "geology/stone_granite_peak.xml",
+      "kind": "stone",
+      "upstreamBlob": "22cb1f980a8126fb419ac62841f9883d63b0ec33",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "geology/stonemine_temperate_quarry.xml",
+      "kind": "quarry",
+      "upstreamBlob": "0a051527c58b8798a68dca937ea9033c975665c3",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "geology/stonemine_granite_large.xml",
+      "kind": "quarry",
+      "upstreamBlob": "e015bf906811637f899cef09b400697f45316c07",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "geology/metalmine_granite_temperate.xml",
+      "kind": "ore",
+      "upstreamBlob": "6369bba21e94363fe12bb6b094bb8d30b435871d",
+      "originalMeshVariants": 6
+    },
+    {
+      "actor": "geology/metal_temperate_square.xml",
+      "kind": "ore_large",
+      "upstreamBlob": "8b41876a8bb6eb730282c3afae3af82bfe42f728",
+      "originalMeshVariants": 2
+    },
+    {
+      "actor": "geology/metalmine_temperate_slabs.xml",
+      "kind": "ore_large",
+      "upstreamBlob": "fa43036300612e31aa89ee53bdc2a9faeb7f6d1c",
+      "originalMeshVariants": 2
     }
-  ]
+  ],
+  "activeMap": "maps/random/world_green_valley.js",
+  "addedDecorationGroups": 6,
+  "berryTemplates": 5
 }

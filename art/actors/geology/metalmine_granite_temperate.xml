@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="2" name="formation-a">
+      <mesh>gaia/stonemine_granite_a.dae</mesh>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="formation-b">
+      <mesh>gaia/stonemine_granite_b.dae</mesh>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="formation-c">
+      <mesh>gaia/stonemine_granite_c.dae</mesh>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="boulder-a">
+      <mesh>gaia/stone_granite_boulder_a.dae</mesh>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="boulder-b">
+      <mesh>gaia/stone_granite_boulder_b.dae</mesh>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="boulder-c">
+      <mesh>gaia/stone_granite_boulder_c.dae</mesh>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="world/nature_ore_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="world_nature_ore">
+      <props><prop actor="world/nature_ore.xml" attachpoint="root"/></props>
+    </variant>
+  </group>
+  <material>world_crystal_glow.xml</material>
+</actor>

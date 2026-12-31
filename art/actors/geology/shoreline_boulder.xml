@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="a">
+      <mesh>gaia/rock_shoreline_boulder_a.dae</mesh>
+    </variant>
+    <variant name="b">
+      <mesh>gaia/rock_shoreline_boulder_b.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="world/nature_stone_base.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="world/nature_stone_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="world_nature_pebble">
+      <props><prop actor="world/nature_pebble.xml" attachpoint="root"/></props>
+    </variant>
+  </group>
+  <material>world_crystal_glow.xml</material>
+</actor>

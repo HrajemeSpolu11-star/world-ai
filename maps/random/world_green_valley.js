@@ -127,9 +127,12 @@ export function* generateMap(mapSettings)
         avoidClasses(player, 20, forest, 2, hills, 3, water, 8, resources, 5));
     createBalancedMetalMines(gaia.metalSmall, gaia.metalLarge, metal,
         avoidClasses(player, 20, forest, 2, hills, 3, water, 8, rock, 9, resources, 5));
+    // Each native berry template keeps its resource behavior and has its own fantasy actor.
+    const berryTypes = ["gaia/fruit/berry_01", "gaia/fruit/berry_02", "gaia/fruit/berry_03",
+        "gaia/fruit/berry_04", "gaia/fruit/berry_05"];
     createFood([[new SimpleObject(gaia.mainHuntableAnimal, 3, 5, 0, 4)],
-        [new SimpleObject(gaia.fruitBush, 3, 5, 0, 3)]],
-        [Math.max(3, getNumPlayers() * 2), Math.max(3, getNumPlayers() * 2)],
+        ...berryTypes.map(template => [new SimpleObject(template, 2, 3, 0, 3)])],
+        [Math.max(3, getNumPlayers() * 2), ...berryTypes.map(() => Math.max(1, getNumPlayers()))],
         avoidClasses(player, 15, forest, 1, water, 8, hills, 2, rock, 4, metal, 4, food, 12, resources, 5), food);
     yield 80;
 
@@ -144,6 +147,16 @@ export function* generateMap(mapSettings)
         [new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
         [Math.round(scaleByMapSize(65, 180)), Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
+    // Sparse fantasy undergrowth, mushroom patches and larger stones.
+    // These are visual actors, not additional simulation resource entities.
+    createDecoration([[new SimpleObject(decor.bushMedium, 1, 2, 0, 2)],
+        [new SimpleObject(decor.bushSmall, 1, 2, 0, 2)],
+        [new SimpleObject("actor|world/nature_mushroom.xml", 1, 1, 0, 1)],
+        [new SimpleObject(decor.rockLarge, 1, 1, 0, 1)],
+        [new SimpleObject("actor|props/flora/bush_tempe_la_lush.xml", 1, 1, 0, 1)],
+        [new SimpleObject("actor|props/flora/bush_tempe_me.xml", 1, 1, 0, 1)]],
+        [12, 12, 14, 8, 8, 8].map(n => Math.round(scaleByMapSize(n, n * 3))),
+        avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4, rock, 3, metal, 3, food, 2));
     // WORLD always starts with founders; native Nomad would add units and treasure.
     yield 95;
     return g_Map;
