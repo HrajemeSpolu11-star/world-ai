@@ -62,10 +62,15 @@ function allocateWorldGrass(profiles,budget){
  return plan.map(({remainder,order,...p})=>p);
 }
 
-function placeWorldGrass(classes,budget){
+function worldGrassBudget(size){
+ if(!Number.isFinite(size)||size<64)throw new Error("Invalid WORLD map size");
+ return Math.max(100,Math.min(1350,Math.round(600*(size/192)**2)));
+}
+
+function placeWorldGrass(classes,budget,starterPositions=[]){
  const {player,resources,water,forest,hills,rock,metal,food}=classes;
- const clear=avoidClasses(player,3,water,5,hills,2,resources,3,rock,2,metal,2,food,1);
- const meadow=new AndConstraint([clear,avoidClasses(forest,1)]);
+ const clear=avoidClasses(player,0,water,3,hills,1,resources,1,rock,1,metal,1,food,1);
+ const meadow=new AndConstraint([clear,avoidClasses(forest,0)]);
  const edge=new AndConstraint([meadow,new NearTileClassConstraint(forest,9)]);
  const habitats={
   meadow,
@@ -75,13 +80,16 @@ function placeWorldGrass(classes,budget){
   forest_edge:edge,
   woodland:new AndConstraint([clear,new NearTileClassConstraint(forest,5)])
  };
+ const starterAreas=starterPositions.map(pos=>createArea(new DiskPlacer(12,pos),undefined,meadow)).filter(area=>area&&area.getPoints().length);
  const report=[];
  for(const p of allocateWorldGrass(g_WorldGrassProfiles,budget)){
-  const group=new SimpleGroup([new SimpleObject("actor|world/grass_"+p.id+".xml",2,4,0,3)],true);
-  const preferred=createObjectGroups(group,0,habitats[p.habitat],p.groups,3);
-  const shortfall=p.groups-preferred.length;
+  const group=new SimpleGroup([new SimpleObject("actor|world/grass_"+p.id+".xml",2,4,0,1.4,0,2*Math.PI,.3)],true);
+  const localBudget=starterAreas.length&&["meadow","dense","flowers","forest_edge"].includes(p.habitat)?Math.floor(p.groups*.32):0;
+  const local=localBudget?createObjectGroupsByAreas(group,0,meadow,localBudget,3,starterAreas):[];
+  const preferred=createObjectGroups(group,0,habitats[p.habitat],p.groups-local.length,3);
+  const shortfall=p.groups-local.length-preferred.length;
   const fallback=shortfall>0?createObjectGroups(group,0,meadow,shortfall,3):[];
-  report.push({id:p.id,requested:p.groups,placed:preferred.length+fallback.length,preferred:preferred.length});
+  report.push({id:p.id,requested:p.groups,placed:local.length+preferred.length+fallback.length,preferred:preferred.length,starter:local.length});
  }
  g_Map.log("WORLD grass: "+JSON.stringify(report));
  return report;

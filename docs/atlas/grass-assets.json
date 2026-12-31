@@ -260,8 +260,8 @@
   "placement": {
     "actor": "individual species",
     "groups": [
-      65,
-      180
+      100,
+      1350
     ],
     "tuftsPerGroup": [
       2,
@@ -282,7 +282,12 @@
     },
     "allocation": "minimum one group per species, remaining groups by largest remainder weights",
     "fallback": "unplaced preferred groups only, open meadow",
-    "sharedActorRetained": "world/grass_meadow.xml"
+    "sharedActorRetained": "world/grass_meadow.xml",
+    "budgetFormula": "clamp(round(600*(size/192)^2),100,1350)",
+    "starterRadiusTiles": 12,
+    "starterFraction": 0.32,
+    "groupRadiusTiles": 1.4,
+    "avoidDistanceTiles": 0.3
   },
   "files": [
     "art/meshes/world/grass_fine_low.dae",

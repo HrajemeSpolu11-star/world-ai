@@ -107,7 +107,8 @@ export function* generateMap(mapSettings)
     yield 15;
 
     g_Map.log("World: one founder per player, no settlement");
-    placeWorldFounders(playerPlacementCircle(fractionToTiles(0.30)), player, resources, water, gaia.stoneSmall);
+    const founderPlacement = playerPlacementCircle(fractionToTiles(0.30));
+    placeWorldFounders(founderPlacement, player, resources, water, gaia.stoneSmall);
     yield 35;
 
     g_Map.log("World: rolling terrain and woodland");
@@ -144,7 +145,7 @@ export function* generateMap(mapSettings)
         forest, scatteredCount);
     // Each grass species receives its own budget and habitat; no extra group capacity.
     placeWorldGrass({player,resources,water,forest,hills,rock,metal,food},
-        Math.round(scaleByMapSize(65, 180)));
+        worldGrassBudget(size), founderPlacement.playerPosition);
     createDecoration([[new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
         [Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
