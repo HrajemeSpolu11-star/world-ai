@@ -10,3 +10,5 @@
 /gui/common/modern/sprites.xml
 /gui/session/sprites.xml
 /gui/session/minimap/MiniMap.xml
+
+/gui/session/session.xml

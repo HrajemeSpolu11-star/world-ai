@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $statePath = Join-Path $root '.world-fantasy-theme.json'
 $packHash = 'ef25fb8cc60d9a69b59f25334138c609dcfc868b4591453b8eab52b8e3273939'
-$revision = 3
+$revision = 4
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
 if ($manifest.name -ne 'world-ai') { throw 'Unexpected mod identity.' }
@@ -287,13 +287,13 @@ const top = Math.max(0, Math.min(
     Set-Sprite $doc 'GrayBackground' (Color-Fragment '16 31 27 250') -Optional
     Stage-Xml $rel $doc
 
-    # Session HUD: preserve selection/control geometry, semantic stat colors, civ icons,
-    # resource symbols, minimap masks, targeting and all input event handlers.
+    # Session HUD: retain native control geometry inside independent anchored panels.
+    # Preserve semantic stat colors, civ icons, minimap masks, and input handlers.
     $rel = 'gui/session/sprites.xml'; $doc = Read-Xml $rel
     foreach ($name in @('genericPanel','mapPanel','supplementalDetailsPanel','selectionDetailsPanel','unitCommandsPanel')) {
-        Set-Sprite $doc $name (Frame-Fragment 16)
+        Set-Sprite $doc $name (Frame-Fragment 24)
     }
-    Set-Sprite $doc 'topPanel' (Frame-Fragment 0 -Ribbon)
+    Set-Sprite $doc 'topPanel' ((Frame-Fragment 0 -Ribbon) + (Color-Fragment '55 175 163 230' '0 100%-4 100% 100%-3'))
     Set-Sprite $doc 'queuePanelShader' ((Color-Fragment '10 24 20 85' '4 4 100%-4 100%-4') + (Frame-Fragment 8 -Transparent))
     Set-Sprite $doc 'glassSquareMap' (Frame-Fragment 0 -Transparent)
     Set-Sprite $doc 'iconBorder' (Image-Fragment 'icon_frame')
@@ -306,6 +306,12 @@ const top = Math.max(0, Math.min(
 
     $rel = 'gui/session/minimap/MiniMap.xml'; $doc = Read-Xml $rel
     (Require-Node $doc "//object[@sprite='stretched:session/minimap_circle_modern.png']").SetAttribute('sprite','stretched:world/minimap_ring.png')
+    Stage-Xml $rel $doc
+
+    # Move the existing HUD containers without changing their internal controls.
+    . (Join-Path $PSScriptRoot 'Set-FantasyHudLayout.ps1')
+    $rel = 'gui/session/session.xml'; $doc = Read-Xml $rel
+    Set-WorldHudLayout $doc
     Stage-Xml $rel $doc
 
     # Validate all destinations before touching the live mod. No original install writes.

@@ -109,3 +109,11 @@ Owner explicitly authorized actual art implementation, superseding the earlier i
 Na výslovný pokyn vlastníka byly vytvořeny skutečné herní assety tří existujících druhů stromů: nové prostorové kořeny a krystaly, upravené textury a samosvítící masky. Původní herní vlastnosti zůstávají. Barvy a velikost doplňků byly zvoleny jako první fantasy varianta; skutečné vykreslení a výkon ve hře zatím neověřeny.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Anchored fantasy HUD / Rozmístění fantasy HUD
+Revision 4 moves the original minimap container to the left screen edge and the command container to the right, with the selection panels retained in the center. Native dimensions, vertical positions, input handlers, minimap hit masks, resource values, portraits and simulation remain unchanged. Decorative corner sprites are enlarged and the top ribbon gains a turquoise accent; existing verified ZIP is reused. Layout geometry requires the native 1024 logical-width bottom-panel topology, validated before committing local files. At width 1024 the original four-pixel overlaps are retained; wider screens separate the panels. The installed R28 XML is read locally; an unexpected topology aborts before overwriting the existing skin. Added a Windows PowerShell fixture test, not executed here. Six viewport widths checked by independent arithmetic (1024–2560); actual Windows installation, GUI scaling, interaction, rendering and performance remain unverified. No engine patches, main merge, release, CI or new art archive.
+
+Revize 4 odděluje minimapu vlevo, příkazy vpravo a výběr uprostřed, zachovává původní rozměry ovládacích prvků a jejich funkce. Využívá stávající grafický ZIP, větší ornamenty a tyrkysový akcent horní lišty. Instalátor odmítne neznámou strukturu R28 před přepsáním lokálního vzhledu. Test výpočtu šesti šířek proveden; PowerShell test a skutečné zobrazení ve hře zatím neověřeny. Nejde o kompletní nový grafický balík ani o streaming světa.
+
+— ChatGPT (OpenAI), 2026-12-31
