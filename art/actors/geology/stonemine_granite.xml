@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="formation-a">
+      <mesh>gaia/temperate_stone_mine_a.dae</mesh>
+      <textures>
+        <texture file="world/nature_stone_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="formation-b">
+      <mesh>gaia/temperate_stone_mine_b.dae</mesh>
+      <textures>
+        <texture file="world/nature_stone_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="formation-c">
+      <mesh>gaia/temperate_stone_mine_c.dae</mesh>
+      <textures>
+        <texture file="world/nature_stone_base.dds" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="world/nature_stone_base.dds" name="baseTex"/>
+        <texture file="gaia/stone_temperate_01_norm.png" name="normTex"/>
+        <texture file="world/nature_stone_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="world_nature_stone">
+      <props><prop actor="world/nature_stone.xml" attachpoint="root"/></props>
+    </variant>
+  </group>
+  <material>world_crystal_glow.xml</material>
+</actor>

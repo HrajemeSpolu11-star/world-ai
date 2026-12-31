@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Metal Mine Round Temperate">
+      <props>
+        <prop actor="particle/sparkle_metalmine.xml" attachpoint="root"/>
+      </props>
+      <textures>
+        <texture file="world/nature_ore_base.dds" name="baseTex"/>
+        <texture file="world/nature_ore_spec.dds" name="specTex"/>
+        <texture file="gaia/metal_round_col_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="Round Mesh A">
+      <mesh>gaia/stonemine_round_a.dae</mesh>
+    </variant>
+    <variant frequency="1" name="Round Mesh B">
+      <mesh>gaia/stonemine_round_b.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant name="world_nature_ore_large">
+      <props><prop actor="world/nature_ore_large.xml" attachpoint="root"/></props>
+    </variant>
+  </group>
+  <material>world_crystal_glow.xml</material>
+</actor>

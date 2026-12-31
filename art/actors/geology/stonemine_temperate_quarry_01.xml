@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Stone Quarry - Temperate">
+      <mesh>gaia/geo_rock_set_01_temperate_stonemine.dae</mesh>
+      <textures>
+        <texture file="world/nature_stone_base.dds" name="baseTex"/>
+        <texture file="gaia/stonequarry_temperate_norm.png" name="normTex"/>
+        <texture file="world/nature_stone_spec.dds" name="specTex"/>
+        <texture file="gaia/ao/stonequarry_temperate_rock01_ao.png" name="aoTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="world_nature_quarry">
+      <props><prop actor="world/nature_quarry.xml" attachpoint="root"/></props>
+    </variant>
+  </group>
+  <material>world_mineral_ao_glow.xml</material>
+</actor>

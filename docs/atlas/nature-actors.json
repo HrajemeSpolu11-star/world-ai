@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "upstream": "0ad/0ad a2cae4d6",
+  "actors": [
+    {
+      "actor": "props/flora/berry_bush.xml",
+      "kind": "berry",
+      "upstreamBlob": "edfc36cadc06d9bcfbaf4843a54ace076512730f",
+      "originalMeshVariants": 2
+    },
+    {
+      "actor": "props/flora/berry_bush_02.xml",
+      "kind": "berry",
+      "upstreamBlob": "bf15a570f8d0895c567f5c150fc37dbcf6acd36a",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "props/flora/berry_bush_03.xml",
+      "kind": "berry",
+      "upstreamBlob": "2efa1b16eaaf6fc71cb0f7a57a406c8dada3d8a7",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "props/flora/berry_bush_autumn_01.xml",
+      "kind": "berry",
+      "upstreamBlob": "4ddc67a733bc2543bbb9ed15cd2b0344cebb6d74",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "props/flora/bush_berries_large.xml",
+      "kind": "berry",
+      "upstreamBlob": "7dd67026cf89641b72fb8c2195bb794f3be47a76",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "flora/trees/temperate_bush_biome.xml",
+      "kind": "bush",
+      "upstreamBlob": "4c59941c49924b2853778d794c7c2a5595ebcca4",
+      "originalMeshVariants": 8
+    },
+    {
+      "actor": "props/flora/bush_medit_sm.xml",
+      "kind": "bush",
+      "upstreamBlob": "d0c62657fe701e27cb41a14d9583e420807c6148",
+      "originalMeshVariants": 6
+    },
+    {
+      "actor": "geology/stone_granite_small.xml",
+      "kind": "pebble",
+      "upstreamBlob": "18f666136fd9d9566295a2a43477ed3371d738e6",
+      "originalMeshVariants": 2
+    },
+    {
+      "actor": "geology/stonemine_granite.xml",
+      "kind": "stone",
+      "upstreamBlob": "402351122cb1c8377a8cfae6cef13fce24f9ad38",
+      "originalMeshVariants": 3
+    },
+    {
+      "actor": "geology/stonemine_temperate_quarry_01.xml",
+      "kind": "quarry",
+      "upstreamBlob": "9f0737261da6390a03f145169ceb71911a553a2e",
+      "originalMeshVariants": 1
+    },
+    {
+      "actor": "geology/metal_temperate_small.xml",
+      "kind": "ore",
+      "upstreamBlob": "b8bfe89706aeabe7bef689afaafdf930c58b755a",
+      "originalMeshVariants": 9
+    },
+    {
+      "actor": "geology/metal_temperate_round.xml",
+      "kind": "ore_large",
+      "upstreamBlob": "e0f8e741b5ad10fca248d9ca1816e3da41669e32",
+      "originalMeshVariants": 2
+    }
+  ]
+}
