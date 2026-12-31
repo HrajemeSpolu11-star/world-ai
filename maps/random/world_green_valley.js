@@ -3,6 +3,29 @@ Engine.LoadLibrary("rmgen");
 Engine.LoadLibrary("rmgen-common");
 Engine.LoadLibrary("rmbiome");
 
+// World-space meadow color field. No angular sectors, per-tile random
+// checkerboards or baked dirt islands. Adjacent shades use close palettes.
+function worldMeadowLevel(x, y, size, seed)
+{
+    const hash = (ix, iy, salt) => {
+        let n = Math.imul(ix + salt, 374761393) ^ Math.imul(iy - salt, 668265263) ^ seed;
+        n = Math.imul(n ^ (n >>> 13), 1274126177);
+        return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+    };
+    const smooth = t => t * t * (3 - 2 * t);
+    const mix = (a, b, t) => a + (b - a) * t;
+    const field = (period, salt) => {
+        const px = x / period, py = y / period;
+        const ix = Math.floor(px), iy = Math.floor(py);
+        const u = smooth(px - ix), v = smooth(py - iy);
+        return mix(mix(hash(ix, iy, salt), hash(ix + 1, iy, salt), u),
+            mix(hash(ix, iy + 1, salt), hash(ix + 1, iy + 1, salt), u), v);
+    };
+    const period = Math.max(24, size / 5);
+    const moisture = 0.72 * field(period, 19) + 0.28 * field(period * 0.53, 47);
+    return Math.max(0, Math.min(5, Math.floor(moisture * 6)));
+}
+
 export function* generateMap(mapSettings)
 {
     setBiome("generic/temperate");
@@ -37,35 +60,27 @@ export function* generateMap(mapSettings)
     const lakeCenter = new Vector2D(Math.round(center.x), Math.round(center.y));
     const lakeRadius = fractionToTiles(0.12);
 
-    // Six broad, irregular meadows. Paint before settlements, lake and forest
-    // so the normal R28 placement and terrain blending remain authoritative.
-    const meadowVariants = ["world_grass", "world_grass_light",
-        "world_grass_dense", "world_grass_worn", "world_grass_flowers",
-        "world_grass_dry"];
+    // The ordered palette is deliberately subtle. Native R28 alpha blending
+    // handles tile edges, while several neighboring shades soften broad changes.
+    const meadowVariants = ["world_grass_dense", "world_grass_flowers",
+        "world_grass", "world_grass_light", "world_grass_worn", "world_grass_dry"];
     const size = g_Map.getSize();
-    const phase = randFloat(0, 2 * Math.PI);
+    const meadowSeed = randIntInclusive(1, 2147483646);
     const tile = new Vector2D(0, 0);
-    g_Map.log("World: painting six fantasy meadow regions");
+    g_Map.log("World: painting continuous meadow color field");
     for (let x = 0; x < size; ++x)
         for (let y = 0; y < size; ++y)
         {
             tile.x = x;
             tile.y = y;
-            const dx = (x - center.x) / size;
-            const dy = (y - center.y) / size;
-            const angle = Math.atan2(dy, dx) + phase +
-                0.19 * Math.sin(dx * 31 + dy * 11) +
-                0.13 * Math.sin(dy * 39 - dx * 17);
-            const turn = ((angle / (2 * Math.PI)) % 1 + 1) % 1;
-            const variant = Math.min(5, Math.floor(turn * 6));
-            g_Map.setTexture(tile, meadowVariants[variant]);
+            g_Map.setTexture(tile, meadowVariants[worldMeadowLevel(x, y, size, meadowSeed)]);
         }
     g_Map.log("World: creating central lake");
     // The wider shore ring is painted first; the inner lake is lowered separately.
-    createArea(new DiskPlacer(lakeRadius + 5, lakeCenter),
-        new LayeredPainter([terrain.shoreBlend, terrain.shore], [2]));
+    createArea(new DiskPlacer(lakeRadius + 7, lakeCenter),
+        new LayeredPainter(["world_grass_light", terrain.shoreBlend, terrain.shore], [2, 3]));
     createArea(new DiskPlacer(lakeRadius, lakeCenter),
-        [new LayeredPainter([terrain.shore, terrain.water], [3]),
+        [new LayeredPainter([terrain.shore, terrain.water], [4]),
          new SmoothElevationPainter(ELEVATION_SET, -4, 5),
          new TileClassPainter(water)]);
     yield 15;
@@ -89,7 +104,7 @@ export function* generateMap(mapSettings)
         avoidClasses(player, 24, water, 12, hills, 18, resources, 6),
         hills, Math.round(scaleByMapSize(2, 8)));
     const [forestCount, scatteredCount] = getTreeCounts(...rBiomeTreeCount(0.65));
-    const woodland = [terrain.mainTerrain, terrain.forestFloor1, terrain.forestFloor2,
+    const woodland = ["world_grass_dense", terrain.forestFloor1, terrain.forestFloor2,
         [terrain.forestFloor1 + TERRAIN_SEPARATOR + gaia.tree1, terrain.forestFloor1],
         [terrain.forestFloor2 + TERRAIN_SEPARATOR + gaia.tree2, terrain.forestFloor2]];
     createDefaultForests(woodland,

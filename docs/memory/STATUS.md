@@ -61,3 +61,11 @@ The user's in-game screenshot at close zoom exposed giant leaf-like rosettes, hi
 Oprava podle skutečného snímku hry: odstraněny obří listy a tmavé obrysy, jemnější tráva a menší měřítko textury. Vizuální ověření po načtení nové mapy stále čeká.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Repeated stains and abrupt terrain borders
+User's runtime screenshots show recurring orange soil islands in worn/dry textures and sharply delineated angular meadow regions. Removed exposed soil masks, isolated pebbles and conspicuous baked flowers from all six repeating meadow textures and from forest/shore; reduced low-frequency contrast and narrowed grass palette. Dirt remains a separate terrain for intentional placement. Replaced radial sectors with deterministic world-space smooth multi-scale value noise and an ordered six-tone palette. Widened the shoreline bands and use dense grass at outer woodland edges. Native R28 blend stacks operate on neighboring 3×3 tiles; no engine shader changes. Flowered grass is currently a subtle grass shade only, not a fully implemented 3D flower meadow. Existing grass actors retained. Offline field test: 3798400 neighboring edges over 20 size/seed cases, maximum adjacent palette difference 1, minimum used shades 6. DDS headers and byte lengths checked during generation. Previous PNG concept sheets retained as historical, not current texture previews. In-game transition quality and texture repetition still require visual confirmation. No main merge, release or CI.
+
+Oprava podle snímků: z travních textur odstraněny opakované hnědé fleky a nápadné květy, odstíny sladěny; sektorové dělení nahrazeno spojitým šumovým polem. Rozšířeno napojení břehů a lesů. Nejde o nový shader a výsledek ve hře ještě není ověřen.
+
+— ChatGPT (OpenAI), 2026-12-31
