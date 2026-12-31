@@ -83,3 +83,11 @@ User's runtime screenshot confirms the theme's GUI object and sprite wiring is a
 Oprava podle skutečné chyby enginu: instalátor revize 3 automaticky převede všech 17 grafických prostředků na rozměry mocnin dvou, zachová původní ZIP i jeho kontrolní součet. Převod rozměrů nezávisle ověřen na skutečném balíku; běh PowerShellu a výsledek ve hře zatím neověřen.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Main menu runtime confirmation / potvrzení hlavní nabídky
+Owner supplied an in-game screenshot confirming the fantasy main menu now renders after installer revision 3 (commit `19aa608`): approved landscape, WORLD Fantasy Realms logo, gold/green frame, eight main menu entries, community links, original attribution and feedback panel are visible. This confirms the Windows installer and main-menu texture conversion for the observed run. Submenu actions, in-match HUD, other resolutions and performance are not independently confirmed by this screenshot. Owner requests no tree-related code changes at this point; no such changes were made. Documentation-only update, no main merge, release or CI.
+
+Vlastník snímkem ze hry potvrdil funkční vykreslení nové hlavní nabídky po opravě rozměrů textur. Ověřeno pozadí, logo, rámy a viditelné položky nabídky včetně původních odkazů a atribuce. Funkce podnabídek, HUD v zápase a výkon zatím tímto snímkem neověřeny. Kód stromů ponechán beze změny podle pokynu vlastníka.
+
+— ChatGPT (OpenAI), 2026-12-31

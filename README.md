@@ -59,3 +59,11 @@ Owner approved the illustrated fantasy menu concept. Prepared the exact approved
 Vlastník schválil fantasy styl menu. Připraven skutečný samostatný grafický balík a implementace vzhledu v repozitáři; launcher ho jednorázově načte z Downloads. Původní funkce a rozložení HUD zůstávají. Použití společných stylů mění vzhled podnabídek bez přepisování jejich logiky. Původní instalace nedotčena. Ověření ve hře zatím čeká.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Main menu runtime confirmation / potvrzení hlavní nabídky
+Owner supplied an in-game screenshot confirming the fantasy main menu now renders after installer revision 3 (commit `19aa608`): approved landscape, WORLD Fantasy Realms logo, gold/green frame, eight main menu entries, community links, original attribution and feedback panel are visible. This confirms the Windows installer and main-menu texture conversion for the observed run. Submenu actions, in-match HUD, other resolutions and performance are not independently confirmed by this screenshot. Owner requests no tree-related code changes at this point; no such changes were made. Documentation-only update, no main merge, release or CI.
+
+Vlastník snímkem ze hry potvrdil funkční vykreslení nové hlavní nabídky po opravě rozměrů textur. Ověřeno pozadí, logo, rámy a viditelné položky nabídky včetně původních odkazů a atribuce. Funkce podnabídek, HUD v zápase a výkon zatím tímto snímkem neověřeny. Kód stromů ponechán beze změny podle pokynu vlastníka.
+
+— ChatGPT (OpenAI), 2026-12-31
