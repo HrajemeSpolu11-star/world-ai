@@ -27,3 +27,6 @@ Owner explicitly authorized actual art implementation, superseding the earlier i
 Na výslovný pokyn vlastníka byly vytvořeny skutečné herní assety tří existujících druhů stromů: nové prostorové kořeny a krystaly, upravené textury a samosvítící masky. Původní herní vlastnosti zůstávají. Barvy a velikost doplňků byly zvoleny jako první fantasy varianta; skutečné vykreslení a výkon ve hře zatím neověřeny.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+2026-12-31: gui/page_session.xml and gui/options/options.json are adapted from 0 A.D. R28 (0ad/0ad a2cae4d6), Wildfire Games and contributors, under upstream GPL-2.0-or-later code terms. Native GUI functions and styles are reused from the installed game; attribution and original licenses retained. WORLD-specific GUI files are modifications/additions for the mod.

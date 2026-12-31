@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<objects>
+    <script directory="gui/common/"/>
+    <script file="gui/world/common.js"/>
+    <script file="gui/world/main.js"/>
+    <object type="image" name="worldBackground" sprite="color:12 29 24 255"/>
+    <object type="image" size="24 24 348 100%-24" sprite="color:12 25 21 235">
+        <object type="image" size="0 0 2 100%" sprite="color:169 137 76 255" ghost="true"/>
+        <object type="image" size="100%-2 0 100% 100%" sprite="color:169 137 76 255" ghost="true"/>
+        <object name="worldLogo" type="image" size="18 18 100%-18 160" ghost="true" hidden="true"/>
+        <object name="worldTitle" type="text" font="sans-bold-24" textcolor="228 200 140" size="10 40 100%-10 130" ghost="true">WORLD</object>
+        <object type="text" style="ModernLabelText" size="12 140 100%-12 170" ghost="true">
+            <translatableAttribute id="caption">Survival</translatableAttribute>
+        </object>
+        <object size="18 190 100%-18 100%-80">
+            <object name="worldContinue" type="button" style="StoneButtonFancy" size="0 0 100% 40"><translatableAttribute id="caption">Continue</translatableAttribute></object>
+            <object name="worldNew" type="button" style="StoneButtonFancy" size="0 48 100% 88"><translatableAttribute id="caption">New Game</translatableAttribute></object>
+            <object name="worldLoad" type="button" style="StoneButtonFancy" size="0 96 100% 136"><translatableAttribute id="caption">Load Game</translatableAttribute></object>
+            <object name="worldSettings" type="button" style="StoneButtonFancy" size="0 144 100% 184"><translatableAttribute id="caption">Settings</translatableAttribute></object>
+            <object name="worldExit" type="button" style="StoneButtonFancy" size="0 192 100% 232"><translatableAttribute id="caption">Exit</translatableAttribute></object>
+        </object>
+        <object type="text" style="ModernLabelText" size="8 100%-44 100%-8 100%-8" ghost="true">WORLD</object>
+    </object>
+</objects>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<objects>
+    <script directory="gui/common/"/>
+    <script file="gui/loading/ProgressBar.js"/>
+    <script file="gui/world/loading.js"/>
+    <object type="image" sprite="color:12 29 24 255">
+        <object type="text" font="sans-bold-24" textcolor="228 200 140" size="10 50%-100 100%-10 50%-40">WORLD</object>
+        <object type="text" style="ModernLabelText" size="10 50%-40 100%-10 50%"><translatableAttribute id="caption">Loading game</translatableAttribute></object>
+        <object size="50%-256 50%+15 50%+256 50%+47"><include file="gui/loading/ProgressBar.xml"/></object>
+    </object>
+</objects>
