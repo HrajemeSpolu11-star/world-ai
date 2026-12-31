@@ -27,3 +27,9 @@ Installed 0 A.D. 0.28.0 (mod + public) → WORLD mod (world-ai; mod.json depends
 All tracked code files and lexical function/class line indexes: [world-code.json](world-code.json). No full call graph or local runtime execution claimed. Existing prior tests and risks: docs/testing and docs/memory.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Founder survival / Pomalý survival s jednou postavou
+Owner direction: start with exactly one main character, no settlement, workers or rush combat; gather and construct first personal shelter, gradual development. Everything modular, extensible by properties with explicit defaults, versions, compatibility and tests. Green Valley now places one founder per configured player and four nearby natural sources; native base and nomad spawn removed. New founder and shelter templates, map-local initialization and one legacy stockpile adapter (zero starting resources, transfer carried resources, no parallel credit); optional `-Survival` developer autostart one human/endless. 50 offline fixture checks passed. Actual R28 game and XML loading, save/load, autostart, GUI and real gathering/building not verified. Typed material inventory, weight and crafting remain pending. See [survival atlas](https://github.com/HrajemeSpolu11-star/world-ai/blob/development/docs/atlas/survival.md). / Jeden zakladatel, bez vesnice, pomalý postup, první obydlí, oddělené moduly a rozšiřitelné vlastnosti. Dočasný most původní ekonomiky, nikoliv hotový inventář. Historické popisy startu s osadou jsou překonány. No engine build, release, main merge or CI.
+
+— ChatGPT (OpenAI), 2026-12-31

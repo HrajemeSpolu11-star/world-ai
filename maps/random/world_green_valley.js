@@ -2,6 +2,7 @@
 Engine.LoadLibrary("rmgen");
 Engine.LoadLibrary("rmgen-common");
 Engine.LoadLibrary("rmbiome");
+Engine.LoadLibrary("world_start");
 
 // World-space meadow color field. No angular sectors, per-tile random
 // checkerboards or baked dirt islands. Adjacent shades use close palettes.
@@ -104,17 +105,8 @@ export function* generateMap(mapSettings)
          new TileClassPainter(water)]);
     yield 15;
 
-    g_Map.log("World: starting settlements");
-    placePlayerBases({
-        "PlayerPlacement": playerPlacementCircle(fractionToTiles(0.34)),
-        "PlayerTileClass": player,
-        "BaseResourceClass": resources,
-        "Walls": false,
-        "CityPatch": { "outerTerrain": terrain.roadWild, "innerTerrain": terrain.road },
-        "Trees": { "template": gaia.tree1, "count": 5 },
-        "Berries": { "template": gaia.fruitBush },
-        "Mines": { "types": [{ "template": gaia.stoneLarge }, { "template": gaia.metalLarge }] }
-    });
+    g_Map.log("World: one founder per player, no settlement");
+    placeWorldFounders(playerPlacementCircle(fractionToTiles(0.30)), player, resources, water, gaia.stoneSmall);
     yield 35;
 
     g_Map.log("World: rolling terrain and woodland");
@@ -141,7 +133,7 @@ export function* generateMap(mapSettings)
         avoidClasses(player, 15, forest, 1, water, 8, hills, 2, rock, 4, metal, 4, food, 12, resources, 5), food);
     yield 80;
 
-    // Only scattered trees receive the first property profiles. Starting bases and forests remain stock.
+    // Only scattered trees receive the first property profiles. Nearby natural sources are placed separately; forests remain stock.
     createStragglerTrees(["gaia/tree/world_oak_dense", "gaia/tree/world_pine_light",
         "gaia/fruit/world_apple_fertile", gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
@@ -152,7 +144,7 @@ export function* generateMap(mapSettings)
         [new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
         [Math.round(scaleByMapSize(65, 180)), Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
-    placePlayersNomad(player, avoidClasses(water, 10, forest, 2, hills, 3, rock, 4, metal, 4, food, 3));
+    // WORLD always starts with founders; native Nomad would add units and treasure.
     yield 95;
     return g_Map;
 }

@@ -2,12 +2,15 @@
   "settings": {
     "Name": "World - Zelene udoli",
     "Script": "world_green_valley.js",
-    "Description": "Fantasy valley with naturally distributed meadow shades, a central lake, woodland, hills and settlements. World development map.",
+    "Description": "Slow WORLD survival prototype. Start with one founder per player, no town or workers. Gather natural materials and build your first shelter. Recommended: one human, no AI, endless victory conditions.",
     "Preview": "mainland.png",
     "Keywords": [
       "multiplayer"
     ],
     "SupportedBiomes": "generic/temperate",
-    "CircularMap": true
+    "CircularMap": true,
+    "TriggerScripts": [
+      "random/world_green_valley_triggers.js"
+    ]
   }
 }

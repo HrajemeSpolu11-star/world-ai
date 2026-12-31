@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="units/athen/support_female_citizen">
+  <Identity>
+    <GenericName>Founder</GenericName>
+    <SpecificName>World Founder</SpecificName>
+    <Tooltip>Explore, gather and build your first shelter.</Tooltip>
+    <SelectionGroupName>units/world/founder</SelectionGroupName>
+    <Classes datatype="tokens">WorldFounder</Classes>
+    <Undeletable>true</Undeletable>
+  </Identity>
+  <Cost><Population>0</Population></Cost>
+  <Health><Max>100</Max></Health>
+  <Builder>
+    <Rate>1</Rate>
+    <Entities datatype="tokens" replace="">structures/world/first_shelter</Entities>
+  </Builder>
+  <ResourceGatherer>
+    <BaseSpeed>0.8</BaseSpeed>
+  </ResourceGatherer>
+</Entity>
