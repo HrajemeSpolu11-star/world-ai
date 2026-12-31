@@ -141,9 +141,9 @@ export function* generateMap(mapSettings)
         "gaia/fruit/world_apple_fertile", gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
         forest, scatteredCount);
-    // Reuse installed R28 vegetation actors: real tufts complement the
-    // painted grass without creating simulation units or new dependencies.
-    createDecoration([[new SimpleObject(decor.grassShort, 2, 4, 0, 3)],
+    // Ten WORLD grass meshes share one weighted actor, atlas and GPU wind material.
+    // Preserve the original placement budget and decoration-only semantics.
+    createDecoration([[new SimpleObject("actor|world/grass_meadow.xml", 2, 4, 0, 3)],
         [new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
         [Math.round(scaleByMapSize(65, 180)), Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));

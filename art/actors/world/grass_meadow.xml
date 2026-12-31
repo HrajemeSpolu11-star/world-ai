@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1"><anchor>pitch-roll</anchor><group><variant name="grass_fine_low" frequency="18"><mesh>world/grass_fine_low.dae</mesh></variant>
+<variant name="grass_fine_tall" frequency="12"><mesh>world/grass_fine_tall.dae</mesh></variant>
+<variant name="grass_meadow_sparse" frequency="13"><mesh>world/grass_meadow_sparse.dae</mesh></variant>
+<variant name="grass_meadow_dense" frequency="16"><mesh>world/grass_meadow_dense.dae</mesh></variant>
+<variant name="grass_broadleaf" frequency="10"><mesh>world/grass_broadleaf.dae</mesh></variant>
+<variant name="grass_dry" frequency="8"><mesh>world/grass_dry.dae</mesh></variant>
+<variant name="grass_blue_bloom" frequency="7"><mesh>world/grass_blue_bloom.dae</mesh></variant>
+<variant name="grass_violet_bloom" frequency="6"><mesh>world/grass_violet_bloom.dae</mesh></variant>
+<variant name="grass_arcane" frequency="4"><mesh>world/grass_arcane.dae</mesh></variant>
+<variant name="grass_forest" frequency="6"><mesh>world/grass_forest.dae</mesh></variant></group><group><variant><textures><texture file="world/grass_atlas_base.dds" name="baseTex"/><texture file="default_norm.png" name="normTex"/><texture file="world/grass_atlas_spec.dds" name="specTex"/></textures></variant></group><material>world_grass_wind.xml</material></actor>

@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "fine_low",
+      "height": 0.52,
+      "width": 0.65,
+      "cards": 3,
+      "blades": 9,
+      "color": [
+        82,
+        133,
+        55
+      ],
+      "spread": 0.78,
+      "bend": 0.12,
+      "weight": 18
+    },
+    {
+      "id": "fine_tall",
+      "height": 1.04,
+      "width": 0.52,
+      "cards": 3,
+      "blades": 7,
+      "color": [
+        73,
+        122,
+        49
+      ],
+      "spread": 0.57,
+      "bend": 0.2,
+      "weight": 12
+    },
+    {
+      "id": "meadow_sparse",
+      "height": 0.73,
+      "width": 0.85,
+      "cards": 3,
+      "blades": 5,
+      "color": [
+        99,
+        145,
+        60
+      ],
+      "spread": 0.93,
+      "bend": 0.27,
+      "weight": 13
+    },
+    {
+      "id": "meadow_dense",
+      "height": 0.79,
+      "width": 1.03,
+      "cards": 4,
+      "blades": 12,
+      "color": [
+        61,
+        113,
+        43
+      ],
+      "spread": 0.9,
+      "bend": 0.14,
+      "weight": 16
+    },
+    {
+      "id": "broadleaf",
+      "height": 0.68,
+      "width": 0.89,
+      "cards": 4,
+      "blades": 6,
+      "color": [
+        59,
+        122,
+        71
+      ],
+      "spread": 0.85,
+      "bend": 0.3,
+      "wide": true,
+      "weight": 10
+    },
+    {
+      "id": "dry",
+      "height": 0.87,
+      "width": 0.76,
+      "cards": 3,
+      "blades": 8,
+      "color": [
+        159,
+        145,
+        77
+      ],
+      "spread": 0.9,
+      "bend": 0.28,
+      "weight": 8
+    },
+    {
+      "id": "blue_bloom",
+      "height": 0.84,
+      "width": 0.82,
+      "cards": 3,
+      "blades": 8,
+      "color": [
+        71,
+        128,
+        64
+      ],
+      "spread": 0.8,
+      "bend": 0.16,
+      "flower": [
+        79,
+        183,
+        250
+      ],
+      "weight": 7
+    },
+    {
+      "id": "violet_bloom",
+      "height": 0.75,
+      "width": 0.78,
+      "cards": 3,
+      "blades": 7,
+      "color": [
+        76,
+        119,
+        63
+      ],
+      "spread": 0.83,
+      "bend": 0.22,
+      "flower": [
+        195,
+        119,
+        242
+      ],
+      "weight": 6
+    },
+    {
+      "id": "arcane",
+      "height": 0.92,
+      "width": 0.65,
+      "cards": 3,
+      "blades": 7,
+      "color": [
+        47,
+        115,
+        91
+      ],
+      "spread": 0.7,
+      "bend": 0.17,
+      "magic": true,
+      "weight": 4
+    },
+    {
+      "id": "forest",
+      "height": 0.46,
+      "width": 1.02,
+      "cards": 4,
+      "blades": 7,
+      "color": [
+        48,
+        101,
+        63
+      ],
+      "spread": 0.94,
+      "bend": 0.32,
+      "wide": true,
+      "weight": 6
+    }
+  ],
+  "stats": {
+    "fine_low": {
+      "triangles": 24,
+      "height": 0.58,
+      "cards": 3,
+      "weight": 18,
+      "cell": 0,
+      "visiblePixels": 2009,
+      "emissivePixels": 0
+    },
+    "fine_tall": {
+      "triangles": 24,
+      "height": 1.022,
+      "cards": 3,
+      "weight": 12,
+      "cell": 1,
+      "visiblePixels": 1728,
+      "emissivePixels": 0
+    },
+    "meadow_sparse": {
+      "triangles": 24,
+      "height": 0.807,
+      "cards": 3,
+      "weight": 13,
+      "cell": 2,
+      "visiblePixels": 1011,
+      "emissivePixels": 0
+    },
+    "meadow_dense": {
+      "triangles": 32,
+      "height": 0.838,
+      "cards": 4,
+      "weight": 16,
+      "cell": 3,
+      "visiblePixels": 2543,
+      "emissivePixels": 0
+    },
+    "broadleaf": {
+      "triangles": 32,
+      "height": 0.646,
+      "cards": 4,
+      "weight": 10,
+      "cell": 4,
+      "visiblePixels": 2629,
+      "emissivePixels": 0
+    },
+    "dry": {
+      "triangles": 24,
+      "height": 0.929,
+      "cards": 3,
+      "weight": 8,
+      "cell": 5,
+      "visiblePixels": 1957,
+      "emissivePixels": 0
+    },
+    "blue_bloom": {
+      "triangles": 24,
+      "height": 0.845,
+      "cards": 3,
+      "weight": 7,
+      "cell": 6,
+      "visiblePixels": 2081,
+      "emissivePixels": 141
+    },
+    "violet_bloom": {
+      "triangles": 24,
+      "height": 0.818,
+      "cards": 3,
+      "weight": 6,
+      "cell": 7,
+      "visiblePixels": 1710,
+      "emissivePixels": 143
+    },
+    "arcane": {
+      "triangles": 24,
+      "height": 0.948,
+      "cards": 3,
+      "weight": 4,
+      "cell": 8,
+      "visiblePixels": 1539,
+      "emissivePixels": 122
+    },
+    "forest": {
+      "triangles": 32,
+      "height": 0.456,
+      "cards": 4,
+      "weight": 6,
+      "cell": 9,
+      "visiblePixels": 3247,
+      "emissivePixels": 0
+    }
+  },
+  "placement": {
+    "actor": "world/grass_meadow.xml",
+    "groups": [
+      65,
+      180
+    ],
+    "tuftsPerGroup": [
+      2,
+      4
+    ]
+  },
+  "files": [
+    "art/meshes/world/grass_fine_low.dae",
+    "art/actors/world/grass_fine_low.xml",
+    "art/meshes/world/grass_fine_tall.dae",
+    "art/actors/world/grass_fine_tall.xml",
+    "art/meshes/world/grass_meadow_sparse.dae",
+    "art/actors/world/grass_meadow_sparse.xml",
+    "art/meshes/world/grass_meadow_dense.dae",
+    "art/actors/world/grass_meadow_dense.xml",
+    "art/meshes/world/grass_broadleaf.dae",
+    "art/actors/world/grass_broadleaf.xml",
+    "art/meshes/world/grass_dry.dae",
+    "art/actors/world/grass_dry.xml",
+    "art/meshes/world/grass_blue_bloom.dae",
+    "art/actors/world/grass_blue_bloom.xml",
+    "art/meshes/world/grass_violet_bloom.dae",
+    "art/actors/world/grass_violet_bloom.xml",
+    "art/meshes/world/grass_arcane.dae",
+    "art/actors/world/grass_arcane.xml",
+    "art/meshes/world/grass_forest.dae",
+    "art/actors/world/grass_forest.xml",
+    "art/actors/world/grass_meadow.xml",
+    "art/materials/world_grass_wind.xml",
+    "scripts/Generate-WorldGrass.cjs",
+    "maps/random/world_green_valley.js",
+    "art/textures/skins/world/grass_atlas_base.dds",
+    "art/textures/skins/world/grass_atlas_spec.dds"
+  ]
+}
