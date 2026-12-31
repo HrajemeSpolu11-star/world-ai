@@ -18,3 +18,9 @@ Separate identity (base item), material, quality, elemental affinity, enchantmen
 11 compiler assertions executed in JavaScript during authoring; generated files checked after commit where possible. R28 XML loader and actual in-game gathering/regrowth not run locally here. Test with new Green Valley map; select each profile, inspect supply, issue gather orders and verify deposits, gatherer limits and apple regrowth after partial harvest; compare native base/forest entities and save/reload. No new engine code or CI.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Post-commit verification / Ověření po zápisu
+Read the committed compiler and catalog back from GitHub and executed the compiler in an isolated JavaScript environment. All nine generated XML files matched byte-for-text; all three template IDs are present in the map generator. Ran 13 assertions against actual R28 ResourceSupply.js (a2cae4d6) methods using synthetic merged templates and stub engine/timer: initial/max gatherer values, admission limits, extraction and fruit replenishment. All passed. This does not validate native XML loading, real timers, GUI, pathfinding or multiplayer. / Všech devět uložených XML odpovídá generátoru; tři profily napojeny v mapě. Třináct kontrol skutečných metod R28 se simulovaným okolím prošlo. Nejde o praktický test hry ani nativní zpracování XML.
+
+— ChatGPT (OpenAI), 2026-12-31

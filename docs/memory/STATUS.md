@@ -140,3 +140,9 @@ For every subsequent task, read the WORLD atlas and relevant engine atlas module
 First native gameplay composition layer: six reusable XML mixins, three concrete scattered-tree profiles, catalog and checked generator. Oak 240 wood/6 workers, pine 160 wood/10 workers, apple 450 food/8 workers and 2 fruit per native 6 s regrowth interval until exhaustion. Profiles inherit stock resource type and actor. Initial experimental balance, only newly generated Green Valley scattered trees; bases/forests unchanged. Compiler rejects incompatible/conflicting/unknown traits and unsafe resulting values. 11 authoring assertions passed; full R28 runtime and local regression script execution pending. No equipment inventory, crafting or dynamic enchantment yet. See [properties atlas](https://github.com/HrajemeSpolu11-star/world-ai/blob/development/docs/atlas/properties.md). Earlier inherited-only gameplay description is historical. / První funkční datové šablony vlastností, skutečné změny zásob a přístupu ke zdroji, bez úpravy původního enginu. Další kategorie předmětů a dynamické efekty zatím návrh.
 
 — ChatGPT (OpenAI), 2026-12-31
+
+
+## 2026-12-31 — Post-commit verification / Ověření po zápisu
+Read the committed compiler and catalog back from GitHub and executed the compiler in an isolated JavaScript environment. All nine generated XML files matched byte-for-text; all three template IDs are present in the map generator. Ran 13 assertions against actual R28 ResourceSupply.js (a2cae4d6) methods using synthetic merged templates and stub engine/timer: initial/max gatherer values, admission limits, extraction and fruit replenishment. All passed. This does not validate native XML loading, real timers, GUI, pathfinding or multiplayer. / Všech devět uložených XML odpovídá generátoru; tři profily napojeny v mapě. Třináct kontrol skutečných metod R28 se simulovaným okolím prošlo. Nejde o praktický test hry ani nativní zpracování XML.
+
+— ChatGPT (OpenAI), 2026-12-31
