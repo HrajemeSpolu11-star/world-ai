@@ -44,7 +44,9 @@ export function* generateMap(mapSettings)
         shore: "world_shore",
         water: "world_lakebed"
     };
-    const gaia = g_Gaia;
+    // Keep native resource entities; choose all three fantasy visual species.
+    const gaia = { ...g_Gaia, tree1: "gaia/tree/oak",
+        tree2: "gaia/tree/pine", tree3: "gaia/fruit/apple" };
     const decor = g_Decoratives;
     globalThis.g_Map = new RandomMap(3, terrain.mainTerrain);
     const player = g_Map.createTileClass();

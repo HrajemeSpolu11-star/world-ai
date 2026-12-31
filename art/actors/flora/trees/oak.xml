@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="tree_1">
+      <mesh>gaia/oak_tree_a.dae</mesh>
+      <textures>
+        <texture file="world/oak_tree_a_base.dds" name="baseTex"/>
+        <texture file="world/oak_tree_a_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="tree_2">
+      <mesh>gaia/oak_tree_b.dae</mesh>
+      <textures>
+        <texture file="world/oak_tree_a_base.dds" name="baseTex"/>
+        <texture file="world/oak_tree_a_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="tree_1_small">
+      <mesh>gaia/oak_tree_a_small.dae</mesh>
+      <textures>
+        <texture file="world/oak_tree_a_base.dds" name="baseTex"/>
+        <texture file="world/oak_tree_a_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="tree_3">
+      <mesh>gaia/oak_tree_a.dae</mesh>
+      <textures>
+        <texture file="world/oak_tree_b_base.dds" name="baseTex"/>
+        <texture file="world/oak_tree_b_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="tree_4">
+      <mesh>gaia/oak_tree_b.dae</mesh>
+      <textures>
+        <texture file="world/oak_tree_b_base.dds" name="baseTex"/>
+        <texture file="world/oak_tree_b_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="tree_3_small">
+      <mesh>gaia/oak_tree_a_small.dae</mesh>
+      <textures>
+        <texture file="world/oak_tree_b_base.dds" name="baseTex"/>
+        <texture file="world/oak_tree_b_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="world_crystal_roots">
+      <props>
+        <prop actor="world/oak_roots.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <material>world_tree_glow.xml</material>
+</actor>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Blooming Apple Tree Top">
+      <mesh>gaia/tree_apple_top_b.dae</mesh>
+      <textures>
+        <texture file="world/tree_apple_bloom_base.dds" name="baseTex"/>
+        <texture file="world/tree_apple_bloom_spec.dds" name="specTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>world_tree_glow.xml</material>
+</actor>

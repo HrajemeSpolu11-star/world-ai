@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant name="world_apple_crystal_roots" frequency="1">
+      <mesh>world/apple_roots.dae</mesh>
+      <textures>
+        <texture file="world/apple_roots_base.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="world/apple_roots_spec.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>world_crystal_glow.xml</material>
+</actor>
