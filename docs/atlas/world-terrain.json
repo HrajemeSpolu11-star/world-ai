@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "revision": "77b912a39c3368b25488ea85b6f9ec5654aec633",
+  "scope": "All WORLD terrain XML; lexical texture path candidates verified against both catalogs",
+  "definitions": [
+    {
+      "path": "art/terrains/world/terrains.xml",
+      "sha": "09f4db03d84eca5cd6e6fbe684479c71c6699ba9",
+      "textures": [],
+      "material": [],
+      "size": [],
+      "xmlTags": [
+        "Terrains",
+        "Terrain"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_dirt.xml",
+      "sha": "1a412e2c1557a12be354f1e7fca17cd23142ec13",
+      "textures": [
+        {
+          "target": "types/world/dirt.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/dirt.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_forest.xml",
+      "sha": "830256fabaf3d169766ce64793ccb525a3309173",
+      "textures": [
+        {
+          "target": "types/world/forest.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/forest.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_grass.xml",
+      "sha": "f2c93a4d611ae7a968b4bd7d9ff602cfb40f1a1f",
+      "textures": [
+        {
+          "target": "types/world/grass.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/grass.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_grass_dense.xml",
+      "sha": "13692c834df13e480c91d60ac76622ed4e18c7aa",
+      "textures": [
+        {
+          "target": "types/world/grass_dense.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/grass_dense.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_grass_dry.xml",
+      "sha": "836ca8a84ca5d95e04e9d91df3f3a110f6119f95",
+      "textures": [
+        {
+          "target": "types/world/grass_dry.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/grass_dry.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_grass_flowers.xml",
+      "sha": "adbccc316a6a9419bdf1b16435b6be66803d2528",
+      "textures": [
+        {
+          "target": "types/world/grass_flowers.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/grass_flowers.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_grass_light.xml",
+      "sha": "7fa4590643690ea81bdfb3dc783b2dac07a27ca0",
+      "textures": [
+        {
+          "target": "types/world/grass_light.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/grass_light.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_grass_worn.xml",
+      "sha": "136e0ba86167131ed4ac06c6f9c519b1f2b1d920",
+      "textures": [
+        {
+          "target": "types/world/grass_worn.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/grass_worn.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_lakebed.xml",
+      "sha": "2451cb87fd06157092a4512b2931d777444f6c46",
+      "textures": [
+        {
+          "target": "types/world/lakebed.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/lakebed.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_path.xml",
+      "sha": "b535c56ecdec7315de2bef98fe08e9a8771d438f",
+      "textures": [
+        {
+          "target": "types/world/path.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/path.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_rock.xml",
+      "sha": "fff44bb3104da7049d26d018b23f253992dc4195",
+      "textures": [
+        {
+          "target": "types/world/rock.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/rock.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    },
+    {
+      "path": "art/terrains/world/world_shore.xml",
+      "sha": "eca04904408895c50ff929ef645a4ed482b4a842",
+      "textures": [
+        {
+          "target": "types/world/shore.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/world/shore.dds",
+              "source": "WORLD"
+            }
+          ]
+        },
+        {
+          "target": "types/default_norm.png",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/default_norm.png",
+              "source": "upstream"
+            }
+          ]
+        },
+        {
+          "target": "types/blackness.dds",
+          "paths": [
+            {
+              "path": "art/textures/terrain/types/blackness.dds",
+              "source": "upstream"
+            }
+          ]
+        }
+      ],
+      "material": [
+        "terrain_norm_spec.xml"
+      ],
+      "size": [],
+      "xmlTags": [
+        "terrain",
+        "textures",
+        "texture",
+        "props",
+        "material"
+      ]
+    }
+  ]
+}

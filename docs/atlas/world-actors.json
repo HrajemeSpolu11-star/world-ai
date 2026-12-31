@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "revision": "7946664a4a7f28f4af3f3f53c6ab1a006623e3b3",
-  "scope": "All tracked WORLD actor/material XML, lexical references; upstream-candidate paths not yet checked in this report",
+  "scope": "All tracked WORLD actor/material XML, lexical references; target paths checked against WORLD and exact R28 inventory",
   "definitions": [
     {
       "path": "art/actors/flora/trees/apple_bloom.xml",
@@ -419,14 +419,14 @@
       "kind": "mesh",
       "target": "gaia/tree_apple_trunk_a.dae",
       "path": "art/meshes/gaia/tree_apple_trunk_a.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_bloom.xml",
       "kind": "mesh",
       "target": "gaia/tree_apple_trunk_b.dae",
       "path": "art/meshes/gaia/tree_apple_trunk_b.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_bloom.xml",
@@ -461,7 +461,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_bloom.xml",
@@ -510,7 +510,7 @@
       "kind": "mesh",
       "target": "gaia/tree_apple_top_a.dae",
       "path": "art/meshes/gaia/tree_apple_top_a.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_01.xml",
@@ -531,7 +531,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_01.xml",
@@ -545,7 +545,7 @@
       "kind": "mesh",
       "target": "gaia/tree_apple_top_b.dae",
       "path": "art/meshes/gaia/tree_apple_top_b.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_02.xml",
@@ -566,7 +566,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_02.xml",
@@ -580,7 +580,7 @@
       "kind": "mesh",
       "target": "gaia/tree_apple_top_b.dae",
       "path": "art/meshes/gaia/tree_apple_top_b.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_03.xml",
@@ -601,7 +601,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_03.xml",
@@ -615,7 +615,7 @@
       "kind": "mesh",
       "target": "gaia/tree_apple_top_d.dae",
       "path": "art/meshes/gaia/tree_apple_top_d.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_04.xml",
@@ -636,7 +636,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/apple_top_bloom_04.xml",
@@ -650,21 +650,21 @@
       "kind": "mesh",
       "target": "gaia/oak_tree_a.dae",
       "path": "art/meshes/gaia/oak_tree_a.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/oak.xml",
       "kind": "mesh",
       "target": "gaia/oak_tree_b.dae",
       "path": "art/meshes/gaia/oak_tree_b.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/oak.xml",
       "kind": "mesh",
       "target": "gaia/oak_tree_a_small.dae",
       "path": "art/meshes/gaia/oak_tree_a_small.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/oak.xml",
@@ -699,7 +699,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/oak.xml",
@@ -720,182 +720,182 @@
       "kind": "mesh",
       "target": "gaia/pine1.dae",
       "path": "art/meshes/gaia/pine1.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine2.dae",
       "path": "art/meshes/gaia/pine2.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine3.dae",
       "path": "art/meshes/gaia/pine3.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine4.dae",
       "path": "art/meshes/gaia/pine4.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine5.dae",
       "path": "art/meshes/gaia/pine5.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine6.dae",
       "path": "art/meshes/gaia/pine6.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine7.dae",
       "path": "art/meshes/gaia/pine7.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine8.dae",
       "path": "art/meshes/gaia/pine8.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine9.dae",
       "path": "art/meshes/gaia/pine9.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine10.dae",
       "path": "art/meshes/gaia/pine10.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine11.dae",
       "path": "art/meshes/gaia/pine11.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine12.dae",
       "path": "art/meshes/gaia/pine12.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine13.dae",
       "path": "art/meshes/gaia/pine13.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine14.dae",
       "path": "art/meshes/gaia/pine14.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine15.dae",
       "path": "art/meshes/gaia/pine15.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/tree_pine_02.dae",
       "path": "art/meshes/gaia/tree_pine_02.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/tree_pine_03.dae",
       "path": "art/meshes/gaia/tree_pine_03.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/tree_pine_04.dae",
       "path": "art/meshes/gaia/tree_pine_04.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/tree_pine_05.dae",
       "path": "art/meshes/gaia/tree_pine_05.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/tree_pine_06.dae",
       "path": "art/meshes/gaia/tree_pine_06.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine_default_1.dae",
       "path": "art/meshes/gaia/pine_default_1.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine_default_2.dae",
       "path": "art/meshes/gaia/pine_default_2.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine_default_3.dae",
       "path": "art/meshes/gaia/pine_default_3.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine_default_4.dae",
       "path": "art/meshes/gaia/pine_default_4.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine_default_5.dae",
       "path": "art/meshes/gaia/pine_default_5.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
       "kind": "mesh",
       "target": "gaia/pine_default_6.dae",
       "path": "art/meshes/gaia/pine_default_6.dae",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
@@ -916,7 +916,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/flora/trees/pine.xml",
@@ -951,7 +951,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/world/apple_roots.xml",
@@ -986,7 +986,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/world/oak_roots.xml",
@@ -1021,7 +1021,7 @@
       "kind": "texture",
       "target": "default_norm.png",
       "path": "art/textures/skins/default_norm.png",
-      "source": "upstream-candidate"
+      "source": "upstream-verified-path"
     },
     {
       "from": "art/actors/world/pine_roots.xml",
