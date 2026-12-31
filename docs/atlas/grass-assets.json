@@ -3,8 +3,8 @@
   "profiles": [
     {
       "id": "fine_low",
-      "height": 0.52,
-      "width": 0.65,
+      "height": 1.144,
+      "width": 1.073,
       "cards": 3,
       "blades": 9,
       "color": [
@@ -13,13 +13,13 @@
         55
       ],
       "spread": 0.78,
-      "bend": 0.12,
+      "bend": 0.168,
       "weight": 18
     },
     {
       "id": "fine_tall",
-      "height": 1.04,
-      "width": 0.52,
+      "height": 2.08,
+      "width": 0.858,
       "cards": 3,
       "blades": 7,
       "color": [
@@ -28,13 +28,13 @@
         49
       ],
       "spread": 0.57,
-      "bend": 0.2,
+      "bend": 0.28,
       "weight": 12
     },
     {
       "id": "meadow_sparse",
-      "height": 0.73,
-      "width": 0.85,
+      "height": 1.606,
+      "width": 1.402,
       "cards": 3,
       "blades": 5,
       "color": [
@@ -43,13 +43,13 @@
         60
       ],
       "spread": 0.93,
-      "bend": 0.27,
+      "bend": 0.378,
       "weight": 13
     },
     {
       "id": "meadow_dense",
-      "height": 0.79,
-      "width": 1.03,
+      "height": 1.738,
+      "width": 1.7,
       "cards": 4,
       "blades": 12,
       "color": [
@@ -58,13 +58,13 @@
         43
       ],
       "spread": 0.9,
-      "bend": 0.14,
+      "bend": 0.196,
       "weight": 16
     },
     {
       "id": "broadleaf",
-      "height": 0.68,
-      "width": 0.89,
+      "height": 1.496,
+      "width": 1.468,
       "cards": 4,
       "blades": 6,
       "color": [
@@ -73,14 +73,14 @@
         71
       ],
       "spread": 0.85,
-      "bend": 0.3,
+      "bend": 0.42,
       "wide": true,
       "weight": 10
     },
     {
       "id": "dry",
-      "height": 0.87,
-      "width": 0.76,
+      "height": 1.914,
+      "width": 1.254,
       "cards": 3,
       "blades": 8,
       "color": [
@@ -89,13 +89,13 @@
         77
       ],
       "spread": 0.9,
-      "bend": 0.28,
+      "bend": 0.392,
       "weight": 8
     },
     {
       "id": "blue_bloom",
-      "height": 0.84,
-      "width": 0.82,
+      "height": 1.848,
+      "width": 1.353,
       "cards": 3,
       "blades": 8,
       "color": [
@@ -104,7 +104,7 @@
         64
       ],
       "spread": 0.8,
-      "bend": 0.16,
+      "bend": 0.224,
       "flower": [
         79,
         183,
@@ -114,8 +114,8 @@
     },
     {
       "id": "violet_bloom",
-      "height": 0.75,
-      "width": 0.78,
+      "height": 1.65,
+      "width": 1.287,
       "cards": 3,
       "blades": 7,
       "color": [
@@ -124,7 +124,7 @@
         63
       ],
       "spread": 0.83,
-      "bend": 0.22,
+      "bend": 0.308,
       "flower": [
         195,
         119,
@@ -134,8 +134,8 @@
     },
     {
       "id": "arcane",
-      "height": 0.92,
-      "width": 0.65,
+      "height": 2.024,
+      "width": 1.073,
       "cards": 3,
       "blades": 7,
       "color": [
@@ -144,14 +144,14 @@
         91
       ],
       "spread": 0.7,
-      "bend": 0.17,
+      "bend": 0.238,
       "magic": true,
       "weight": 4
     },
     {
       "id": "forest",
-      "height": 0.46,
-      "width": 1.02,
+      "height": 1.012,
+      "width": 1.683,
       "cards": 4,
       "blades": 7,
       "color": [
@@ -160,7 +160,7 @@
         63
       ],
       "spread": 0.94,
-      "bend": 0.32,
+      "bend": 0.448,
       "wide": true,
       "weight": 6
     }
@@ -168,7 +168,7 @@
   "stats": {
     "fine_low": {
       "triangles": 24,
-      "height": 0.58,
+      "height": 1.277,
       "cards": 3,
       "weight": 18,
       "cell": 0,
@@ -177,7 +177,7 @@
     },
     "fine_tall": {
       "triangles": 24,
-      "height": 1.022,
+      "height": 2.044,
       "cards": 3,
       "weight": 12,
       "cell": 1,
@@ -186,7 +186,7 @@
     },
     "meadow_sparse": {
       "triangles": 24,
-      "height": 0.807,
+      "height": 1.776,
       "cards": 3,
       "weight": 13,
       "cell": 2,
@@ -195,7 +195,7 @@
     },
     "meadow_dense": {
       "triangles": 32,
-      "height": 0.838,
+      "height": 1.844,
       "cards": 4,
       "weight": 16,
       "cell": 3,
@@ -204,7 +204,7 @@
     },
     "broadleaf": {
       "triangles": 32,
-      "height": 0.646,
+      "height": 1.422,
       "cards": 4,
       "weight": 10,
       "cell": 4,
@@ -213,7 +213,7 @@
     },
     "dry": {
       "triangles": 24,
-      "height": 0.929,
+      "height": 2.044,
       "cards": 3,
       "weight": 8,
       "cell": 5,
@@ -222,7 +222,7 @@
     },
     "blue_bloom": {
       "triangles": 24,
-      "height": 0.845,
+      "height": 1.858,
       "cards": 3,
       "weight": 7,
       "cell": 6,
@@ -231,7 +231,7 @@
     },
     "violet_bloom": {
       "triangles": 24,
-      "height": 0.818,
+      "height": 1.799,
       "cards": 3,
       "weight": 6,
       "cell": 7,
@@ -240,7 +240,7 @@
     },
     "arcane": {
       "triangles": 24,
-      "height": 0.948,
+      "height": 2.086,
       "cards": 3,
       "weight": 4,
       "cell": 8,
@@ -249,7 +249,7 @@
     },
     "forest": {
       "triangles": 32,
-      "height": 0.456,
+      "height": 1.003,
       "cards": 4,
       "weight": 6,
       "cell": 9,
@@ -283,11 +283,11 @@
     "allocation": "minimum one group per species, remaining groups by largest remainder weights",
     "fallback": "unplaced preferred groups only, open meadow",
     "sharedActorRetained": "world/grass_meadow.xml",
-    "budgetFormula": "clamp(round(600*(size/192)^2),100,1350)",
+    "budgetFormula": "clamp(round(1000*(size/192)^2),100,1350)",
     "starterRadiusTiles": 12,
-    "starterFraction": 0.32,
-    "groupRadiusTiles": 1.4,
-    "avoidDistanceTiles": 0.3
+    "starterFraction": 0.48,
+    "groupRadiusTiles": 1.1,
+    "avoidDistanceTiles": 0.35
   },
   "files": [
     "art/meshes/world/grass_fine_low.dae",

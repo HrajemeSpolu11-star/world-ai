@@ -64,7 +64,7 @@ function allocateWorldGrass(profiles,budget){
 
 function worldGrassBudget(size){
  if(!Number.isFinite(size)||size<64)throw new Error("Invalid WORLD map size");
- return Math.max(100,Math.min(1350,Math.round(600*(size/192)**2)));
+ return Math.max(100,Math.min(1350,Math.round(1000*(size/192)**2)));
 }
 
 function placeWorldGrass(classes,budget,starterPositions=[]){
@@ -83,8 +83,8 @@ function placeWorldGrass(classes,budget,starterPositions=[]){
  const starterAreas=starterPositions.map(pos=>createArea(new DiskPlacer(12,pos),undefined,meadow)).filter(area=>area&&area.getPoints().length);
  const report=[];
  for(const p of allocateWorldGrass(g_WorldGrassProfiles,budget)){
-  const group=new SimpleGroup([new SimpleObject("actor|world/grass_"+p.id+".xml",2,4,0,1.4,0,2*Math.PI,.3)],true);
-  const localBudget=starterAreas.length&&["meadow","dense","flowers","forest_edge"].includes(p.habitat)?Math.floor(p.groups*.32):0;
+  const group=new SimpleGroup([new SimpleObject("actor|world/grass_"+p.id+".xml",2,4,0,1.1,0,2*Math.PI,.35)],true);
+  const localBudget=starterAreas.length&&["meadow","dense","flowers","forest_edge"].includes(p.habitat)?Math.floor(p.groups*.48):0;
   const local=localBudget?createObjectGroupsByAreas(group,0,meadow,localBudget,3,starterAreas):[];
   const preferred=createObjectGroups(group,0,habitats[p.habitat],p.groups-local.length,3);
   const shortfall=p.groups-local.length-preferred.length;

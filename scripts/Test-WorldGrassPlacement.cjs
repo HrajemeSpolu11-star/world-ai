@@ -27,7 +27,7 @@ function testPlacement(lib,profiles,allocate,check){
   check(mode==="success"?calls.length>10&&result.every(p=>p.placed===p.requested)&&result.some(p=>p.starter>0):calls.length>10);
  }
 }
-check(budget(192)===600);check(budget(128)===267);check(budget(512)===1350);
+check(budget(192)===1000);check(budget(128)===444);check(budget(512)===1350);
 const apple=fs.readFileSync(path.join(root,"art/actors/flora/trees/apple_bloom.xml"),"utf8");
 const crowns=[...apple.matchAll(/<props>([\s\S]*?)<\/props>/g)];check(crowns.length===4);check(crowns.every(m=>m[1].includes("apple_top_bloom_")&&m[1].includes("world/apple_roots.xml")));
 testPlacement(lib,profiles,allocate,check);console.log("WORLD grass placement checks:",checks);
