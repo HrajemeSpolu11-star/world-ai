@@ -10,8 +10,11 @@ function applyWorldDusk()
     setFogThickness(0.18);
     setWaterColor(0.12, 0.22, 0.31);
     setWaterTint(0.10, 0.21, 0.30);
-    setPPBrightness(0.48);
+    setPPBrightness(0.50);
     setPPContrast(0.53);
     setPPSaturation(0.52);
-    setPPBloom(0.10);
+    // R28 skips bloom when the post-processing effect is default.
+    // HDR is optional at runtime according to the user's graphics settings.
+    setPPEffect("hdr");
+    setPPBloom(0.65);
 }
