@@ -2,7 +2,7 @@
 const fs=require("node:fs"),path=require("node:path"),{encodeDDS}=require("./FantasyTextureTools.cjs");
 function texture(style){
  const S=256,base=new Uint8Array(S*S*4),spec=new Uint8Array(base.length),clamp=v=>Math.max(0,Math.min(255,Math.round(v))),tau=2*Math.PI;
- const colors=[[102,75,43],[45,112,63],[97,139,47],[91,103,112],[55,229,224],[181,106,250],[250,179,54],[78,154,255]];
+ const colors=[[102,75,43],[45,112,63],[97,139,47],[91,103,112],[95,255,247],[226,151,255],[255,207,96],[128,197,255]];
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
   const i=(y*S+x)*4;let rgb,e=0;
   if(style==="atlas"){
@@ -10,15 +10,15 @@ function texture(style){
    let light=.8+.23*Math.sin(u*3.14)+.13*Math.cos(v*6.28);
    if(k===0)light+=.13*Math.sin(u*45+4*Math.sin(v*12));
    if(k===1||k===2){const vein=Math.exp(-((u-.5-.04*Math.sin(v*13))**2)/.0012);light+=.35*vein+.08*Math.cos(v*50+u*30);e=k===1?.7*vein:0;}
-   if(k>=4){light=.75+.27*Math.sin(u*3.14)+.18*Math.cos(v*5.2)+.18*Math.exp(-((u-.14)**2)/.009);e=.88;}
+   if(k>=4){light=.75+.27*Math.sin(u*3.14)+.18*Math.cos(v*5.2)+.18*Math.exp(-((u-.14)**2)/.009);e=1;}
    rgb=colors[k].map(c=>c*light+n);
   }else{
-   const u=x/S,v=y/S,ore=style==="ore",c=ore?[78,77,80]:[105,111,113],t=ore?[241,170,60]:[53,220,218];
+   const u=x/S,v=y/S,ore=style==="ore",c=ore?[78,77,80]:[105,111,113],t=ore?[255,211,91]:[91,255,249];
    const a=tau*(u*3+v*2)+.55*Math.sin(tau*v*4)+.32*Math.sin(tau*u*7),b=tau*(u*2-v*4)+.38*Math.cos(tau*u*5);
    const d=Math.min(Math.abs(Math.sin(a)),Math.abs(Math.sin(b))),gate=Math.max(0,Math.sin(tau*(u+v*2))+.28);
-   const vein=Math.exp(-d*d/.0016)*Math.min(1,gate*1.6),moss=ore?0:Math.max(0,Math.sin(tau*(u*2+v))*.55+Math.cos(tau*(v*3-u))*.35-.44)*1.5;
+   const vein=Math.exp(-d*d/.0072)*Math.min(1,gate*1.6),moss=ore?0:Math.max(0,Math.sin(tau*(u*2+v))*.55+Math.cos(tau*(v*3-u))*.35-.44)*1.5;
    const n=10*Math.sin(tau*(u*19+v*13))+7*Math.cos(tau*(u*31-v*23))+14*Math.sin(a)*Math.cos(b);
-   rgb=c.map((z,k)=>((z+n)*(1-moss)+[75,110,43][k]*moss)*(1-vein)+t[k]*vein);e=vein*.96;
+   rgb=c.map((z,k)=>((z+n)*(1-moss)+[75,110,43][k]*moss)*(1-vein)+(t[k]+55*Math.pow(vein,4))*vein);e=Math.min(1,vein*1.35);
   }
   for(let k=0;k<3;k++)base[i+k]=clamp(rgb[k]);base[i+3]=255;spec[i+3]=clamp(255*(1-e));
  }
@@ -26,7 +26,7 @@ function texture(style){
 }
 function natureMesh(kind,variant){
  const pos=[],norm=[],uv=[],ix=[],tau=2*Math.PI,phase=variant*1.17+.29;
- const [radius,height,count]={berry:[.82,1.05,4],bush:[.95,1.28,5],pebble:[.46,.65,3],stone:[3.0,1.55,5],quarry:[8.0,2.4,6],ore:[3.0,2.05,5],ore_large:[5.6,2.8,6],mushroom:[.72,.8,4]}[kind];
+ const [radius,height,count]={berry:[.82,1.05,4],bush:[.95,1.28,5],pebble:[.46,.65,3],stone:[3.0,3.0,5],quarry:[8.0,3.6,6],ore:[3.0,3.1,5],ore_large:[5.6,4.0,6],mushroom:[.72,.8,4]}[kind];
  function tri(a,b,c,slot){
   const u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n);
   if(l<1e-8)throw Error("Degenerate triangle");
@@ -88,7 +88,7 @@ function buildNature(encodeDDS){
   for(let i=0;i<2;i++){const name=`nature_${kind}_${i+1}`,m=natureMesh(kind,i);files[`art/meshes/world/${name}.dae`]=m.dae;stats[name]={triangles:m.triangles};variants.push(`<variant name="${name}" frequency="1"><mesh>world/${name}.dae</mesh><textures><texture file="world/nature_atlas_base.dds" name="baseTex"/><texture file="default_norm.png" name="normTex"/><texture file="world/nature_atlas_spec.dds" name="specTex"/></textures></variant>`);}
   files[`art/actors/world/nature_${kind}.xml`]=`<?xml version="1.0" encoding="utf-8"?>\n<actor version="1"><group>${variants.join("\n")}</group><material>world_crystal_glow.xml</material></actor>\n`;
  }
- files["art/materials/world_mineral_ao_glow.xml"]=`<?xml version="1.0" encoding="utf-8"?>\n<material><alternative material="world_crystal_glow.xml" quality="3"/><define name="USE_SELF_LIGHT" value="1"/><required_texture name="baseTex"/><required_texture name="normTex" define="USE_NORMAL_MAP"/><required_texture name="specTex" define="USE_SPECULAR_MAP"/><required_texture name="aoTex" define="USE_AO"/><shader effect="model"/><uniform name="effectSettings" value="1.0 50.0 0.0"/></material>\n`;
+ files["art/materials/world_mineral_ao_glow.xml"]=`<?xml version="1.0" encoding="utf-8"?>\n<material><define name="USE_SELF_LIGHT" value="1"/><required_texture name="baseTex"/><required_texture name="normTex" define="USE_NORMAL_MAP"/><required_texture name="specTex" define="USE_SPECULAR_MAP"/><required_texture name="aoTex" define="USE_AO"/><shader effect="model"/><uniform name="effectSettings" value="1.0 50.0 0.0"/></material>\n`;
  return {files,binary,stats};
 }
 const root=path.resolve(__dirname,".."),result=buildNature(encodeDDS);
