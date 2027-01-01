@@ -9,7 +9,12 @@ function worldDaylight(ms){
  else if(t<720){phase="Noc";amount=1;}
  else{phase="Rozbřesk";amount=1-(t-720)/120;}
  const f=amount*amount*(3-2*amount);
- return {phase,light:day.map((x,i)=>x+(night[i]-x)*f),alpha:Math.round(115*f),elapsed:Math.floor(t)};
+ const light=day.map((x,i)=>x+(night[i]-x)*f);
+ // Continuous azimuth in radians; wrap only at a full revolution.
+ // Keep the low night light above the horizon (stylized moonlight).
+ light[6]=t<300 ? .18+.77*Math.sin(Math.PI*t/300) : .18-.10*f;
+ light[7]=-Math.PI+2*Math.PI*t/840;
+ return {phase,light,alpha:Math.round(115*f),elapsed:Math.floor(t)};
 }
 let g_WorldLastLightSecond=-1;
 function worldUpdateDaylight(){
