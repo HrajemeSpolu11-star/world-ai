@@ -4,6 +4,7 @@ const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"
 let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);++checks;},ok=a=>{assert.ok(a);++checks;};
 function Trigger(){};const trigger=new Trigger(),entities=new Map();let next=1;const add=(name,hp=25)=>{const id=next++;entities.set(id,{name,hp});return id;};
 const name=id=>entities.get(id)?.name,live=(id,n,owner)=>owner===0&&name(id)===n;
+trigger.WorldEcologyName=name;trigger.WorldEcologyLive=live;trigger.WorldGrowthGetProfile=n=>growth.profiles[n];
 const Engine={ReadJSONFile:()=>config,QueryInterface:(id,i)=>id===0?{ExecuteQueryAroundPos:()=>[...entities.keys()]}:i==="Health"?{GetHitpoints:()=>entities.get(id)?.hp}:i==="Position"?{GetPosition2D:()=>({x:10,y:10})}:null};
 const context={Engine,Trigger,SYSTEM_ENTITY:0,INVALID_ENTITY:0,IID_RangeManager:"RangeManager",IID_Health:"Health",IID_Position:"Position",WorldEcologyName:name,WorldEcologyLive:live,g_WorldGrowthProfiles:growth.profiles,ChangeEntityTemplate:(id,n)=>{if(!entities.has(id))return 0;entities.delete(id);return add(n);}};
 vm.createContext(context);vm.runInContext(read("maps/random/world_living_nature_triggers.js"),context);

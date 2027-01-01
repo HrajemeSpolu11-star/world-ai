@@ -56,6 +56,9 @@ function WorldEcologyNotice(player, message)
   "players": [player], "message": message, "translateMessage": false
  });
 }
+// Explicit cross-script interface; local helpers remain private to this script.
+Trigger.prototype.WorldEcologyName = WorldEcologyName;
+Trigger.prototype.WorldEcologyLive = WorldEcologyLive;
 Trigger.prototype.WorldEcologyInit = function()
 {
  if (this.worldEcology)
@@ -76,7 +79,7 @@ Trigger.prototype.WorldEcologyInit = function()
 };
 Trigger.prototype.WorldEcologyQueueGrowth = function(id, name, now)
 {
- const profile = g_WorldGrowthProfiles[name];
+ const profile = this.WorldGrowthGetProfile(name);
  if (!profile || !this.worldGrowthQueue)
   return false;
  if (!this.worldGrowthQueue.some(item => item.id === id))
@@ -159,7 +162,7 @@ Trigger.prototype.WorldEcologyPlant = function(now)
   if (rm.ExecuteQueryAroundPos(position.GetPosition2D(),0,2,owners,IID_Position,false).some(other => other !== id))
    continue;
   const seed = g_WorldEcology.trees[record.species].seed;
-  if (!this.worldGrowthQueue || !g_WorldGrowthProfiles[seed])
+  if (!this.worldGrowthQueue || !this.WorldGrowthGetProfile(seed))
    continue;
   const planted = ChangeEntityTemplate(id, seed);
   if (planted === INVALID_ENTITY)

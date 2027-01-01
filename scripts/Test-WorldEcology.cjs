@@ -3,7 +3,7 @@ const assert=require("node:assert/strict"), fs=require("node:fs"),vm=require("no
 const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),config=JSON.parse(read("simulation/data/world/ecology.json")),growth=JSON.parse(read("simulation/data/world/tree-growth.json"));
 let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);++checks;},ok=a=>{assert.ok(a);++checks;};
 const entities=new Map(),notices=[],registrations=[];let next=100,now=0;
-function Trigger(){};const trigger=new Trigger();trigger.RegisterTrigger=(...a)=>registrations.push(a);
+function Trigger(){};const trigger=new Trigger();trigger.RegisterTrigger=(...a)=>registrations.push(a);trigger.WorldGrowthGetProfile=name=>growth.profiles[name];
 const sys={Trigger:trigger,Timer:{GetTime:()=>now},RangeManager:{GetEntitiesByPlayer:p=>[...entities].filter(([,e])=>e.owner===p).map(([id])=>id),ExecuteQueryAroundPos:()=>[]},TerritoryManager:{GetOwner:()=>0},PlayerManager:{GetNumPlayers:()=>3},TemplateManager:{GetCurrentTemplateName:id=>entities.get(id)?.name},GuiInterface:{PushNotification:n=>notices.push(n)}};
 const add=(name,owner=0)=>{const id=next++;entities.set(id,{name,owner,x:100,z:100});return id;};
 const Engine={ReadJSONFile:()=>config,AddEntity:name=>add(name,-1),DestroyEntity:id=>entities.delete(id),QueryInterface:(id,i)=>{if(id===0)return sys[i];const e=entities.get(id);if(!e)return null;return {Position:{IsInWorld:()=>true,GetPosition2D:()=>({x:e.x,y:e.z}),JumpTo:(x,z)=>Object.assign(e,{x,z}),MoveOutOfWorld:()=>{}},Ownership:{GetOwner:()=>e.owner,SetOwner:o=>e.owner=o},Obstruction:{CheckFoundation:()=>e.blocked?"fail_terrain_class":"success"},ResourceSupply:{GetNumGatherers:()=>e.gatherers||0}}[i];}};

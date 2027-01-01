@@ -13,9 +13,9 @@ Trigger.prototype.WorldLivingNatureInit=function(ids,now)
  if(this.worldLivingNature)
   return;
  const config=g_WorldLivingNature;
- this.worldLivingNature={grass:{},grassCursor:0,deerCursor:0,deerBaseline:ids.filter(id=>WorldEcologyName(id)===config.deer.template).length,nextGrass:now+config.grass.spreadMs,nextDeer:now+config.deer.spreadMs};
+ this.worldLivingNature={grass:{},grassCursor:0,deerCursor:0,deerBaseline:ids.filter(id=>this.WorldEcologyName(id)===config.deer.template).length,nextGrass:now+config.grass.spreadMs,nextDeer:now+config.deer.spreadMs};
  for(const id of ids)
-  this.WorldLivingNatureMature(id,WorldEcologyName(id),now);
+  this.WorldLivingNatureMature(id,this.WorldEcologyName(id),now);
 };
 Trigger.prototype.WorldLivingNatureMature=function(id,name,now)
 {
@@ -30,7 +30,7 @@ Trigger.prototype.WorldLivingGrassAge=function(now)
  for(const key of Object.keys(state.grass).sort((a,b)=>+a-+b))
  {
   const id=+key,entry=state.grass[key];
-  if(!WorldEcologyLive(id,entry.name,0))
+  if(!this.WorldEcologyLive(id,entry.name,0))
   {
    delete state.grass[key];
    continue;
@@ -39,7 +39,7 @@ Trigger.prototype.WorldLivingGrassAge=function(now)
    continue;
   ++attempted;
   const young=g_WorldGrassAdult[entry.name];
-  if(!young||!this.worldGrowthQueue||!g_WorldGrowthProfiles[young])
+  if(!young||!this.worldGrowthQueue||!this.WorldGrowthGetProfile(young))
    continue;
   const child=ChangeEntityTemplate(id,young);
   if(child===INVALID_ENTITY)
@@ -65,7 +65,7 @@ Trigger.prototype.WorldLivingGrassSpread=function(ids,names,now)
   return;
  for(let i=0;i<Math.min(config.maxChecks,parents.length);i++)
  {
-  const parent=parents[state.grassCursor++%parents.length],young=g_WorldGrassAdult[WorldEcologyName(parent)];
+  const parent=parents[state.grassCursor++%parents.length],young=g_WorldGrassAdult[this.WorldEcologyName(parent)];
   if(!young)
    continue;
   const child=this.WorldEcologySpawn(parent,young,state.grassCursor);
@@ -85,7 +85,7 @@ Trigger.prototype.WorldLivingDeerSpread=function(ids,names,now)
  const population=ids.filter((id,i)=>names[i]===config.template);
  if(population.length>=state.deerBaseline+config.maxExtra||population.length<2)
   return;
- const healthy=id=>WorldEcologyLive(id,config.template,0)&&Engine.QueryInterface(id,IID_Health)?.GetHitpoints()>=config.minHealth;
+ const healthy=id=>this.WorldEcologyLive(id,config.template,0)&&Engine.QueryInterface(id,IID_Health)?.GetHitpoints()>=config.minHealth;
  const parents=population.filter(healthy);
  if(parents.length<2)
   return;

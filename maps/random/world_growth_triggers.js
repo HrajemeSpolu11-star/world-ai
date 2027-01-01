@@ -1,5 +1,9 @@
 // WORLD growth: one serialized scheduler for the young trees on this map.
 const g_WorldGrowthProfiles=Engine.ReadJSONFile("simulation/data/world/tree-growth.json").profiles;
+// R28 compiles each map script as a separate strict function. Share only prototype methods.
+Trigger.prototype.WorldGrowthGetProfile=function(name){
+ return g_WorldGrowthProfiles[name];
+};
 Trigger.prototype.WorldGrowthInit=function(){
  if(this.worldGrowthQueue)return;
  const tm=Engine.QueryInterface(SYSTEM_ENTITY,IID_TemplateManager),rm=Engine.QueryInterface(SYSTEM_ENTITY,IID_RangeManager),now=Engine.QueryInterface(SYSTEM_ENTITY,IID_Timer).GetTime();

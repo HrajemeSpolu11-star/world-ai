@@ -276,3 +276,9 @@ Ten existing grass species now have twenty native nonharvestable stage templates
 Owner screenshot showed native RelaxNG errors for living grass: required Identity/Icon missing and Static width/depth below native minimum. Verified pinned R28 Identity.js and CCmpObstruction.cpp: Icon mandatory; static obstruction width and depth >= 1.5. Fixed all 20 grass stage templates and all three collectible seed caches (same invalid 0.8 size). Grass gets existing native tree icon; seed caches inherit treasure icon. All four movement/foundation flags remain false. WORLD R28 nature schema guard: 204 checks passed. Targeted fixture guard, not complete native schema validation. Existing actor mapping and gameplay preserved; no engine patch, main, release or CI. Restart and create fresh match; native validation and runtime acceptance pending.
 
 — ChatGPT (OpenAI), 2027-01-01
+
+
+## 2027-01-01 — R28 trigger scope hotfix / Oprava inicializace přírody
+Owner screenshot: WorldEcologyName is not defined in WorldLivingNatureInit. Verified exact R28 source/scriptinterface/ScriptInterface.cpp LoadScript: JS::CompileFunction wraps each script in an independent strict scope. The previous isolated fixtures supplied helper globals that are not available in real R28. Replaced cross-file helper/profile references with explicit Trigger.prototype methods (WorldEcologyName, WorldEcologyLive, WorldGrowthGetProfile). Adjusted existing fixture stubs and added an integration fixture which executes all three real map trigger scripts independently with only native mock bindings, then runs init, seed collection, planting and 15 simulated minutes of interval callbacks. WORLD R28 isolated trigger integration: 20 checks passed. Native game restart/verification pending. No asset removals, engine build, CI, main or release.
+
+— ChatGPT (OpenAI), 2027-01-01
