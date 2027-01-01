@@ -133,14 +133,17 @@
   "placement": {
     "map": "maps/random/world_green_valley.js",
     "library": "maps/random/world_vegetation/crystals.js",
-    "kind": "decorative",
+    "kind": "native metal.crystal deposits",
     "at192": {
-      "single": 30,
+      "single": 0,
       "cluster": 18,
-      "starterPerFounder": 4
+      "starterPerFounder": 2
     },
-    "hardCapGlobal": 90,
-    "starterRadiusTiles": 13
+    "hardCapGlobal": 30,
+    "starterRadiusTiles": 13,
+    "unlock": "phase_kingdom",
+    "amount": 450,
+    "maxGatherers": 6
   },
   "files": [
     "art/meshes/world/crystal_turquoise_single.dae",
