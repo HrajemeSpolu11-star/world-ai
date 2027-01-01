@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1"><group><variant name="tree_pine_medium" frequency="1"><mesh>world/tree_pine_medium.dae</mesh><textures><texture file="world/ancient_tree_base.dds" name="baseTex"/><texture file="default_norm.png" name="normTex"/><texture file="world/ancient_tree_spec.dds" name="specTex"/></textures></variant></group><material>no_trans_norm_spec.xml</material></actor>

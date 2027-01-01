@@ -8,6 +8,9 @@
       "multiplayer"
     ],
     "SupportedBiomes": "generic/temperate",
-    "CircularMap": true
+    "CircularMap": true,
+    "TriggerScripts": [
+      "random/world_growth_triggers.js"
+    ]
   }
 }

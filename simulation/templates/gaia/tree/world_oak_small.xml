@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="gaia/tree/oak"><Identity><SpecificName>Dub</SpecificName><GenericName>Malý strom</GenericName><Tooltip>Malý strom — 35 dřeva</Tooltip></Identity><Footprint><Circle radius="0.65"/><Height>3.6</Height></Footprint><ResourceSupply><Max>35</Max><MaxGatherers>3</MaxGatherers></ResourceSupply><VisualActor><Actor>world/tree_oak_small.xml</Actor></VisualActor></Entity>

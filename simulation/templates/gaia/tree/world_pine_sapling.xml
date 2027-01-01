@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="gaia/tree/pine"><Identity><SpecificName>Borovice</SpecificName><GenericName>Sazenice</GenericName><Tooltip>Sazenice — 8 dřeva</Tooltip></Identity><Footprint><Circle radius="0.35"/><Height>1.55</Height></Footprint><ResourceSupply><Max>8</Max><MaxGatherers>2</MaxGatherers></ResourceSupply><VisualActor><Actor>world/tree_pine_sapling.xml</Actor></VisualActor></Entity>

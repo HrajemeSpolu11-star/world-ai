@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="gaia/tree/pine"><Identity><SpecificName>Borovice</SpecificName><GenericName>Středně vzrostlý strom</GenericName><Tooltip>Středně vzrostlý strom — 90 dřeva</Tooltip></Identity><Footprint><Circle radius="1.35"/><Height>7.5</Height></Footprint><ResourceSupply><Max>90</Max><MaxGatherers>5</MaxGatherers></ResourceSupply><VisualActor><Actor>world/tree_pine_medium.xml</Actor></VisualActor></Entity>

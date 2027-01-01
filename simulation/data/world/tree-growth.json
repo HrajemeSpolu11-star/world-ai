@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "species": [
+    {
+      "id": "oak",
+      "name": "Dub",
+      "parent": "gaia/tree/oak",
+      "adult": 200,
+      "fruit": false
+    },
+    {
+      "id": "pine",
+      "name": "Borovice",
+      "parent": "gaia/tree/pine",
+      "adult": 200,
+      "fruit": false
+    },
+    {
+      "id": "apple",
+      "name": "Jabloň",
+      "parent": "gaia/fruit/apple",
+      "adult": 400,
+      "fruit": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "seed",
+      "cs": "Semínko",
+      "height": 0.42,
+      "amount": 0,
+      "ms": 60000
+    },
+    {
+      "id": "sapling",
+      "cs": "Sazenice",
+      "height": 1.55,
+      "amount": 8,
+      "ms": 120000
+    },
+    {
+      "id": "small",
+      "cs": "Malý strom",
+      "height": 3.6,
+      "amount": 35,
+      "ms": 180000
+    },
+    {
+      "id": "medium",
+      "cs": "Středně vzrostlý strom",
+      "height": 7.5,
+      "amount": 90,
+      "ms": 240000
+    },
+    {
+      "id": "adult",
+      "cs": "Vzrostlý strom",
+      "height": 14,
+      "ms": 0
+    }
+  ],
+  "profiles": {
+    "gaia/tree/world_oak_seed": {
+      "next": "gaia/tree/world_oak_sapling",
+      "ms": 60000
+    },
+    "gaia/tree/world_oak_sapling": {
+      "next": "gaia/tree/world_oak_small",
+      "ms": 120000
+    },
+    "gaia/tree/world_oak_small": {
+      "next": "gaia/tree/world_oak_medium",
+      "ms": 180000
+    },
+    "gaia/tree/world_oak_medium": {
+      "next": "gaia/tree/oak",
+      "ms": 240000
+    },
+    "gaia/tree/world_pine_seed": {
+      "next": "gaia/tree/world_pine_sapling",
+      "ms": 60000
+    },
+    "gaia/tree/world_pine_sapling": {
+      "next": "gaia/tree/world_pine_small",
+      "ms": 120000
+    },
+    "gaia/tree/world_pine_small": {
+      "next": "gaia/tree/world_pine_medium",
+      "ms": 180000
+    },
+    "gaia/tree/world_pine_medium": {
+      "next": "gaia/tree/pine",
+      "ms": 240000
+    },
+    "gaia/tree/world_apple_seed": {
+      "next": "gaia/tree/world_apple_sapling",
+      "ms": 60000
+    },
+    "gaia/tree/world_apple_sapling": {
+      "next": "gaia/tree/world_apple_small",
+      "ms": 120000
+    },
+    "gaia/tree/world_apple_small": {
+      "next": "gaia/tree/world_apple_medium",
+      "ms": 180000
+    },
+    "gaia/tree/world_apple_medium": {
+      "next": "gaia/fruit/apple",
+      "ms": 240000
+    }
+  }
+}

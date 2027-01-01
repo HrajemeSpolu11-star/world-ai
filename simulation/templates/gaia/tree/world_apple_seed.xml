@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="gaia/fruit/apple"><Identity><SpecificName>Jabloň</SpecificName><GenericName>Semínko</GenericName><Tooltip>Semínko — zatím netěžitelné</Tooltip></Identity><Footprint><Circle radius="0.35"/><Height>0.42</Height></Footprint><ResourceSupply disable=""/><VisualActor><Actor>world/tree_apple_seed.xml</Actor></VisualActor></Entity>

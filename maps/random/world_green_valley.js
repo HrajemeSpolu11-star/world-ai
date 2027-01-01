@@ -154,6 +154,7 @@ export function* generateMap(mapSettings)
         "gaia/fruit/world_apple_fertile", gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
         forest, scatteredCount);
+    placeWorldYoungTrees({player,resources,water,forest,hills,rock,metal,food}, size);
     // Each grass species receives its own budget and habitat; no extra group capacity.
     placeWorldGrass({player,resources,water,forest,hills,rock,metal,food},
         worldGrassBudget(size), settlementPlacement.playerPosition);

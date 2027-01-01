@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="gaia/fruit/apple"><Identity><SpecificName>Jabloň</SpecificName><GenericName>Sazenice</GenericName><Tooltip>Sazenice — zatím netěžitelné</Tooltip></Identity><Footprint><Circle radius="0.35"/><Height>1.55</Height></Footprint><ResourceSupply disable=""/><VisualActor><Actor>world/tree_apple_sapling.xml</Actor></VisualActor></Entity>

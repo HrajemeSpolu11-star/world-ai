@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "stats": {
+    "tree_oak_seed": {
+      "triangles": 26,
+      "height": 0.42,
+      "amount": 0
+    },
+    "tree_oak_sapling": {
+      "triangles": 110,
+      "height": 1.55,
+      "amount": 8
+    },
+    "tree_oak_small": {
+      "triangles": 158,
+      "height": 3.6,
+      "amount": 35
+    },
+    "tree_oak_medium": {
+      "triangles": 206,
+      "height": 7.5,
+      "amount": 90
+    },
+    "tree_pine_seed": {
+      "triangles": 26,
+      "height": 0.42,
+      "amount": 0
+    },
+    "tree_pine_sapling": {
+      "triangles": 72,
+      "height": 1.55,
+      "amount": 8
+    },
+    "tree_pine_small": {
+      "triangles": 88,
+      "height": 3.6,
+      "amount": 35
+    },
+    "tree_pine_medium": {
+      "triangles": 104,
+      "height": 7.5,
+      "amount": 90
+    },
+    "tree_apple_seed": {
+      "triangles": 26,
+      "height": 0.42,
+      "amount": 0
+    },
+    "tree_apple_sapling": {
+      "triangles": 110,
+      "height": 1.55,
+      "amount": 0
+    },
+    "tree_apple_small": {
+      "triangles": 158,
+      "height": 3.6,
+      "amount": 35
+    },
+    "tree_apple_medium": {
+      "triangles": 206,
+      "height": 7.5,
+      "amount": 90
+    }
+  },
+  "profileCount": 12,
+  "intervalMs": 5000,
+  "batchLimit": 24,
+  "adult": "native species; mature only; no automatic seed production yet"
+}
