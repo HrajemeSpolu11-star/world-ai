@@ -29,6 +29,7 @@ for(const [klass,method] of [[MatchSettingsDialog,"toggle"],[Chat,"openPage"]]){
 function worldApplySessionPresentation(){
     if(!worldSoloSession())return;
     worldUpdateAgeLabel();
+    worldUpdateDaylight();
     for(const name of ["buildLabel","viewPlayer","observerText","optionFollowPlayer","matchSettingsButton","flareButton","chatPanel"]){
         const obj=Engine.GetGUIObjectByName(name);
         if(obj)obj.hidden=true;

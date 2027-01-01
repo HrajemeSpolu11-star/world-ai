@@ -46,7 +46,7 @@ function createWorldMeadowSampler(size, seed)
 export function* generateMap(mapSettings)
 {
     setBiome("generic/temperate");
-    applyWorldDusk();
+    applyWorldDaylight();
     // Keep R28 biome entities/environment but use our own cohesive terrain family.
     const terrain = {
         ...g_Terrains,

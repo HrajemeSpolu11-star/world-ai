@@ -14,6 +14,7 @@
 	<include>session/setup.xml</include>
 	<include>session/sprites.xml</include>
 	<include>session/styles.xml</include>
+	<include>world/daylight-overlay.xml</include>
 	<include>session/session.xml</include>
 	<include>world/session-policy.xml</include>
 </page>

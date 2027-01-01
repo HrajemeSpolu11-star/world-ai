@@ -18,3 +18,15 @@ function applyWorldDusk()
     setPPEffect("hdr");
     setPPBloom(0.65);
 }
+
+// Day baseline for the presentation clock, including stock R28 fallback.
+function applyWorldDaylight(){
+ applyWorldDusk();
+ setSunColor(.94,.88,.76);
+ setSunElevation(.82);
+ setAmbientColor(.44,.49,.56);
+ setFogColor(.50,.56,.65);
+ setFogFactor(.08);
+ setFogThickness(.12);
+ setPPBloom(.72);
+}
