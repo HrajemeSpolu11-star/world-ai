@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1"><group><variant name="ancient_tree_trunk" frequency="1"><mesh>world/ancient_tree_trunk.dae</mesh><textures><texture file="world/ancient_tree_base.dds" name="baseTex"/><texture file="default_norm.png" name="normTex"/><texture file="world/ancient_tree_spec.dds" name="specTex"/></textures><props><prop actor="world/ancient_tree_limbs.xml" attachpoint="root"/><prop actor="world/ancient_tree_crown.xml" attachpoint="root"/></props></variant></group><material>world_crystal_glow.xml</material></actor>

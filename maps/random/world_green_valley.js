@@ -121,6 +121,7 @@ export function* generateMap(mapSettings)
     });
     yield 35;
 
+    placeWorldAncientTree(lakeCenter, lakeRadius, player, resources, water);
     g_Map.log("World: rolling terrain and woodland");
     createBumps(avoidClasses(player, 20, water, 10, resources, 4));
     createHills([terrain.cliff, terrain.cliff, terrain.hill],

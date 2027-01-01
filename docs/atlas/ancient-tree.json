@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "stats": {
+    "ancient_tree_trunk": {
+      "triangles": 4544,
+      "bounds": [
+        [
+          -6.867,
+          6.741
+        ],
+        [
+          -6.913,
+          6.584
+        ],
+        [
+          -0.3,
+          31
+        ]
+      ]
+    },
+    "ancient_tree_limbs": {
+      "triangles": 1782,
+      "bounds": [
+        [
+          -14.576,
+          13.715
+        ],
+        [
+          -13.794,
+          14.405
+        ],
+        [
+          -0.326,
+          36.647
+        ]
+      ]
+    },
+    "ancient_tree_crown": {
+      "triangles": 1776,
+      "bounds": [
+        [
+          -17.989,
+          16.591
+        ],
+        [
+          -15.953,
+          15.702
+        ],
+        [
+          27.9,
+          40.1
+        ]
+      ]
+    }
+  },
+  "placement": "one neutral protected landmark near lake, site reserved before forest placement",
+  "textureSize": 512,
+  "face": "sculpted trunk radius relief and bark texture, not an image plane"
+}

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_gaia_tree"><Identity><GenericName>Legendary World Tree</GenericName><SpecificName>Prastrom</SpecificName><Tooltip>Unique ancient guardian of the valley. Cannot be harvested.</Tooltip></Identity><Footprint><Circle radius="7"/><Height>40</Height></Footprint><Obstruction><Static width="12" depth="12"/><DeleteUponConstruction>false</DeleteUponConstruction></Obstruction><ResourceSupply disable=""/><StatusBars disable=""/><VisualActor><Actor>world/ancient_tree_trunk.xml</Actor></VisualActor></Entity>
