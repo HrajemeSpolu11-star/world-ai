@@ -38,3 +38,6 @@ Na výslovný pokyn vlastníka byly vytvořeny skutečné herní assety tří ex
 
 
 2027-01-01: globalscripts/Technologies.js and simulation/templates/template_structure_civic_civil_centre.xml are adapted from pinned 0 A.D. R28 a2cae4d6, Wildfire Games and contributors, under GPL-2.0-or-later code terms. Retain upstream attribution and license. Original phase ordering preserved as UnravelPhasesR28; WORLD extends it for the longer chain. Native game technology JSON remains unchanged; new definitions are WORLD additions.
+
+
+2027-01-01: Native R28 files adapted for growth labels and crystal mining: simulation/templates/gaia/tree/oak.xml, pine.xml, simulation/templates/gaia/fruit/apple.xml, simulation/components/ResourceGatherer.js, simulation/data/resources/metal.json, gui/session/unit_actions.js, simulation/ai/common-api/entity.js. Original Wildfire Games and contributors, GPL-2.0-or-later code terms; retain license/attribution. New procedural meshes and atlases are original WORLD assets. No upstream mesh or binary copied.
