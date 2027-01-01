@@ -10,7 +10,8 @@
     "SupportedBiomes": "generic/temperate",
     "CircularMap": true,
     "TriggerScripts": [
-      "random/world_growth_triggers.js"
+      "random/world_growth_triggers.js",
+      "random/world_ecology_triggers.js"
     ]
   }
 }

@@ -1,0 +1,24 @@
+// Run with node scripts/Test-WorldEcology.cjs; native simulation is mocked.
+const assert=require("node:assert/strict"), fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),config=JSON.parse(read("simulation/data/world/ecology.json")),growth=JSON.parse(read("simulation/data/world/tree-growth.json"));
+let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);++checks;},ok=a=>{assert.ok(a);++checks;};
+const entities=new Map(),notices=[],registrations=[];let next=100,now=0;
+function Trigger(){};const trigger=new Trigger();trigger.RegisterTrigger=(...a)=>registrations.push(a);
+const sys={Trigger:trigger,Timer:{GetTime:()=>now},RangeManager:{GetEntitiesByPlayer:p=>[...entities].filter(([,e])=>e.owner===p).map(([id])=>id),ExecuteQueryAroundPos:()=>[]},TerritoryManager:{GetOwner:()=>0},PlayerManager:{GetNumPlayers:()=>3},TemplateManager:{GetCurrentTemplateName:id=>entities.get(id)?.name},GuiInterface:{PushNotification:n=>notices.push(n)}};
+const add=(name,owner=0)=>{const id=next++;entities.set(id,{name,owner,x:100,z:100});return id;};
+const Engine={ReadJSONFile:()=>config,AddEntity:name=>add(name,-1),DestroyEntity:id=>entities.delete(id),QueryInterface:(id,i)=>{if(id===0)return sys[i];const e=entities.get(id);if(!e)return null;return {Position:{IsInWorld:()=>true,GetPosition2D:()=>({x:e.x,y:e.z}),JumpTo:(x,z)=>Object.assign(e,{x,z})},Ownership:{GetOwner:()=>e.owner,SetOwner:o=>e.owner=o},Obstruction:{CheckFoundation:()=>e.blocked?"fail_terrain_class":"success"},ResourceSupply:{GetNumGatherers:()=>e.gatherers||0}}[i];}};
+const context={Engine,Trigger,SYSTEM_ENTITY:0,INVALID_ENTITY:0,g_WorldGrowthProfiles:growth.profiles,ChangeEntityTemplate:(id,name)=>{const e=entities.get(id);if(!e)return 0;const result=add(name,e.owner);entities.delete(id);return result;}};
+for(const name of ["Trigger","Timer","RangeManager","TerritoryManager","PlayerManager","TemplateManager","GuiInterface","Position","Ownership","Obstruction","ResourceSupply"])context["IID_"+name]=name;
+vm.createContext(context);vm.runInContext(read("maps/random/world_ecology_triggers.js"),context);
+eq(registrations.length,4);for(const s of Object.values(config.trees)){add(s.adult);ok(growth.profiles[s.seed]);ok(read("simulation/templates/"+s.cache+".xml").includes("Treasure"));ok(read("simulation/templates/"+s.planting+".xml").includes("WorldPlanting"));}
+for(const [adult,young] of Object.entries(config.berries)){add(adult);eq(growth.profiles[young].next,adult);ok(read("simulation/templates/"+young+".xml").includes("<Max>20</Max>"));}
+trigger.worldGrowthQueue=[];trigger.WorldEcologyInit();eq(trigger.worldEcology.baseline.trees,3);eq(trigger.worldEcology.baseline.bushes,5);const state=trigger.worldEcology;
+eq(context.WorldEcologyCredit(state,1,"oak",-1),false);eq(context.WorldEcologyCredit(state,0,"oak",1),false);eq(context.WorldEcologyCredit(state,1,"unknown",1),false);
+const oak=config.trees.oak,cache=add(oak.cache);state.caches[cache]={species:"oak",due:100};trigger.WorldEcologyCollect({player:1,treasure:cache});trigger.WorldEcologyCollect({player:1,treasure:cache});eq(state.stock[1].oak,1);eq(state.caches[cache],undefined);
+const p=add(oak.planting,1);trigger.WorldEcologyBuilt({building:p});trigger.WorldEcologyPlant(0);eq(state.stock[1].oak,0);eq(entities.has(p),false);eq(trigger.worldGrowthQueue.length,1);eq(entities.get(trigger.worldGrowthQueue[0].id).owner,0);
+const p2=add(oak.planting,1);trigger.WorldEcologyBuilt({building:p2});trigger.WorldEcologyPlant(0);ok(entities.has(p2));ok(state.planting[p2].notified);context.WorldEcologyCredit(state,2,"oak",1);trigger.WorldEcologyPlant(0);ok(entities.has(p2));context.WorldEcologyCredit(state,1,"oak",1);trigger.WorldEcologyPlant(0);eq(entities.has(p2),false);eq(state.stock[2].oak,1);
+const adult=add(oak.adult);trigger.WorldEcologyMature(adult,oak.adult,0);const due=state.mature[adult].due;entities.get(adult).gatherers=1;trigger.WorldEcologyLifecycle(due);ok(entities.has(adult));entities.get(adult).gatherers=0;trigger.WorldEcologyLifecycle(due+15000);eq(entities.has(adult),false);const stump=+Object.keys(state.stumps)[0];eq(entities.get(stump).name,"gaia/tree/world_stump");trigger.WorldEcologyLifecycle(due+15000+config.stumpLifetimeMs);eq(entities.has(stump),false);
+for(let i=1;i<=12;i++){now=i*config.spreadMs;trigger.WorldEcologySpread(now);}
+ok(trigger.worldGrowthQueue.length>2);ok(Object.keys(state.caches).length>0);ok(Object.keys(state.caches).length<=config.maxCaches);ok(trigger.worldGrowthQueue.some(x=>x.name.includes("berry")));
+const before=entities.size;sys.TerritoryManager.GetOwner=()=>1;eq(trigger.WorldEcologySpawn([...entities.keys()][0],oak.seed,1),0);eq(entities.size,before);
+console.log("WORLD ecology: "+checks+" fixture checks passed");

@@ -41,3 +41,6 @@ Na výslovný pokyn vlastníka byly vytvořeny skutečné herní assety tří ex
 
 
 2027-01-01: Native R28 files adapted for growth labels and crystal mining: simulation/templates/gaia/tree/oak.xml, pine.xml, simulation/templates/gaia/fruit/apple.xml, simulation/components/ResourceGatherer.js, simulation/data/resources/metal.json, gui/session/unit_actions.js, simulation/ai/common-api/entity.js. Original Wildfire Games and contributors, GPL-2.0-or-later code terms; retain license/attribution. New procedural meshes and atlases are original WORLD assets. No upstream mesh or binary copied.
+
+
+2027-01-01 — Native `simulation/templates/mixins/builder.xml` adapted from 0 A.D. R28 a2cae4d6, adding three WORLD planting templates; original upstream licensing and notices apply. New ecology scripts, stump and templates are WORLD project additions.

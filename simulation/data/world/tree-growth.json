@@ -107,6 +107,26 @@
     "gaia/tree/world_apple_medium": {
       "next": "gaia/fruit/apple",
       "ms": 240000
+    },
+    "gaia/fruit/world_berry_01_young": {
+      "next": "gaia/fruit/berry_01",
+      "ms": 120000
+    },
+    "gaia/fruit/world_berry_02_young": {
+      "next": "gaia/fruit/berry_02",
+      "ms": 120000
+    },
+    "gaia/fruit/world_berry_03_young": {
+      "next": "gaia/fruit/berry_03",
+      "ms": 120000
+    },
+    "gaia/fruit/world_berry_04_young": {
+      "next": "gaia/fruit/berry_04",
+      "ms": 120000
+    },
+    "gaia/fruit/world_berry_05_young": {
+      "next": "gaia/fruit/berry_05",
+      "ms": 120000
     }
   }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure">
+  <BuildRestrictions><Category>WorldPlanting</Category><Territory>own</Territory></BuildRestrictions>
+  <Cost><BuildTime>5</BuildTime><Resources><food>5</food></Resources></Cost>
+  <Footprint><Circle radius="1"/><Height>0.42</Height></Footprint>
+  <Health><Max>20</Max><DeathType>vanish</DeathType></Health>
+  <Identity><GenericName>Výsadba – Dub</GenericName><SpecificName>Dub</SpecificName><Classes datatype="tokens">-Structure WorldPlanting</Classes><VisibleClasses datatype="tokens">WorldPlanting</VisibleClasses><Icon>gaia/flora_tree_generic.png</Icon><Tooltip>Vyžaduje jedno nasbírané semeno stejného druhu a 5 jídla. Bez semene čeká na jeho získání.</Tooltip></Identity>
+  <Capturable disable=""/><TerritoryDecay disable=""/><RallyPoint disable=""/><RallyPointRenderer disable=""/>
+  <Obstruction><Static width="2.0" depth="2.0"/></Obstruction>
+  <VisualActor><Actor>world/tree_oak_seed.xml</Actor></VisualActor>
+</Entity>

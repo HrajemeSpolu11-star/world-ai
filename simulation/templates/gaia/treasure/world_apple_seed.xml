@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_gaia_treasure">
+  <Identity><GenericName>Semeno</GenericName><SpecificName>Jabloň</SpecificName><Tooltip>Sesbírej semeno pro výsadbu stromu stejného druhu.</Tooltip></Identity>
+  <Footprint replace=""><Circle radius="0.5"/><Height>0.42</Height></Footprint>
+  <Obstruction><Static width="0.8" depth="0.8"/><BlockMovement>false</BlockMovement><BlockPathfinding>false</BlockPathfinding><BlockFoundation>false</BlockFoundation><BlockConstruction>false</BlockConstruction></Obstruction>
+  <Treasure><CollectTime>1000</CollectTime></Treasure>
+  <VisualActor><Actor>world/tree_apple_seed.xml</Actor></VisualActor>
+</Entity>

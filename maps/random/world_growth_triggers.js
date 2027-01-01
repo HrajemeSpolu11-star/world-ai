@@ -25,6 +25,7 @@ Trigger.prototype.WorldGrowthTick=function(){
   const supply=Engine.QueryInterface(id,IID_ResourceSupply);
   if(supply&&deficit)supply.SetAmount(Math.max(1,supply.GetMaxAmount()-deficit));
   const next=g_WorldGrowthProfiles[p.next];if(next)q.push({id,name:p.next,due:now+next.ms});
+  else if(this.WorldEcologyMature)this.WorldEcologyMature(id,p.next,now);
   q.sort((a,b)=>a.due-b.due||a.id-b.id);
  }
 };

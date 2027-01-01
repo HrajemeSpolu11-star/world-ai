@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_gaia_tree"><Identity><GenericName>Pařez</GenericName><SpecificName>Odumřelý strom</SpecificName><Tooltip>Odumřelý strom – postupně se rozloží.</Tooltip></Identity><Footprint><Circle radius="1"/><Height>1.0</Height></Footprint><ResourceSupply disable=""/><Obstruction><Static width="1.6" depth="1.6"/></Obstruction><VisualActor><Actor>world/tree_stump.xml</Actor></VisualActor></Entity>

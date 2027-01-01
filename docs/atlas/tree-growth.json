@@ -62,8 +62,9 @@
       "amount": 90
     }
   },
-  "profileCount": 12,
+  "profileCount": 17,
   "intervalMs": 5000,
   "batchLimit": 24,
-  "adult": "native species; mature only; no automatic seed production yet"
+  "adult": "Native species; newly matured trees are tracked by ecology; five additional young berry profiles.",
+  "ecology": "simulation/data/world/ecology.json"
 }
