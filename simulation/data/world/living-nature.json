@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "grass": {
+    "youngMs": 45000,
+    "adultMs": 360000,
+    "adultJitterMs": 180000,
+    "spreadMs": 60000,
+    "max": 40,
+    "maxChecks": 8,
+    "species": [
+      "fine_low",
+      "fine_tall",
+      "meadow_sparse",
+      "meadow_dense",
+      "broadleaf",
+      "dry",
+      "blue_bloom",
+      "violet_bloom",
+      "arcane",
+      "forest"
+    ]
+  },
+  "deer": {
+    "template": "gaia/fauna_deer",
+    "spreadMs": 120000,
+    "maxExtra": 12,
+    "maxChecks": 8,
+    "pairRange": 28,
+    "minHealth": 20
+  }
+}

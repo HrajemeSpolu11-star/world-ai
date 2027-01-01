@@ -127,6 +127,46 @@
     "gaia/fruit/world_berry_05_young": {
       "next": "gaia/fruit/berry_05",
       "ms": 120000
+    },
+    "gaia/plant/world_grass_fine_low_young": {
+      "next": "gaia/plant/world_grass_fine_low_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_fine_tall_young": {
+      "next": "gaia/plant/world_grass_fine_tall_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_meadow_sparse_young": {
+      "next": "gaia/plant/world_grass_meadow_sparse_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_meadow_dense_young": {
+      "next": "gaia/plant/world_grass_meadow_dense_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_broadleaf_young": {
+      "next": "gaia/plant/world_grass_broadleaf_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_dry_young": {
+      "next": "gaia/plant/world_grass_dry_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_blue_bloom_young": {
+      "next": "gaia/plant/world_grass_blue_bloom_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_violet_bloom_young": {
+      "next": "gaia/plant/world_grass_violet_bloom_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_arcane_young": {
+      "next": "gaia/plant/world_grass_arcane_adult",
+      "ms": 45000
+    },
+    "gaia/plant/world_grass_forest_young": {
+      "next": "gaia/plant/world_grass_forest_adult",
+      "ms": 45000
     }
   }
 }

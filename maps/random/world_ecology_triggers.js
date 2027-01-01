@@ -71,6 +71,8 @@ Trigger.prototype.WorldEcologyInit = function()
   if (species)
    this.worldEcology.caches[id] = {species, due: now + g_WorldEcology.starterCacheLifetimeMs};
  }
+ if (this.WorldLivingNatureInit)
+  this.WorldLivingNatureInit(ids,now);
 };
 Trigger.prototype.WorldEcologyQueueGrowth = function(id, name, now)
 {
@@ -220,6 +222,8 @@ Trigger.prototype.WorldEcologySpread = function(now)
  state.nextSpread = now + g_WorldEcology.spreadMs;
  const ids = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).GetEntitiesByPlayer(0).sort((a,b) => a-b);
  const names = ids.map(WorldEcologyName), count = WorldEcologyCount(names);
+ if (this.WorldLivingNatureSurvey)
+  this.WorldLivingNatureSurvey(ids,names,now);
  const serial = state.spreadSerial++;
  const mode = serial % 3; // tree seed, collectible seed, berry
  const speciesOrder = Object.keys(g_WorldEcology.trees);

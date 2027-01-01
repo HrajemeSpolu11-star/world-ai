@@ -158,7 +158,8 @@ export function* generateMap(mapSettings)
     placeWorldStarterSeeds({player,resources,water,forest,hills,rock,metal,food}, settlementPlacement.playerPosition);
     // Each grass species receives its own budget and habitat; no extra group capacity.
     placeWorldGrass({player,resources,water,forest,hills,rock,metal,food},
-        worldGrassBudget(size), settlementPlacement.playerPosition);
+        worldGrassBudget(size)-10, settlementPlacement.playerPosition);
+    placeWorldLivingGrass({player,resources,water,forest,hills,rock,metal,food});
     createDecoration([[new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
         [Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
