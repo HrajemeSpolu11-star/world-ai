@@ -2,7 +2,7 @@
   "settings": {
     "Name": "World - Zelene udoli",
     "Script": "world_green_valley.js",
-    "Description": "WORLD fantasy strategy: establish a settlement, gather resources, build armies and develop civilization.",
+    "Description": "WORLD fantasy strategy: establish a settlement, gather resources, build armies and advance through six normal ages and one special age.",
     "Preview": "mainland.png",
     "Keywords": [
       "multiplayer"

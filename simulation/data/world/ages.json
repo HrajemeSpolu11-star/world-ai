@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "ages": [
+    {
+      "id": "phase_village",
+      "name": "Village Age",
+      "cs": "Věk vesnice"
+    },
+    {
+      "id": "phase_town",
+      "name": "Town Age",
+      "cs": "Věk města"
+    },
+    {
+      "id": "phase_city",
+      "name": "City Age",
+      "cs": "Věk velkoměsta"
+    },
+    {
+      "id": "phase_kingdom",
+      "name": "Kingdom Age",
+      "cs": "Věk království",
+      "cost": {
+        "food": 1000,
+        "wood": 800,
+        "stone": 500,
+        "metal": 500
+      },
+      "time": 90,
+      "cls": "City",
+      "count": 2,
+      "mods": [
+        {
+          "value": "ResourceGatherer/BaseSpeed",
+          "multiply": 1.15,
+          "affects": "Worker"
+        },
+        {
+          "value": "Builder/Rate",
+          "multiply": 1.15,
+          "affects": "Worker"
+        }
+      ],
+      "tooltip": "Workers gather and build 15% faster."
+    },
+    {
+      "id": "phase_empire",
+      "name": "Empire Age",
+      "cs": "Věk říše",
+      "cost": {
+        "food": 1300,
+        "wood": 1100,
+        "stone": 1000,
+        "metal": 1000
+      },
+      "time": 120,
+      "cls": "Structure",
+      "count": 18,
+      "mods": [
+        {
+          "value": "Health/Max",
+          "multiply": 1.15,
+          "affects": "Structure"
+        },
+        {
+          "value": "TerritoryInfluence/Radius",
+          "multiply": 1.1,
+          "affects": "CivCentre"
+        }
+      ],
+      "tooltip": "Structures gain 15% health and civic centers gain 10% territory radius."
+    },
+    {
+      "id": "phase_ascendant",
+      "name": "Ascendant Age",
+      "cs": "Věk rozkvětu",
+      "cost": {
+        "food": 1800,
+        "wood": 1600,
+        "stone": 1400,
+        "metal": 1600
+      },
+      "time": 150,
+      "cls": "Structure",
+      "count": 25,
+      "mods": [
+        {
+          "value": "Cost/BuildTime",
+          "multiply": 0.85,
+          "affects": "Soldier"
+        },
+        {
+          "value": "Health/Max",
+          "multiply": 1.12,
+          "affects": "Soldier"
+        }
+      ],
+      "tooltip": "Soldier training time is reduced by 15%, and soldier health increases by 12%."
+    },
+    {
+      "id": "phase_arcane",
+      "name": "Arcane Age",
+      "cs": "Magický věk",
+      "cost": {
+        "food": 2400,
+        "wood": 2000,
+        "stone": 2500,
+        "metal": 3000
+      },
+      "time": 210,
+      "cls": "Wonder",
+      "count": 1,
+      "mods": [
+        {
+          "value": "ResourceGatherer/BaseSpeed",
+          "multiply": 1.2,
+          "affects": "Worker"
+        },
+        {
+          "value": "Attack/Melee/Damage/Hack",
+          "multiply": 1.15,
+          "affects": "Soldier"
+        },
+        {
+          "value": "Attack/Ranged/Damage/Pierce",
+          "multiply": 1.15,
+          "affects": "Soldier"
+        },
+        {
+          "value": "ResourceTrickle/Rates/metal",
+          "add": 3,
+          "affects": "Wonder"
+        }
+      ],
+      "tooltip": "Special age: workers gather 20% faster, soldier hack and ranged pierce damage increase by 15%, and wonders generate 3 extra metal per resource tick."
+    }
+  ],
+  "variants": [
+    "generic",
+    "athen",
+    "pers"
+  ],
+  "special": "phase_arcane"
+}

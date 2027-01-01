@@ -1,0 +1,37 @@
+{
+  "genericName": "Ascendant Age",
+  "description": "Soldier training time is reduced by 15%, and soldier health increases by 12%.",
+  "cost": {
+    "food": 1800,
+    "wood": 1600,
+    "stone": 1400,
+    "metal": 1600
+  },
+  "requirements": {
+    "entity": {
+      "class": "Structure",
+      "number": 25
+    }
+  },
+  "requirementsTooltip": "Requires 25 completed Structure entities.",
+  "supersedes": "phase_empire_generic",
+  "replaces": [
+    "phase_ascendant"
+  ],
+  "icon": "city_phase.png",
+  "researchTime": 150,
+  "tooltip": "Soldier training time is reduced by 15%, and soldier health increases by 12%.",
+  "modifications": [
+    {
+      "value": "Cost/BuildTime",
+      "multiply": 0.85,
+      "affects": "Soldier"
+    },
+    {
+      "value": "Health/Max",
+      "multiply": 1.12,
+      "affects": "Soldier"
+    }
+  ],
+  "soundComplete": "interface/alarm/alarm_phase.xml"
+}

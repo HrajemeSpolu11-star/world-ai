@@ -1,0 +1,37 @@
+{
+  "genericName": "Empire Age",
+  "description": "Structures gain 15% health and civic centers gain 10% territory radius.",
+  "cost": {
+    "food": 1300,
+    "wood": 1100,
+    "stone": 1000,
+    "metal": 1000
+  },
+  "requirements": {
+    "entity": {
+      "class": "Structure",
+      "number": 18
+    }
+  },
+  "requirementsTooltip": "Requires 18 completed Structure entities.",
+  "supersedes": "phase_kingdom_generic",
+  "replaces": [
+    "phase_empire"
+  ],
+  "icon": "city_phase.png",
+  "researchTime": 120,
+  "tooltip": "Structures gain 15% health and civic centers gain 10% territory radius.",
+  "modifications": [
+    {
+      "value": "Health/Max",
+      "multiply": 1.15,
+      "affects": "Structure"
+    },
+    {
+      "value": "TerritoryInfluence/Radius",
+      "multiply": 1.1,
+      "affects": "CivCentre"
+    }
+  ],
+  "soundComplete": "interface/alarm/alarm_phase.xml"
+}

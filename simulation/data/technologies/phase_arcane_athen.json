@@ -1,0 +1,47 @@
+{
+  "genericName": "Arcane Age",
+  "description": "Special age: workers gather 20% faster, soldier hack and ranged pierce damage increase by 15%, and wonders generate 3 extra metal per resource tick.",
+  "cost": {
+    "food": 2400,
+    "wood": 2000,
+    "stone": 2500,
+    "metal": 3000
+  },
+  "requirements": {
+    "entity": {
+      "class": "Wonder",
+      "number": 1
+    }
+  },
+  "requirementsTooltip": "Requires 1 completed Wonder entities.",
+  "supersedes": "phase_ascendant_athen",
+  "replaces": [
+    "phase_arcane"
+  ],
+  "icon": "city_phase.png",
+  "researchTime": 210,
+  "tooltip": "Special age: workers gather 20% faster, soldier hack and ranged pierce damage increase by 15%, and wonders generate 3 extra metal per resource tick.",
+  "modifications": [
+    {
+      "value": "ResourceGatherer/BaseSpeed",
+      "multiply": 1.2,
+      "affects": "Worker"
+    },
+    {
+      "value": "Attack/Melee/Damage/Hack",
+      "multiply": 1.15,
+      "affects": "Soldier"
+    },
+    {
+      "value": "Attack/Ranged/Damage/Pierce",
+      "multiply": 1.15,
+      "affects": "Soldier"
+    },
+    {
+      "value": "ResourceTrickle/Rates/metal",
+      "add": 3,
+      "affects": "Wonder"
+    }
+  ],
+  "soundComplete": "interface/alarm/alarm_phase.xml"
+}

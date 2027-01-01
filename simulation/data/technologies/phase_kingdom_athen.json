@@ -1,0 +1,37 @@
+{
+  "genericName": "Kingdom Age",
+  "description": "Workers gather and build 15% faster.",
+  "cost": {
+    "food": 1000,
+    "wood": 800,
+    "stone": 500,
+    "metal": 500
+  },
+  "requirements": {
+    "entity": {
+      "class": "City",
+      "number": 2
+    }
+  },
+  "requirementsTooltip": "Requires 2 completed City entities.",
+  "supersedes": "phase_city_athen",
+  "replaces": [
+    "phase_kingdom"
+  ],
+  "icon": "city_phase.png",
+  "researchTime": 90,
+  "tooltip": "Workers gather and build 15% faster.",
+  "modifications": [
+    {
+      "value": "ResourceGatherer/BaseSpeed",
+      "multiply": 1.15,
+      "affects": "Worker"
+    },
+    {
+      "value": "Builder/Rate",
+      "multiply": 1.15,
+      "affects": "Worker"
+    }
+  ],
+  "soundComplete": "interface/alarm/alarm_phase.xml"
+}
