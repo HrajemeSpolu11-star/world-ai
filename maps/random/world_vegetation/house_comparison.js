@@ -1,47 +1,68 @@
-// Development-only visual comparison. Assets are optional and installed locally.
-// Native R28 RMGen coordinates are tiles; reserve both display sites before woodland.
+// Development-only visual comparison. Missing optional art must never hide the stock tower.
 function placeWorldHouseComparison(placement, player, resources, water)
 {
     const house = "gaia/world_house_preview_v2";
     const tower = "actor|structures/hellenes/scout_tower.xml";
-    if (g_MapSettings.Nomad || !Engine.TemplateExists(house))
-    {
-        g_Map.log("WORLD house comparison: optional art pack absent or nomad start; skipped");
+    if (g_MapSettings.Nomad)
         return false;
-    }
     const idx = placement.playerIDs.indexOf(1);
     if (idx < 0)
         return false;
     const start = placement.playerPosition[idx];
-    const clear = avoidClasses(player, 1, resources, 4, water, 4);
-    // Inspect native starting entities as well as tile classes. No RNG consumed.
+    const hasHouse = Engine.TemplateExists(house);
+    const clear = avoidClasses(player, 1, resources, 3, water, 4);
     const occupied = g_Map.entities.map(e => e.GetPosition2D());
-    const free = p => g_Map.validTilePassable(p, 4) && clear.allows(p) &&
-        occupied.every(q => q.distanceTo(p) >= 4);
     const center = g_Map.getCenter();
     const toward = Math.atan2(center.y - start.y, center.x - start.x);
-    for (const radius of [9, 10, 11, 12, 14, 16])
-        for (let k = 0; k < 24; ++k)
+    // Enumerate every integer tile in the 9–24 tile annulus; no random calls.
+    const offsets = [];
+    for (let x = -24; x <= 24; ++x)
+        for (let y = -24; y <= 24; ++y)
         {
-            const angle = toward + (k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2)) * Math.PI / 12;
-            const p = new Vector2D(Math.round(start.x + radius * Math.cos(angle)), Math.round(start.y + radius * Math.sin(angle)));
-            if (!free(p))
-                continue;
-            for (const side of [1, -1])
-            {
-                const q = new Vector2D(Math.round(p.x - side * 5 * Math.sin(angle)), Math.round(p.y + side * 5 * Math.cos(angle)));
-                if (!free(q) || p.distanceTo(q) < 4)
-                    continue;
-                // Both points validated; passable placement only rejects the border.
-                const facing = Math.atan2(start.x - p.x, start.y - p.y);
-                g_Map.placeEntityPassable(house, 0, p, facing);
-                g_Map.placeEntityPassable(tower, 0, q, facing);
-                for (const point of [p, q])
-                    createArea(new DiskPlacer(3, point), new TileClassPainter(resources));
-                g_Map.log("WORLD house comparison: player 1 house at " + p.x + "," + p.y + "; original tower at " + q.x + "," + q.y);
-                return true;
-            }
+            const d = x*x + y*y;
+            if (d >= 81 && d <= 576)
+                offsets.push({x,y,d,angle:Math.abs(Math.atan2(Math.sin(Math.atan2(y,x)-toward),Math.cos(Math.atan2(y,x)-toward)))});
         }
-    g_Map.log("WORLD house comparison: no clear nearby pair; skipped safely");
-    return false;
+    offsets.sort((a,b) => a.d-b.d || a.angle-b.angle || a.x-b.x || a.y-b.y);
+    const candidates = offsets.map(o => new Vector2D(Math.round(start.x+o.x),Math.round(start.y+o.y)))
+        .filter(p => g_Map.validTilePassable(p, 4) && clear.allows(p) && occupied.every(q => q.distanceTo(p) >= 4));
+    function place(name, point)
+    {
+        if (!point)
+            return false;
+        const facing = Math.atan2(start.x - point.x, start.y - point.y);
+        const entity = g_Map.placeEntityPassable(name, 0, point, facing);
+        if (!entity)
+            return false;
+        createArea(new DiskPlacer(3, point), new TileClassPainter(resources));
+        g_Map.log("WORLD house comparison: placed " + name + " at " + point.x + "," + point.y);
+        return true;
+    }
+    if (!hasHouse)
+    {
+        g_Map.log("WORLD house comparison: V2 template missing; placing original tower independently");
+        return place(tower, candidates[0]);
+    }
+    let a, b;
+    for (const p of candidates)
+    {
+        const q = candidates.find(q => q.distanceTo(p) >= 4.5 && q.distanceTo(p) <= 7);
+        if (q)
+        {
+            a = p;
+            b = q;
+            break;
+        }
+    }
+    if (!a)
+    {
+        a = candidates[0];
+        if (a)
+            b = candidates.find(q => q.distanceTo(a) >= 4.5);
+    }
+    const housePlaced = place(house, a);
+    const towerPlaced = place(tower, housePlaced ? b : (b || a));
+    if (!housePlaced || !towerPlaced)
+        g_Map.log("WORLD house comparison: incomplete, house=" + housePlaced + " tower=" + towerPlaced + " candidates=" + candidates.length);
+    return housePlaced || towerPlaced;
 }
