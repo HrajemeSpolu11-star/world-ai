@@ -113,3 +113,9 @@ Verification: generated models/texture dimensions, Git tree path/size and indexe
 Česky: Prastrom je skutečný prostorový model se sochařským reliéfem tváře, nikoli obrázek. Vždy jeden netěžitelný orientační bod při úspěšném vygenerování mapy. Běžné stromy mají pět stádií a rozdílné výnosy, mladé stromy jsou nově rozmístěné na mapě; přirozené množení a sázení jsou další etapa. Krystalové shluky jsou těžitelné až od IV. věku a zatím dávají kov. Čtrnáctiminutový cyklus na současném enginu používá vizuální filtr; skutečný pohyb slunce/stínů vyžaduje schválenou úpravu enginu. Žíly kořenů jsou výraznější. Vzhled Prastromu, skutečný průběh růstu, těžba, cyklus a výkon dosud neověřeny ve spuštěné hře. Fáze a výnosy jsou první nastavení pro vyvážení, ne finální balance.
 
 — ChatGPT (OpenAI), 2027-01-01
+
+
+## 2027-01-01 — Ecology hardening / Vyvážení a omezení ekosystému
+Added requests for three collectible starter seeds per settlement (one per species, native bounded placement, actual count depends on available area); they are registered at init and expire after 12 simulation minutes. Runtime spread alternates tree/caches/berry and rotates species independently, with category-specific cursors rather than scanning unrelated forest entities. Global active cache cap 24; each natural spread survey is still limited to one success. Unused planting markers expire after ten minutes with no seed consumed and no food refund; markers do not block movement/pathfinding while waiting, 24 markers checked per tick round-robin, max eight conversion attempts, and conversion waits for nearby units/entities to clear. Failed spawn moves out of world before deferred deletion. Native R28 treasure action, unit TreasureCollector, notification entry point and health vanish schema checked against pinned source. Actual engine runtime and save/load still untested. 
+
+— ChatGPT (OpenAI), 2027-01-01

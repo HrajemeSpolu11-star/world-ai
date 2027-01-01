@@ -63,7 +63,14 @@ Trigger.prototype.WorldEcologyInit = function()
  const rm = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
  const ids = rm.GetEntitiesByPlayer(0).sort((a,b) => a-b);
  const baseline = WorldEcologyCount(ids.map(WorldEcologyName));
- this.worldEcology = {schema: 1, baseline, stock: {}, caches: {}, mature: {}, stumps: {}, planting: {}, cursor: 0, nextSpread: WorldEcologyTime() + g_WorldEcology.spreadMs, spreadSerial: 0};
+ const now = WorldEcologyTime();
+ this.worldEcology = {schema: 1, baseline, stock: {}, caches: {}, mature: {}, stumps: {}, planting: {}, cursors: {}, plantingCursor: 0, nextSpread: now + g_WorldEcology.spreadMs, spreadSerial: 0};
+ for (const id of ids)
+ {
+  const species = g_WorldEcologyCaches[WorldEcologyName(id)];
+  if (species)
+   this.worldEcology.caches[id] = {species, due: now + g_WorldEcology.starterCacheLifetimeMs};
+ }
 };
 Trigger.prototype.WorldEcologyQueueGrowth = function(id, name, now)
 {
@@ -104,18 +111,32 @@ Trigger.prototype.WorldEcologyBuilt = function(data)
  const species = g_WorldEcology.planting[name];
  const player = Engine.QueryInterface(data.building, IID_Ownership)?.GetOwner();
  if (species && Number.isInteger(player) && player > 0)
-  state.planting[data.building] = {name, species, player, notified: false};
+  state.planting[data.building] = {name, species, player, notified: false, due: WorldEcologyTime() + g_WorldEcology.plantingWaitMs};
 };
 Trigger.prototype.WorldEcologyPlant = function(now)
 {
  const state = this.worldEcology;
  let attempted = 0;
- for (const key of Object.keys(state.planting).sort((a,b) => +a-+b))
+ const keys = Object.keys(state.planting).sort((a,b) => +a-+b);
+ if (!keys.length)
+  return;
+ const start = (state.plantingCursor || 0) % keys.length;
+ const limit = Math.min(keys.length, g_WorldEcology.maxPlantingChecksPerTick);
+ let checked = 0;
+ for (; checked < limit; ++checked)
  {
+  const key = keys[(start+checked)%keys.length];
   const id = +key, record = state.planting[key];
   if (!WorldEcologyLive(id, record.name, record.player))
   {
    delete state.planting[key];
+   continue;
+  }
+  if (record.due <= now)
+  {
+   Engine.DestroyEntity(id);
+   delete state.planting[key];
+   WorldEcologyNotice(record.player, "Nevyužitá výsadba zanikla; semeno nebylo spotřebováno.");
    continue;
   }
   if (!WorldEcologyStock(state, record.player, record.species))
@@ -129,6 +150,12 @@ Trigger.prototype.WorldEcologyPlant = function(now)
   }
   if (attempted++ >= g_WorldEcology.maxPlantingsPerTick)
    break;
+  const position = Engine.QueryInterface(id, IID_Position);
+  const pm = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager);
+  const rm = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager);
+  const owners = Array.from({length: pm.GetNumPlayers()}, (_,i) => i);
+  if (rm.ExecuteQueryAroundPos(position.GetPosition2D(),0,2,owners,IID_Position,false).some(other => other !== id))
+   continue;
   const seed = g_WorldEcology.trees[record.species].seed;
   if (!this.worldGrowthQueue || !g_WorldGrowthProfiles[seed])
    continue;
@@ -141,6 +168,7 @@ Trigger.prototype.WorldEcologyPlant = function(now)
   delete state.planting[key];
   WorldEcologyNotice(record.player, "Vysazeno: " + g_WorldEcology.trees[record.species].name + ". Zbývá semen: " + WorldEcologyStock(state, record.player, record.species));
  }
+ state.plantingCursor = (start + checked) % keys.length;
 };
 Trigger.prototype.WorldEcologySpawn = function(parent, name, serial)
 {
@@ -175,6 +203,7 @@ Trigger.prototype.WorldEcologySpawn = function(parent, name, serial)
   target.JumpTo(x,z);
   if (obstruction.CheckFoundation("building-land", false) !== "success")
   {
+   target.MoveOutOfWorld();
    Engine.DestroyEntity(id);
    continue;
   }
@@ -191,17 +220,24 @@ Trigger.prototype.WorldEcologySpread = function(now)
  state.nextSpread = now + g_WorldEcology.spreadMs;
  const ids = Engine.QueryInterface(SYSTEM_ENTITY, IID_RangeManager).GetEntitiesByPlayer(0).sort((a,b) => a-b);
  const names = ids.map(WorldEcologyName), count = WorldEcologyCount(names);
- const parents = ids.filter((id,i) => g_WorldEcologyParents[names[i]] || g_WorldEcology.berries[names[i]]);
- if (!parents.length)
-  return;
  const serial = state.spreadSerial++;
  const mode = serial % 3; // tree seed, collectible seed, berry
+ const speciesOrder = Object.keys(g_WorldEcology.trees);
+ const speciesWanted = speciesOrder[Math.floor(serial/3)%speciesOrder.length];
+ const parents = ids.filter((id,i) => mode === 2 ? !!g_WorldEcology.berries[names[i]] : g_WorldEcologyParents[names[i]] === speciesWanted);
+ if (!parents.length)
+  return;
+ const cursorKey = mode === 2 ? "berry" : mode + ":" + speciesWanted;
+ if (!state.cursors)
+  state.cursors = {};
+ if (!Number.isInteger(state.cursors[cursorKey]))
+  state.cursors[cursorKey] = 0;
  const treeAllowed = count.trees < state.baseline.trees + g_WorldEcology.maxExtraTrees;
  const berryAllowed = count.bushes < state.baseline.bushes + g_WorldEcology.maxExtraBushes;
  const cacheAllowed = Object.keys(state.caches).length < g_WorldEcology.maxCaches;
  for (let i=0;i<Math.min(parents.length,g_WorldEcology.maxCandidateParents);++i)
  {
-  const index = state.cursor++ % parents.length, parent = parents[index], name = WorldEcologyName(parent);
+  const index = state.cursors[cursorKey]++ % parents.length, parent = parents[index], name = WorldEcologyName(parent);
   const species = g_WorldEcologyParents[name];
   let next;
   if (mode === 0 && treeAllowed && species)

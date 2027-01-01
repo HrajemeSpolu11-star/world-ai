@@ -254,3 +254,9 @@ Three distinct seed caches use native Treasure collection, store actual per-play
 Česky: přirozené množení, skutečný sběr tří druhů semen do oddělené zásoby hráče a výsadba přes nativní stavební příkaz. Mladé keře dozrávají; nové dospělé stromy přirozeně odumírají a zanechávají prostorové pařezy, zatím nikoli po vytěžení. Zásoba se hlásí notifikacemi, bez samostatného trvalého HUD. Tráva zůstává dekorativní, zvířata a živé osvětlení jsou další samostatné práce. Skutečné načtení XML, UI sběru/stavby, mapa, save/load, výkon a vizuály dosud neověřeny v R28.
 
 — ChatGPT (OpenAI), 2027-01-01
+
+
+## 2027-01-01 — Ecology hardening / Vyvážení a omezení ekosystému
+Added requests for three collectible starter seeds per settlement (one per species, native bounded placement, actual count depends on available area); they are registered at init and expire after 12 simulation minutes. Runtime spread alternates tree/caches/berry and rotates species independently, with category-specific cursors rather than scanning unrelated forest entities. Global active cache cap 24; each natural spread survey is still limited to one success. Unused planting markers expire after ten minutes with no seed consumed and no food refund; markers do not block movement/pathfinding while waiting, 24 markers checked per tick round-robin, max eight conversion attempts, and conversion waits for nearby units/entities to clear. Failed spawn moves out of world before deferred deletion. Native R28 treasure action, unit TreasureCollector, notification entry point and health vanish schema checked against pinned source. Actual engine runtime and save/load still untested. 
+
+— ChatGPT (OpenAI), 2027-01-01

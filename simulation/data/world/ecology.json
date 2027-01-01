@@ -4,7 +4,7 @@
   "spreadMs": 30000,
   "maxExtraTrees": 128,
   "maxExtraBushes": 24,
-  "maxCaches": 18,
+  "maxCaches": 24,
   "cacheLifetimeMs": 240000,
   "adultLifetimeMs": 1800000,
   "adultLifetimeJitterMs": 600000,
@@ -60,5 +60,8 @@
     "gaia/fruit/berry_03": "gaia/fruit/world_berry_03_young",
     "gaia/fruit/berry_04": "gaia/fruit/world_berry_04_young",
     "gaia/fruit/berry_05": "gaia/fruit/world_berry_05_young"
-  }
+  },
+  "starterCacheLifetimeMs": 720000,
+  "maxPlantingChecksPerTick": 24,
+  "plantingWaitMs": 600000
 }
