@@ -12,3 +12,9 @@
 /gui/session/minimap/MiniMap.xml
 
 /gui/session/session.xml
+
+# Optional local comparison asset pack (never modify stock game data).
+/art/actors/world/house_preview/
+/art/meshes/world/world_house_preview_*.dae
+/art/textures/skins/world/house_preview/
+/simulation/templates/gaia/world_house_preview.xml

@@ -119,6 +119,7 @@ export function* generateMap(mapSettings)
         "Berries": { "template": gaia.fruitBush },
         "Mines": { "types": [{ "template": gaia.stoneLarge }, { "template": gaia.metalLarge }] }
     });
+    placeWorldHouseComparison(settlementPlacement, player, resources, water);
     yield 35;
 
     placeWorldAncientTree(lakeCenter, lakeRadius, player, resources, water);
