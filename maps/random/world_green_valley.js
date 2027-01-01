@@ -2,7 +2,6 @@
 Engine.LoadLibrary("rmgen");
 Engine.LoadLibrary("rmgen-common");
 Engine.LoadLibrary("rmbiome");
-Engine.LoadLibrary("world_start");
 Engine.LoadLibrary("world_vegetation");
 
 // World-space meadow color field. No angular sectors, per-tile random
@@ -107,9 +106,19 @@ export function* generateMap(mapSettings)
          new TileClassPainter(water)]);
     yield 15;
 
-    g_Map.log("World: one founder per player, no settlement");
-    const founderPlacement = playerPlacementCircle(fractionToTiles(0.30));
-    placeWorldFounders(founderPlacement, player, resources, water, gaia.stoneSmall);
+    g_Map.log("World: classic starting settlements");
+    const settlementPlacement = playerPlacementCircle(fractionToTiles(0.34));
+    placePlayerBases({
+        "PlayerPlacement": settlementPlacement,
+        "PlayerTileClass": player,
+        "BaseResourceClass": resources,
+        "Walls": false,
+        "CityPatch": { "outerTerrain": terrain.roadWild, "innerTerrain": terrain.road },
+        "StartingAnimal": { "template": gaia.startingAnimal },
+        "Trees": { "template": gaia.tree1, "count": 10 },
+        "Berries": { "template": gaia.fruitBush },
+        "Mines": { "types": [{ "template": gaia.stoneLarge }, { "template": gaia.metalLarge }] }
+    });
     yield 35;
 
     g_Map.log("World: rolling terrain and woodland");
@@ -139,14 +148,14 @@ export function* generateMap(mapSettings)
         avoidClasses(player, 15, forest, 1, water, 8, hills, 2, rock, 4, metal, 4, food, 12, resources, 5), food);
     yield 80;
 
-    // Only scattered trees receive the first property profiles. Nearby natural sources are placed separately; forests remain stock.
+    // Only scattered trees receive the first property profiles. Starting resources use the native economy; forests remain stock.
     createStragglerTrees(["gaia/tree/world_oak_dense", "gaia/tree/world_pine_light",
         "gaia/fruit/world_apple_fertile", gaia.tree4],
         avoidClasses(player, 12, forest, 5, hills, 3, water, 8, rock, 4, metal, 4, food, 3, resources, 4),
         forest, scatteredCount);
     // Each grass species receives its own budget and habitat; no extra group capacity.
     placeWorldGrass({player,resources,water,forest,hills,rock,metal,food},
-        worldGrassBudget(size), founderPlacement.playerPosition);
+        worldGrassBudget(size), settlementPlacement.playerPosition);
     createDecoration([[new SimpleObject(decor.rockMedium, 1, 2, 0, 2)]],
         [Math.round(scaleByMapSize(8, 40))],
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4));
@@ -161,8 +170,8 @@ export function* generateMap(mapSettings)
         [12, 12, 14, 8, 8, 8].map(n => Math.round(scaleByMapSize(n, n * 3))),
         avoidClasses(player, 8, forest, 1, water, 7, hills, 2, resources, 4, rock, 3, metal, 3, food, 2));
     // Independent luminous crystals, separate from tree and rock attachments.
-    placeWorldCrystals({player,resources,water,forest,hills,rock,metal,food}, size, founderPlacement.playerPosition);
-    // WORLD always starts with founders; native Nomad would add units and treasure.
+    placeWorldCrystals({player,resources,water,forest,hills,rock,metal,food}, size, settlementPlacement.playerPosition);
+    // WORLD classic mode uses civic centers and native starting units.
     yield 95;
     return g_Map;
 }

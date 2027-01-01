@@ -10,7 +10,7 @@
         <object name="worldLogo" type="image" size="18 18 100%-18 160" ghost="true" hidden="true"/>
         <object name="worldTitle" type="text" font="sans-bold-24" textcolor="228 200 140" size="10 40 100%-10 130" ghost="true">WORLD</object>
         <object type="text" style="ModernLabelText" size="12 140 100%-12 170" ghost="true">
-            <translatableAttribute id="caption">Survival</translatableAttribute>
+            <translatableAttribute id="caption">Fantasy Strategy</translatableAttribute>
         </object>
         <object size="18 190 100%-18 100%-80">
             <object name="worldContinue" type="button" style="StoneButtonFancy" size="0 0 100% 40"><translatableAttribute id="caption">Continue</translatableAttribute></object>

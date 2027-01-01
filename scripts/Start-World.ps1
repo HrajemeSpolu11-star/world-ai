@@ -25,7 +25,8 @@ if (-not $OriginalCamera) {
     # R28 command-namespace config: only this game process, no user.cfg writes.
     $gameArgs += @('-conf=view.zoom.max:145.0','-conf=view.zoom.default:100.0','-conf=view.zoom.speed.wheel:24.0')
 }
-if ($Survival) {
+if ($Survival) { throw "The survival prototype is archived. Start WORLD without -Survival for classic strategy." }
+if ($false) {
     # R28 autostart is a development path (stock autostart enables SP cheats).
     # Requires world-ai already enabled, like the standard launcher.
     $gameArgs += @('-autostart=random/world_green_valley','-autostart-players=1',

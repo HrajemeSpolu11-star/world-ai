@@ -22,13 +22,13 @@ MenuButtons.prototype.Exit.prototype.onPress = async function(){
         endGame(false);
     else resumeGame();
 };
-for(const [klass,method] of [[CivIcon,"openPage"],[DiplomacyDialog,"toggle"],[TradeDialog,"toggle"],[MatchSettingsDialog,"toggle"],[Chat,"openPage"],[GameSpeedControl,"toggle"]]){
+for(const [klass,method] of [[MatchSettingsDialog,"toggle"],[Chat,"openPage"]]){
     const original=klass.prototype[method];
     klass.prototype[method]=function(...args){if(!worldSoloSession())return original.apply(this,args);};
 }
 function worldApplySessionPresentation(){
     if(!worldSoloSession())return;
-    for(const name of ["civIcon","buildLabel","viewPlayer","observerText","optionFollowPlayer","diplomacyButton","tradeButton","matchSettingsButton","gameSpeedButton","gameSpeed","unitGroupPanel","researchStartedButtons","idleWorkerButton","totalNumberIdleWorkers","diplomacyColorsButton","flareButton","minimapBackgroundTexture","chatPanel","resource[4]","resource[0]_stats","resource[1]_stats","resource[2]_stats","resource[3]_stats"]){
+    for(const name of ["buildLabel","viewPlayer","observerText","optionFollowPlayer","matchSettingsButton","flareButton","chatPanel"]){
         const obj=Engine.GetGUIObjectByName(name);
         if(obj)obj.hidden=true;
     }

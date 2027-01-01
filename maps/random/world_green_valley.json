@@ -2,15 +2,12 @@
   "settings": {
     "Name": "World - Zelene udoli",
     "Script": "world_green_valley.js",
-    "Description": "Slow WORLD survival prototype. Start with one founder per player, no town or workers. Gather natural materials and build your first shelter. Recommended: one human, no AI, endless victory conditions.",
+    "Description": "WORLD fantasy strategy: establish a settlement, gather resources, build armies and develop civilization.",
     "Preview": "mainland.png",
     "Keywords": [
       "multiplayer"
     ],
     "SupportedBiomes": "generic/temperate",
-    "CircularMap": true,
-    "TriggerScripts": [
-      "random/world_green_valley_triggers.js"
-    ]
+    "CircularMap": true
   }
 }
