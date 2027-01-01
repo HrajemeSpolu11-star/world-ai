@@ -3,6 +3,7 @@
 param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'), [string]$ThemeAssets = (Join-Path $env:USERPROFILE 'Downloads\world-fantasy-theme.zip'),
     [switch]$OriginalCamera, [switch]$Survival)
 $ErrorActionPreference = 'Stop'
+if ($Survival) { throw 'The survival prototype is archived. Start WORLD without -Survival for classic strategy.' }
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
 if ($manifest.name -ne 'world-ai') { throw 'Unexpected mod identity.' }
@@ -24,14 +25,6 @@ $gameArgs = @()
 if (-not $OriginalCamera) {
     # R28 command-namespace config: only this game process, no user.cfg writes.
     $gameArgs += @('-conf=view.zoom.max:145.0','-conf=view.zoom.default:100.0','-conf=view.zoom.speed.wheel:24.0')
-}
-if ($Survival) { throw "The survival prototype is archived. Start WORLD without -Survival for classic strategy." }
-if ($false) {
-    # R28 autostart is a development path (stock autostart enables SP cheats).
-    # Requires world-ai already enabled, like the standard launcher.
-    $gameArgs += @('-autostart=random/world_green_valley','-autostart-players=1',
-        '-autostart-civ=1:athen','-autostart-victory=endless','-autostart-visibility=hidden',
-        '-autostart-seed=-1','-autostart-size=192')
 }
 if ($gameArgs.Count) {
     Start-Process -FilePath $engine -WorkingDirectory (Split-Path -Parent $engine) -ArgumentList $gameArgs

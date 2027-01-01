@@ -5,7 +5,7 @@ const worldOriginalMenuHandlers = Menu.prototype.getHandlerNames;
 const worldOriginalSave = MenuButtons.prototype.Save.prototype.onPress;
 const worldOriginalExit = MenuButtons.prototype.Exit.prototype.onPress;
 Menu.prototype.getHandlerNames = function(){
-    return worldSoloSession()?["Pause","Save","Options","Hotkeys","Exit"]:worldOriginalMenuHandlers.call(this);
+    return worldSoloSession()?["Pause","Save","Summary","Options","Hotkeys","Exit"]:worldOriginalMenuHandlers.call(this);
 };
 MenuButtons.prototype.Save.prototype.onPress = async function(){
     if(!worldSoloSession())return worldOriginalSave.call(this);
