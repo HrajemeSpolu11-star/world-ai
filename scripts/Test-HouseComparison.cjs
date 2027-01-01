@@ -11,6 +11,6 @@ function fixture({asset=true,nomad=false,blocked=false,players=[2,1]}={}){
  const result=place({playerIDs:players,playerPosition:positions},{},{},{});
  return {result,placed,reserved,positions,players};
 }
-let f=fixture();check(f.result);check(f.placed.length===2);check(f.reserved.length===2);check(f.placed[0].n==="gaia/world_house_preview");check(f.placed[1].n==="actor|structures/hellenes/scout_tower.xml");check(f.placed.every(x=>x.o===0));check(f.placed[0].p.distanceTo(f.positions[1])<11);check(f.placed[0].p.distanceTo(f.placed[1].p)>=4);
+let f=fixture();check(f.result);check(f.placed.length===2);check(f.reserved.length===2);check(f.placed[0].n==="gaia/world_house_preview_v2");check(f.placed[1].n==="actor|structures/hellenes/scout_tower.xml");check(f.placed.every(x=>x.o===0));check(f.placed[0].p.distanceTo(f.positions[1])<11);check(f.placed[0].p.distanceTo(f.placed[1].p)>=4);
 for(const args of [{asset:false},{nomad:true},{blocked:true},{players:[2,3]}]){f=fixture(args);check(!f.result);check(f.placed.length===0);check(f.reserved.length===0);}
 console.log("WORLD house comparison: "+checks+" fixture checks passed.");

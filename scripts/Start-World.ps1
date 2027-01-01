@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param([string]$EnginePath = (Join-Path $env:LOCALAPPDATA '0 A.D. Empires Ascendant\binaries\system\pyrogenesis.exe'), [string]$ThemeAssets = (Join-Path $env:USERPROFILE 'Downloads\world-fantasy-theme.zip'),
     [switch]$OriginalCamera, [switch]$Survival,
-    [string]$HousePreviewAssets = (Join-Path $env:USERPROFILE 'Downloads\WORLD_house_preview.zip'))
+    [string]$HousePreviewAssets = (Join-Path $env:USERPROFILE 'Downloads\WORLD_house_preview_v2.zip'))
 $ErrorActionPreference = 'Stop'
 if ($Survival) { throw 'The survival prototype is archived. Start WORLD without -Survival for classic strategy.' }
 $root = Split-Path -Parent $PSScriptRoot
@@ -22,6 +22,8 @@ if (Test-Path -LiteralPath $ThemeAssets -PathType Leaf) {
 # Optional exact preview pack. Missing pack does not prevent normal gameplay.
 if (Test-Path -LiteralPath $HousePreviewAssets -PathType Leaf) {
     & (Join-Path $PSScriptRoot 'Install-HousePreview.ps1') -AssetPack $HousePreviewAssets
+} elseif (-not (Test-Path -LiteralPath (Join-Path $root 'simulation\templates\gaia\world_house_preview_v2.xml'))) {
+    Write-Warning 'Corrected WORLD_house_preview_v2.zip not found in Downloads; comparison omitted until V2 is installed.'
 }
 Write-Host ("World {0} | {1}" -f $manifest.version, $engine)
 # Use the saved enabled-mod configuration, exactly as the normal game shortcut does.

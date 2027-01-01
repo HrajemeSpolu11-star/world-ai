@@ -18,3 +18,7 @@
 /art/meshes/world/world_house_preview_*.dae
 /art/textures/skins/world/house_preview/
 /simulation/templates/gaia/world_house_preview.xml
+
+/art/actors/world/house_preview_v2/
+/art/textures/skins/world/house_preview_v2/
+/simulation/templates/gaia/world_house_preview_v2.xml

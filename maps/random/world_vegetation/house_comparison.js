@@ -2,7 +2,7 @@
 // Native R28 RMGen coordinates are tiles; reserve both display sites before woodland.
 function placeWorldHouseComparison(placement, player, resources, water)
 {
-    const house = "gaia/world_house_preview";
+    const house = "gaia/world_house_preview_v2";
     const tower = "actor|structures/hellenes/scout_tower.xml";
     if (g_MapSettings.Nomad || !Engine.TemplateExists(house))
     {

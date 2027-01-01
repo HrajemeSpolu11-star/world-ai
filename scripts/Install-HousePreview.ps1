@@ -1,24 +1,24 @@
 # Installs the exact optional WORLD house comparison asset pack, without admin access.
 [CmdletBinding()]
-param([string]$AssetPack = (Join-Path $env:USERPROFILE 'Downloads\WORLD_house_preview.zip'))
+param([string]$AssetPack = (Join-Path $env:USERPROFILE 'Downloads\WORLD_house_preview_v2.zip'))
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $root 'mod.json') -Raw | ConvertFrom-Json
 if ($manifest.name -ne 'world-ai') { throw 'Unexpected mod identity.' }
 if (Get-Process pyrogenesis -ErrorAction SilentlyContinue) { throw 'Close 0 A.D. before installing the preview.' }
-if (-not (Test-Path -LiteralPath $AssetPack -PathType Leaf)) { throw 'WORLD_house_preview.zip not found.' }
-$expected = 'B92C9747C8F6880F5EE6FC432520418E80DF0D5301C78773513C3629F4E3178A'
+if (-not (Test-Path -LiteralPath $AssetPack -PathType Leaf)) { throw 'WORLD_house_preview_v2.zip not found.' }
+$expected = 'CEBEF67E7FBD42F81D4BB4AAC879FE1F93343683F523FAA51253BB1F27BDA369'
 if ((Get-FileHash -LiteralPath $AssetPack -Algorithm SHA256).Hash -ne $expected) { throw 'Unexpected preview ZIP SHA-256; no files installed.' }
 $parts = @('roof_emerald','plaster_lime','wood_dark_oak','stone_basalt','crystal_aether')
 $allowed = @()
 foreach ($part in $parts) {
-    $allowed += "art/actors/world/house_preview/$part.xml"
-    $allowed += "art/meshes/world/world_house_preview_${part}.dae"
+    $allowed += "art/actors/world/house_preview_v2/$part.xml"
+    $allowed += "art/meshes/world/world_house_preview_v2_${part}.dae"
     foreach ($suffix in @('base','norm','spec')) {
-        $allowed += "art/textures/skins/world/house_preview/${part}_${suffix}.png"
+        $allowed += "art/textures/skins/world/house_preview_v2/${part}_${suffix}.png"
     }
 }
-$marker = 'simulation/templates/gaia/world_house_preview.xml'
+$marker = 'simulation/templates/gaia/world_house_preview_v2.xml'
 $allowed += $marker
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $AssetPack).Path)
@@ -39,7 +39,7 @@ try {
         New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
         Copy-Item -LiteralPath (Join-Path $stage $rel) -Destination $target -Force
     }
-    Write-Host 'WORLD house comparison installed (5 meshes, 15 textures).'
+    Write-Host 'WORLD house comparison V2 installed (R28-safe UVs; 5 meshes, 15 textures).'
 } finally {
     $archive.Dispose()
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
