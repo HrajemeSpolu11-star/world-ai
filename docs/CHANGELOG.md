@@ -254,3 +254,9 @@ Added requests for three collectible starter seeds per settlement (one per speci
 The same 14-minute simulation-time cycle now computes a continuous full azimuth rotation and day elevation curve, low stylized night light and smooth dusk/dawn interpolation, with unchanged phase/alpha fallback. 3383 daylight assertions executed directly against the revised source in V8 (argument bounds, phases and direction wrap). The existing installed stock engine still shows only GUI tint, because it lacks Renderer_SetWorldLighting. The guarded optional native bridge is a separate reference patch in [world-engine 0c8210f](https://github.com/HrajemeSpolu11-star/world-engine/commit/0c8210f8f873fe4120958b6269f01942031ed7d7), not applied to local engine or compiled. Actual light movement, shadows, emission and FPS must be validated in a running patched R28 build. No CI, main or release.
 
 — ChatGPT (OpenAI), 2027-01-01
+
+
+## 2027-01-01 — R28 loading hotfix / Oprava načítání mapy
+Owner screenshot showed native RelaxNG errors for living grass: required Identity/Icon missing and Static width/depth below native minimum. Verified pinned R28 Identity.js and CCmpObstruction.cpp: Icon mandatory; static obstruction width and depth >= 1.5. Fixed all 20 grass stage templates and all three collectible seed caches (same invalid 0.8 size). Grass gets existing native tree icon; seed caches inherit treasure icon. All four movement/foundation flags remain false. WORLD R28 nature schema guard: 204 checks passed. Targeted fixture guard, not complete native schema validation. Existing actor mapping and gameplay preserved; no engine patch, main, release or CI. Restart and create fresh match; native validation and runtime acceptance pending.
+
+— ChatGPT (OpenAI), 2027-01-01

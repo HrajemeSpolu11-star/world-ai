@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Entity parent="template_gaia">
-  <Identity><GenericName>Tráva</GenericName><SpecificName>Vzrostlý trs</SpecificName><Tooltip>Součást přirozeného cyklu vegetace, není těžitelná.</Tooltip></Identity>
-  <Obstruction><Static width="0.8" depth="0.8"/><BlockMovement>false</BlockMovement><BlockPathfinding>false</BlockPathfinding><BlockFoundation>false</BlockFoundation><BlockConstruction>false</BlockConstruction><DeleteUponConstruction>true</DeleteUponConstruction></Obstruction>
+  <Identity><GenericName>Tráva</GenericName><SpecificName>Vzrostlý trs</SpecificName><Tooltip>Součást přirozeného cyklu vegetace, není těžitelná.</Tooltip><Icon>gaia/flora_tree_generic.png</Icon></Identity>
+  <Obstruction><Static width="1.5" depth="1.5"/><BlockMovement>false</BlockMovement><BlockPathfinding>false</BlockPathfinding><BlockFoundation>false</BlockFoundation><BlockConstruction>false</BlockConstruction><DeleteUponConstruction>true</DeleteUponConstruction></Obstruction>
   <Selectable disable=""/><OverlayRenderer disable=""/><StatusBars disable=""/>
   <VisualActor><Actor>world/grass_violet_bloom.xml</Actor></VisualActor>
 </Entity>

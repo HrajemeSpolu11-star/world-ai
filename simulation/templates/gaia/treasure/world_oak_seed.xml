@@ -2,7 +2,7 @@
 <Entity parent="template_gaia_treasure">
   <Identity><GenericName>Semeno</GenericName><SpecificName>Dub</SpecificName><Tooltip>Sesbírej semeno pro výsadbu stromu stejného druhu.</Tooltip></Identity>
   <Footprint replace=""><Circle radius="0.5"/><Height>0.42</Height></Footprint>
-  <Obstruction><Static width="0.8" depth="0.8"/><BlockMovement>false</BlockMovement><BlockPathfinding>false</BlockPathfinding><BlockFoundation>false</BlockFoundation><BlockConstruction>false</BlockConstruction></Obstruction>
+  <Obstruction><Static width="1.5" depth="1.5"/><BlockMovement>false</BlockMovement><BlockPathfinding>false</BlockPathfinding><BlockFoundation>false</BlockFoundation><BlockConstruction>false</BlockConstruction></Obstruction>
   <Treasure><CollectTime>1000</CollectTime></Treasure>
   <VisualActor><Actor>world/tree_oak_seed.xml</Actor></VisualActor>
 </Entity>
